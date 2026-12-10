@@ -1,0 +1,60 @@
+# SHIELD edge Worker — Phase 3 (docs/plans/phase_3.md §3.1).
+# Deployment is deferred (user decision) — `wrangler dev` validates locally.
+# Before first `wrangler deploy`: replace the placeholder KV ids below with
+# real ones from `npx wrangler kv namespace create SCAM_PATTERN_CACHE`
+# (+ `--preview`), populate KV with high_confidence_patterns.json, and set
+# FLY_BACKEND_URL to the real backend URL.
+
+name = "shield-edge"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-12-10"
+workers_dev = true
+
+[build]
+command = "worker-build --release"
+
+# Scam-pattern cache (KV): read-heavy, written once per deploy (§3.4).
+[[kv_namespaces]]
+binding = "SCAM_PATTERN_CACHE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_KV_NAMESPACE_PREVIEW_ID"
+
+# Edge rate limiter (§3.2): native binding, 60 req / 60s per key (IP).
+[[ratelimits]]
+name = "SHIELD_RATE_LIMITER"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 60
+period = 60
+
+# Non-secret config (§3.3). §3.5's secrets checklist says `wrangler secret put
+# FLY_BACKEND_URL`, but §3.3 explicitly says "plain [vars] entry (not a
+# secret)" — following §3.3.
+[vars]
+FLY_BACKEND_URL = "https://shield-api.fly.dev"
+ENVIRONMENT = "production"
+
+# Static frontend assets (Option B — one deploy, §3.3). `frontend/dist` is
+# built in Phase 4; wrangler tolerates a missing directory in dev mode by
+# warning, and the Worker 404s non-API GETs when no ASSETS binding exists.
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+# NOTE: assets are served before the Worker by default (Option B) — the
+# Worker's own 404/headers only apply to requests that fall through.
+# `run_worker_first` made local miniflare hang, so it is not set here;
+# revisit at deploy time if header coverage on static files is needed.
+
+# Custom-domain route (§3.1: `shield.app/*`) — enable at deploy time when the
+# domain is attached to the Cloudflare account. Until then the Worker serves
+# on its automatic `*.workers.dev` subdomain (`workers_dev = true` above).
+# [[routes]]
+# pattern = "shield.app/*"
+# zone_name = "shield.app"
+
+[dev]
+# Local `wrangler dev` defaults (override per machine as needed).
+# FLY_BACKEND_URL is overridden locally to http://localhost:3000 via
+# .dev.vars (gitignored) so the proxy chain can be tested against the
+# local backend container. Never commit .dev.vars with real URLs/secrets.

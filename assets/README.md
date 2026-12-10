@@ -7,7 +7,8 @@ GitHub's Markdown renderer does not display SVG files referenced from a reposito
 ## Regenerating PNGs
 
 ```powershell
-pwsh ./assets/generate.ps1          # Windows — 2x PNGs via Edge/Chrome
+powershell -NoProfile -ExecutionPolicy Bypass -File .\assets\generate.ps1   # Windows PowerShell 5.1
+# or: pwsh ./assets/generate.ps1                                          # PowerShell 7+
 ```
 
 ```bash

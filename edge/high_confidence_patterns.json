@@ -1,0 +1,116 @@
+[
+  {
+    "name": "Upfront Fee Request",
+    "category": "task_job",
+    "phrases": [
+      "training fee",
+      "deposit required",
+      "activation fee",
+      "pay a small fee to start",
+      "unlock your earnings"
+    ]
+  },
+  {
+    "name": "Gift Card Payment Demand",
+    "category": "task_job",
+    "phrases": [
+      "pay via gift card",
+      "send gift cards",
+      "amazon gift card",
+      "itunes card"
+    ]
+  },
+  {
+    "name": "Deposit To Unlock Payout",
+    "category": "task_job",
+    "phrases": [
+      "deposit to unlock",
+      "activate your account with a deposit",
+      "top up to withdraw"
+    ]
+  },
+  {
+    "name": "QR Crypto Giveaway",
+    "category": "quishing",
+    "phrases": [
+      "scan to claim crypto",
+      "double your bitcoin",
+      "crypto giveaway qr"
+    ]
+  },
+  {
+    "name": "Guaranteed Returns",
+    "category": "investment_crypto",
+    "phrases": [
+      "guaranteed returns",
+      "risk-free profit",
+      "double your money",
+      "100% returns guaranteed"
+    ]
+  },
+  {
+    "name": "Pump And Dump Signals",
+    "category": "investment_crypto",
+    "phrases": [
+      "pump signal",
+      "buy now before moon",
+      "entry signal",
+      "next 100x coin"
+    ]
+  },
+  {
+    "name": "Liquidity Pool / Fake Exchange",
+    "category": "investment_crypto",
+    "phrases": [
+      "liquidity pool",
+      "connect wallet to claim",
+      "seed phrase required",
+      "private key required"
+    ]
+  },
+  {
+    "name": "Romance-Plus-Investment",
+    "category": "investment_crypto",
+    "phrases": [
+      "my mentor taught me",
+      "trading platform deposit",
+      "invest together, trust me"
+    ]
+  },
+  {
+    "name": "Emergency Money Request",
+    "category": "romance_social",
+    "phrases": [
+      "emergency, send money",
+      "hospital bill, please send",
+      "stuck abroad, wire funds"
+    ]
+  },
+  {
+    "name": "Overseas Military Story",
+    "category": "romance_social",
+    "phrases": [
+      "deployed overseas",
+      "army base, need gift cards",
+      "customs fee for my package"
+    ]
+  },
+  {
+    "name": "Crypto Romance Pivot",
+    "category": "romance_social",
+    "phrases": [
+      "invest with me, baby",
+      "let me teach you trading",
+      "deposit on this platform"
+    ]
+  },
+  {
+    "name": "Gift Card For Customs",
+    "category": "romance_social",
+    "phrases": [
+      "my package is held",
+      "pay customs with gift cards",
+      "release fee needed"
+    ]
+  }
+]

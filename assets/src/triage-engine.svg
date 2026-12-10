@@ -50,7 +50,7 @@
   </g>
 
   <rect x="56" y="536" width="1288" height="140" rx="16" fill="#101827" stroke="#334155"/>
-  <text x="84" y="576" fill="#F8FAFC" font-size="20" font-weight="700"> invariants</text>
+  <text x="84" y="576" fill="#F8FAFC" font-size="20" font-weight="700">Triage invariants</text>
   <text x="84" y="612" fill="#CBD5E1" font-size="16">• The frontend sends the full answer history; position is recomputed from the flow graph.</text>
   <text x="84" y="642" fill="#CBD5E1" font-size="16">• The model may only refine the final severity label — it never invents questions.</text>
   <text x="84" y="670" fill="#CBD5E1" font-size="16">• Each question carries a trauma-sensitive flag so the UI can soften its treatment.</text>

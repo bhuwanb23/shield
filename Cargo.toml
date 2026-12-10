@@ -33,3 +33,8 @@ panic = "abort"
 # Size-optimized codegen for the WASM crate only (native stays opt-level 3).
 [profile.release.package.shield-ml-engine]
 opt-level = "z"
+
+# Same reasoning for the edge Worker crate (Phase 3):
+# worker-build compiles this crate to wasm32-unknown-unknown.
+[profile.release.package.shield-edge]
+opt-level = "z"
