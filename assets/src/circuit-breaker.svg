@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F0C29"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#94A3B8"/></marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/><rect width="1200" height="700" fill="url(#grid)"/>
+  <text x="56" y="64" fill="#F8FAFC" font-size="34" font-weight="800">LLM circuit breaker</text>
+  <text x="56" y="98" fill="#94A3B8" font-size="18">Protect students from upstream failures — and the service from retry storms</text>
+
+  <rect x="56" y="160" width="296" height="152" rx="16" fill="#10231C" stroke="#34D399"/>
+  <text x="80" y="198" fill="#6EE7B7" font-size="14" font-weight="700" letter-spacing="2">CLOSED</text>
+  <text x="80" y="238" fill="#F8FAFC" font-size="24" font-weight="700">Normal traffic</text>
+  <text x="80" y="272" fill="#CBD5E1" font-size="16">Every call reaches the model.</text>
+  <text x="80" y="298" fill="#CBD5E1" font-size="16">Success resets the counter.</text>
+
+  <rect x="452" y="160" width="296" height="152" rx="16" fill="#2A1218" stroke="#F87171"/>
+  <text x="476" y="198" fill="#FCA5A5" font-size="14" font-weight="700" letter-spacing="2">OPEN</text>
+  <text x="476" y="238" fill="#F8FAFC" font-size="24" font-weight="700">Fail fast</text>
+  <text x="476" y="272" fill="#CBD5E1" font-size="16">No request is sent for 60s.</text>
+  <text x="476" y="298" fill="#CBD5E1" font-size="16">Emits CIRCUIT_BREAKER_OPEN + Sentry</text>
+
+  <rect x="848" y="160" width="296" height="152" rx="16" fill="#1E2415" stroke="#FBBF24"/>
+  <text x="872" y="198" fill="#FDE68A" font-size="14" font-weight="700" letter-spacing="2">HALF-OPEN</text>
+  <text x="872" y="238" fill="#F8FAFC" font-size="24" font-weight="700">Single probe</text>
+  <text x="872" y="272" fill="#CBD5E1" font-size="16">One caller may try after cooldown.</text>
+  <text x="872" y="298" fill="#CBD5E1" font-size="16">Concurrent callers fail fast.</text>
+
+  <line x1="354" y1="214" x2="446" y2="214" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="358" y="204" fill="#FCA5A5" font-size="13">5 consecutive failures</text>
+  <line x1="750" y1="214" x2="842" y2="214" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="754" y="204" fill="#FDE68A" font-size="13">60s cooldown</text>
+  <path d="M996 316 V366 H204 V320" fill="none" stroke="#6EE7B7" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="556" y="358" text-anchor="middle" fill="#6EE7B7" font-size="13">probe succeeds → reset &amp; close</text>
+  <path d="M600 316 V362" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="614" y="352" fill="#FCA5A5" font-size="13">probe fails → restart cooldown</text>
+
+  <text x="56" y="418" fill="#F8FAFC" font-size="22" font-weight="700">Retry policy</text>
+  <g font-size="16">
+    <rect x="56" y="444" width="352" height="110" rx="14" fill="#111831" stroke="#334155"/>
+    <text x="80" y="482" fill="#C7D2FE" font-size="18" font-weight="700">3 attempts total</text>
+    <text x="80" y="514" fill="#CBD5E1">Retry 429 / 500 / 502 / 503</text>
+    <text x="80" y="540" fill="#CBD5E1">400 / 401 are never retried</text>
+    <rect x="424" y="444" width="352" height="110" rx="14" fill="#111831" stroke="#334155"/>
+    <text x="448" y="482" fill="#C7D2FE" font-size="18" font-weight="700">Backoff + jitter</text>
+    <text x="448" y="514" fill="#CBD5E1">1s ± 200ms, then 4s ± 500ms</text>
+    <text x="448" y="540" fill="#CBD5E1">10s per-request timeout</text>
+    <rect x="792" y="444" width="352" height="110" rx="14" fill="#111831" stroke="#334155"/>
+    <text x="816" y="482" fill="#C7D2FE" font-size="18" font-weight="700">Graceful degradation</text>
+    <text x="816" y="514" fill="#CBD5E1">Analyze → 200 static fallback</text>
+    <text x="816" y="540" fill="#CBD5E1">Plan → explicit 503, never invented</text>
+  </g>
+  <text x="56" y="618" fill="#64748B" font-size="14">SHIELD · Phase 2.4 · /ready uses a separate 5s GET /models probe and is unaffected by the breaker</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A0A0A"/><stop offset="0.45" stop-color="#170F24"/><stop offset="1" stop-color="#0F0C29"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#14B8A6"/></marker>
+  </defs>
+  <rect width="1400" height="820" fill="url(#bg)"/><rect width="1400" height="820" fill="url(#grid)"/>
+  <text x="56" y="64" fill="#F8FAFC" font-size="34" font-weight="800">Crisis Mode · response journey</text>
+  <text x="56" y="98" fill="#94A3B8" font-size="18">Trauma-informed triage → a personalised, age-aware action plan</text>
+
+  <rect x="56" y="142" width="300" height="150" rx="16" fill="#24121C" stroke="#DC2626"/>
+  <text x="80" y="180" fill="#FCA5A5" font-size="14" font-weight="700" letter-spacing="2">01 · SAFE ENTRY</text>
+  <text x="80" y="218" fill="#F8FAFC" font-size="23" font-weight="700">What happened?</text>
+  <text x="80" y="250" fill="#CBD5E1" font-size="16">No blame. No forced disclosure.</text>
+  <text x="80" y="276" fill="#CBD5E1" font-size="16">No account required.</text>
+
+  <g font-size="17" font-weight="600">
+    <rect x="410" y="142" width="286" height="62" rx="12" fill="#1A1224" stroke="#F87171" stroke-opacity="0.6"/><text x="432" y="181" fill="#FECACA">Sextortion</text>
+    <rect x="712" y="142" width="286" height="62" rx="12" fill="#1A1224" stroke="#F87171" stroke-opacity="0.6"/><text x="734" y="181" fill="#FECACA">Deepfake</text>
+    <rect x="1014" y="142" width="290" height="62" rx="12" fill="#14233A" stroke="#22D3EE" stroke-opacity="0.5"/><text x="1036" y="181" fill="#A5F3FC">Money sent</text>
+    <rect x="410" y="220" width="286" height="62" rx="12" fill="#14233A" stroke="#22D3EE" stroke-opacity="0.5"/><text x="432" y="259" fill="#A5F3FC">Account hacked</text>
+    <rect x="712" y="220" width="286" height="62" rx="12" fill="#14233A" stroke="#22D3EE" stroke-opacity="0.5"/><text x="734" y="259" fill="#A5F3FC">Impersonation</text>
+    <rect x="1014" y="220" width="290" height="62" rx="12" fill="#14233A" stroke="#22D3EE" stroke-opacity="0.5"/><text x="1036" y="259" fill="#A5F3FC">Not sure</text>
+  </g>
+  <line x1="358" y1="217" x2="404" y2="217" stroke="#14B8A6" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="56" y="348" width="400" height="192" rx="16" fill="#101F2A" stroke="#14B8A6"/>
+  <text x="80" y="386" fill="#5EEAD4" font-size="14" font-weight="700" letter-spacing="2">02 · DETERMINISTIC TRIAGE</text>
+  <text x="80" y="424" fill="#F8FAFC" font-size="23" font-weight="700">Server-owned question flow</text>
+  <text x="80" y="458" fill="#CBD5E1" font-size="16">4–5 yes/no questions per scenario</text>
+  <text x="80" y="486" fill="#CBD5E1" font-size="16">Sensitive questions flagged in the UI</text>
+  <text x="80" y="514" fill="#64748B" font-size="14">No LLM call until the flow completes</text>
+
+  <rect x="504" y="348" width="380" height="192" rx="16" fill="#1E1A35" stroke="#A78BFA"/>
+  <text x="528" y="386" fill="#A78BFA" font-size="14" font-weight="700" letter-spacing="2">03 · SEVERITY</text>
+  <text x="528" y="424" fill="#F8FAFC" font-size="23" font-weight="700">Points → band</text>
+  <text x="528" y="458" fill="#CBD5E1" font-size="16">high=2 · medium=1 · low=0</text>
+  <text x="528" y="486" fill="#CBD5E1" font-size="16">0–1 low · 2–3 medium · 4–5 high</text>
+  <text x="528" y="514" fill="#CBD5E1" font-size="16">6+ critical · LLM may only refine</text>
+
+  <rect x="932" y="348" width="412" height="192" rx="16" fill="#24121C" stroke="#DC2626"/>
+  <text x="956" y="386" fill="#FCA5A5" font-size="14" font-weight="700" letter-spacing="2">04 · ACTION PLAN</text>
+  <text x="956" y="424" fill="#F8FAFC" font-size="23" font-weight="700">Ordered, personal steps</text>
+  <text x="956" y="458" fill="#CBD5E1" font-size="16">Under 18 → tell a trusted adult first</text>
+  <text x="956" y="486" fill="#CBD5E1" font-size="16">Never recommend paying · never delete evidence</text>
+  <text x="956" y="514" fill="#64748B" font-size="14">503 if generation fails — no invented plan</text>
+  <line x1="458" y1="444" x2="498" y2="444" stroke="#14B8A6" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="886" y1="444" x2="926" y2="444" stroke="#14B8A6" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g font-size="16">
+    <rect x="56" y="594" width="304" height="126" rx="14" fill="#141B2E" stroke="#334155"/>
+    <text x="78" y="630" fill="#67E8F9" font-size="18" font-weight="700">Age-gated resources</text>
+    <text x="78" y="662" fill="#CBD5E1">Take It Down · under 18</text><text x="78" y="690" fill="#CBD5E1">StopNCII · 18+</text>
+    <rect x="376" y="594" width="304" height="126" rx="14" fill="#141B2E" stroke="#334155"/>
+    <text x="398" y="630" fill="#FCA5A5" font-size="18" font-weight="700">Crisis lines</text>
+    <text x="398" y="662" fill="#CBD5E1">988 Lifeline · 741741</text><text x="398" y="690" fill="#CBD5E1">For sextortion / deepfake</text>
+    <rect x="696" y="594" width="304" height="126" rx="14" fill="#141B2E" stroke="#334155"/>
+    <text x="718" y="630" fill="#FCD34D" font-size="18" font-weight="700">Evidence guide</text>
+    <text x="718" y="662" fill="#CBD5E1">Screenshots with usernames</text><text x="718" y="690" fill="#CBD5E1">and timestamps — never delete</text>
+    <rect x="1016" y="594" width="328" height="126" rx="14" fill="#141B2E" stroke="#334155"/>
+    <text x="1038" y="630" fill="#A7F3D0" font-size="18" font-weight="700">Save / share plan</text>
+    <text x="1038" y="662" fill="#CBD5E1">Planned in Phase 6</text><text x="1038" y="690" fill="#CBD5E1">No account, no storage</text>
+  </g>
+  <text x="56" y="776" fill="#64748B" font-size="14">SHIELD · Crisis Mode · US-oriented resources require local verification before production use</text>
+</svg>

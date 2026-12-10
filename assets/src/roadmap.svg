@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F0C29"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
+  <text x="60" y="64" fill="#F8FAFC" font-size="34" font-weight="800">Build roadmap</text>
+  <text x="60" y="98" fill="#94A3B8" font-size="18">14 phases · one sub-phase at a time · P0 foundation through P0 demo polish</text>
+
+  <g font-size="17">
+    <rect x="60" y="142" width="280" height="158" rx="14" fill="#10231C" stroke="#34D399"/><text x="84" y="178" fill="#6EE7B7" font-size="14" font-weight="700">PHASE 0 · DONE</text><text x="84" y="218" fill="#F8FAFC" font-size="20" font-weight="700">Foundation</text><text x="84" y="250" fill="#CBD5E1">Monorepo, toolchain,</text><text x="84" y="276" fill="#CBD5E1">Docker, configs</text>
+    <rect x="360" y="142" width="280" height="158" rx="14" fill="#10231C" stroke="#34D399"/><text x="384" y="178" fill="#6EE7B7" font-size="14" font-weight="700">PHASE 1 · DONE</text><text x="384" y="218" fill="#F8FAFC" font-size="20" font-weight="700">ML engine</text><text x="384" y="250" fill="#CBD5E1">Features, PII, 100-tree RF,</text><text x="384" y="276" fill="#CBD5E1">RAG, WASM exports</text>
+    <rect x="660" y="142" width="280" height="158" rx="14" fill="#14233A" stroke="#22D3EE"/><text x="684" y="178" fill="#67E8F9" font-size="14" font-weight="700">PHASE 2 · IN PROGRESS</text><text x="684" y="218" fill="#F8FAFC" font-size="20" font-weight="700">Backend API</text><text x="684" y="250" fill="#CBD5E1">Axum, middleware, LLM,</text><text x="684" y="276" fill="#CBD5E1">5 live endpoints</text>
+    <rect x="960" y="142" width="280" height="158" rx="14" fill="#1E2415" stroke="#FBBF24"/><text x="984" y="178" fill="#FDE68A" font-size="14" font-weight="700">PHASE 3 · NEXT</text><text x="984" y="218" fill="#F8FAFC" font-size="20" font-weight="700">Edge layer</text><text x="984" y="250" fill="#CBD5E1">Cloudflare Workers,</text><text x="984" y="276" fill="#CBD5E1">rate limit + routing</text>
+    <rect x="1260" y="142" width="280" height="158" rx="14" fill="#131B2B" stroke="#475569"/><text x="1284" y="178" fill="#94A3B8" font-size="14" font-weight="700">PHASE 4 · PLANNED</text><text x="1284" y="218" fill="#F8FAFC" font-size="20" font-weight="700">Frontend core</text><text x="1284" y="250" fill="#CBD5E1">React, Vite, design system,</text><text x="1284" y="276" fill="#CBD5E1">WASM hook, API client</text>
+
+    <rect x="60" y="320" width="280" height="158" rx="14" fill="#131B2B" stroke="#475569"/><text x="84" y="356" fill="#94A3B8" font-size="14" font-weight="700">PHASE 5 · PLANNED</text><text x="84" y="396" fill="#F8FAFC" font-size="20" font-weight="700">Scan Mode</text><text x="84" y="428" fill="#CBD5E1">Input, 3-layer UI, verdict,</text><text x="84" y="454" fill="#CBD5E1">flags, action steps</text>
+    <rect x="360" y="320" width="280" height="158" rx="14" fill="#131B2B" stroke="#475569"/><text x="384" y="356" fill="#94A3B8" font-size="14" font-weight="700">PHASE 6 · PLANNED</text><text x="384" y="396" fill="#F8FAFC" font-size="20" font-weight="700">Crisis Mode</text><text x="384" y="428" fill="#CBD5E1">Gateway, triage, plan,</text><text x="384" y="454" fill="#CBD5E1">resources, evidence</text>
+    <rect x="660" y="320" width="280" height="158" rx="14" fill="#131B2B" stroke="#475569"/><text x="684" y="356" fill="#94A3B8" font-size="14" font-weight="700">PHASE 7 · PLANNED</text><text x="684" y="396" fill="#F8FAFC" font-size="20" font-weight="700">Chrome extension</text><text x="684" y="428" fill="#CBD5E1">MV3 popup, service worker,</text><text x="684" y="454" fill="#CBD5E1">build + test</text>
+    <rect x="960" y="320" width="280" height="158" rx="14" fill="#131B2B" stroke="#475569"/><text x="984" y="356" fill="#94A3B8" font-size="14" font-weight="700">PHASE 8 · PLANNED</text><text x="984" y="396" fill="#F8FAFC" font-size="20" font-weight="700">PWA &amp; offline</text><text x="984" y="428" fill="#CBD5E1">Manifest, Workbox,</text><text x="984" y="454" fill="#CBD5E1">install prompt</text>
+    <rect x="1260" y="320" width="280" height="158" rx="14" fill="#131B2B" stroke="#475569"/><text x="1284" y="356" fill="#94A3B8" font-size="14" font-weight="700">PHASE 9 · PLANNED</text><text x="1284" y="396" fill="#F8FAFC" font-size="20" font-weight="700">Security</text><text x="1284" y="428" fill="#CBD5E1">Frontend + backend audit,</text><text x="1284" y="454" fill="#CBD5E1">pentest, privacy</text>
+
+    <rect x="60" y="498" width="280" height="158" rx="14" fill="#131B2B" stroke="#475569"/><text x="84" y="534" fill="#94A3B8" font-size="14" font-weight="700">PHASE 10 · PLANNED</text><text x="84" y="574" fill="#F8FAFC" font-size="20" font-weight="700">Testing suite</text><text x="84" y="606" fill="#CBD5E1">Vitest, component tests,</text><text x="84" y="632" fill="#CBD5E1">Playwright E2E</text>
+    <rect x="360" y="498" width="280" height="158" rx="14" fill="#131B2B" stroke="#475569"/><text x="384" y="534" fill="#94A3B8" font-size="14" font-weight="700">PHASE 11 · PLANNED</text><text x="384" y="574" fill="#F8FAFC" font-size="20" font-weight="700">Performance</text><text x="384" y="606" fill="#CBD5E1">WASM size, bundle budget,</text><text x="384" y="632" fill="#CBD5E1">API load targets</text>
+    <rect x="660" y="498" width="280" height="158" rx="14" fill="#131B2B" stroke="#475569"/><text x="684" y="534" fill="#94A3B8" font-size="14" font-weight="700">PHASE 12 · PLANNED</text><text x="684" y="574" fill="#F8FAFC" font-size="20" font-weight="700">CI / CD</text><text x="684" y="606" fill="#CBD5E1">GitHub Actions, Fly +</text><text x="684" y="632" fill="#CBD5E1">Wrangler deploys</text>
+    <rect x="960" y="498" width="280" height="158" rx="14" fill="#24121C" stroke="#DC2626"/><text x="984" y="534" fill="#FCA5A5" font-size="14" font-weight="700">PHASE 13 · PLANNED</text><text x="984" y="574" fill="#F8FAFC" font-size="20" font-weight="700">Demo &amp; polish</text><text x="984" y="606" fill="#CBD5E1">Video script, submission,</text><text x="984" y="632" fill="#CBD5E1">repo polish</text>
+    <rect x="1260" y="498" width="280" height="158" rx="14" fill="#101B2E" stroke="#334155"/><text x="1284" y="534" fill="#94A3B8" font-size="14" font-weight="700">BUILD ORDER</text><text x="1284" y="574" fill="#F8FAFC" font-size="20" font-weight="700">Sequential</text><text x="1284" y="606" fill="#CBD5E1">83 sub-phases,</text><text x="1284" y="632" fill="#CBD5E1">~448 tasks total</text>
+  </g>
+
+  <g font-size="15">
+    <rect x="60" y="700" width="20" height="20" rx="5" fill="#34D399"/><text x="92" y="716" fill="#CBD5E1">Implemented</text>
+    <rect x="240" y="700" width="20" height="20" rx="5" fill="#22D3EE"/><text x="272" y="716" fill="#CBD5E1">In progress</text>
+    <rect x="420" y="700" width="20" height="20" rx="5" fill="#FBBF24"/><text x="452" y="716" fill="#CBD5E1">Next</text>
+    <rect x="560" y="700" width="20" height="20" rx="5" fill="#475569"/><text x="592" y="716" fill="#CBD5E1">Planned</text>
+  </g>
+  <text x="60" y="800" fill="#64748B" font-size="14">SHIELD · roadmap per docs/03-master-build-plan.md · status reflects the current working tree</text>
+</svg>

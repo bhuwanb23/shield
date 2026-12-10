@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F0C29"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#22D3EE"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
+  <text x="60" y="66" fill="#F8FAFC" font-size="34" font-weight="800">System architecture</text>
+  <text x="60" y="100" fill="#94A3B8" font-size="18">Compute at the edge of the browser; a stateless Rust API for reasoning; zero persistent data</text>
+
+  <g>
+    <rect x="60" y="140" width="330" height="130" rx="16" fill="#171A3D" stroke="#4F46E5"/>
+    <text x="82" y="176" fill="#A5B4FC" font-size="14" font-weight="700" letter-spacing="2">CLIENT · PHASE 4 / 7</text>
+    <text x="82" y="212" fill="#F8FAFC" font-size="25" font-weight="700">Browser PWA + MV3</text>
+    <text x="82" y="242" fill="#94A3B8" font-size="16">React · TypeScript · Vite · Zustand</text>
+    <rect x="450" y="140" width="300" height="130" rx="16" fill="#141B34" stroke="#22D3EE"/>
+    <text x="472" y="176" fill="#22D3EE" font-size="14" font-weight="700" letter-spacing="2">EDGE · PHASE 3</text>
+    <text x="472" y="212" fill="#F8FAFC" font-size="25" font-weight="700">Cloudflare Worker</text>
+    <text x="472" y="242" fill="#94A3B8" font-size="16">Rust → WASM · KV cache</text>
+    <rect x="810" y="140" width="340" height="130" rx="16" fill="#12233A" stroke="#34D399"/>
+    <text x="832" y="176" fill="#34D399" font-size="14" font-weight="700" letter-spacing="2">API · PHASE 2</text>
+    <text x="832" y="212" fill="#F8FAFC" font-size="25" font-weight="700">Axum on Fly.io</text>
+    <text x="832" y="242" fill="#94A3B8" font-size="16">Stateless · Tokio · rustls</text>
+    <rect x="1210" y="140" width="330" height="130" rx="16" fill="#1E1A35" stroke="#A78BFA"/>
+    <text x="1232" y="176" fill="#A78BFA" font-size="14" font-weight="700" letter-spacing="2">MODEL</text>
+    <text x="1232" y="212" fill="#F8FAFC" font-size="25" font-weight="700">GPT-4o</text>
+    <text x="1232" y="242" fill="#94A3B8" font-size="16">gpt-4o-2024-11-20 · JSON mode</text>
+  </g>
+  <line x1="392" y1="205" x2="444" y2="205" stroke="#22D3EE" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="752" y1="205" x2="804" y2="205" stroke="#22D3EE" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1152" y1="205" x2="1204" y2="205" stroke="#22D3EE" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="404" y="190" fill="#64748B" font-size="12">HTTPS</text><text x="764" y="190" fill="#64748B" font-size="12">proxy</text><text x="1164" y="190" fill="#64748B" font-size="12">JSON</text>
+
+  <g>
+    <rect x="60" y="322" width="330" height="260" rx="16" fill="#12142E" stroke="#312C63"/>
+    <text x="82" y="356" fill="#22D3EE" font-size="18" font-weight="700">On-device · Rust → WASM</text>
+    <rect x="82" y="378" width="286" height="46" rx="10" fill="#1C1F42"/><text x="98" y="407" fill="#E2E8F0" font-size="16">PII stripper → [EMAIL] [PHONE] …</text>
+    <rect x="82" y="434" width="286" height="46" rx="10" fill="#1C1F42"/><text x="98" y="463" fill="#E2E8F0" font-size="16">Feature extractor · 9 signals</text>
+    <rect x="82" y="490" width="286" height="46" rx="10" fill="#1C1F42"/><text x="98" y="519" fill="#E2E8F0" font-size="16">100-tree forest · RAG matcher</text>
+    <text x="82" y="562" fill="#64748B" font-size="14">Runs before any API call</text>
+
+    <rect x="450" y="322" width="300" height="260" rx="16" fill="#12142E" stroke="#312C63"/>
+    <text x="472" y="356" fill="#22D3EE" font-size="18" font-weight="700">Edge responsibilities</text>
+    <rect x="472" y="378" width="256" height="46" rx="10" fill="#1C1F42"/><text x="488" y="407" fill="#E2E8F0" font-size="16">Token-bucket rate limiting</text>
+    <rect x="472" y="434" width="256" height="46" rx="10" fill="#1C1F42"/><text x="488" y="463" fill="#E2E8F0" font-size="16">Route / redirect to origin</text>
+    <rect x="472" y="490" width="256" height="46" rx="10" fill="#1C1F42"/><text x="488" y="519" fill="#E2E8F0" font-size="16">KV scam-pattern cache</text>
+    <text x="472" y="562" fill="#64748B" font-size="14">Phase 3 — in progress</text>
+
+    <rect x="810" y="322" width="340" height="260" rx="16" fill="#12142E" stroke="#312C63"/>
+    <text x="832" y="356" fill="#34D399" font-size="18" font-weight="700">Backend responsibilities</text>
+    <rect x="832" y="378" width="296" height="46" rx="10" fill="#1C2C39"/><text x="848" y="407" fill="#E2E8F0" font-size="16">Middleware: sanitize · PII · limit</text>
+    <rect x="832" y="434" width="296" height="46" rx="10" fill="#1C2C39"/><text x="848" y="463" fill="#E2E8F0" font-size="16">Prompt builders + output schemas</text>
+    <rect x="832" y="490" width="296" height="46" rx="10" fill="#1C2C39"/><text x="848" y="519" fill="#E2E8F0" font-size="16">Embedded triage + resource data</text>
+    <text x="832" y="562" fill="#64748B" font-size="14">/api/analyze · /api/triage · /api/plan</text>
+
+    <rect x="1210" y="322" width="330" height="260" rx="16" fill="#12142E" stroke="#312C63"/>
+    <text x="1232" y="356" fill="#A78BFA" font-size="18" font-weight="700">Reliability layer</text>
+    <rect x="1232" y="378" width="286" height="46" rx="10" fill="#231E42"/><text x="1248" y="407" fill="#E2E8F0" font-size="16">Retry: 1s ±200ms → 4s ±500ms</text>
+    <rect x="1232" y="434" width="286" height="46" rx="10" fill="#231E42"/><text x="1248" y="463" fill="#E2E8F0" font-size="16">Circuit breaker: 5 failures / 60s</text>
+    <rect x="1232" y="490" width="286" height="46" rx="10" fill="#231E42"/><text x="1248" y="519" fill="#E2E8F0" font-size="16">Static fallback on failure</text>
+    <text x="1232" y="562" fill="#64748B" font-size="14">Temperature 0.1 · capped tokens</text>
+  </g>
+
+  <text x="60" y="646" fill="#F8FAFC" font-size="22" font-weight="700">Shared guarantees</text>
+  <g font-size="16">
+    <rect x="60" y="668" width="358" height="132" rx="14" fill="#101B2E" stroke="#34D399" stroke-opacity="0.4"/>
+    <text x="82" y="706" fill="#6EE7B7" font-size="18" font-weight="700">Zero storage</text>
+    <text x="82" y="738" fill="#CBD5E1">Analyze-and-forget. No database,</text><text x="82" y="764" fill="#CBD5E1">no accounts, no retained prompts.</text>
+    <rect x="434" y="668" width="358" height="132" rx="14" fill="#101B2E" stroke="#22D3EE" stroke-opacity="0.4"/>
+    <text x="456" y="706" fill="#67E8F9" font-size="18" font-weight="700">Privacy gate</text>
+    <text x="456" y="738" fill="#CBD5E1">WASM strips first; backend guard</text><text x="456" y="764" fill="#CBD5E1">is a second line of defence.</text>
+    <rect x="808" y="668" width="358" height="132" rx="14" fill="#101B2E" stroke="#FBBF24" stroke-opacity="0.4"/>
+    <text x="830" y="706" fill="#FCD34D" font-size="18" font-weight="700">Deterministic triage</text>
+    <text x="830" y="738" fill="#CBD5E1">Question flow is server-owned;</text><text x="830" y="764" fill="#CBD5E1">the model only refines severity.</text>
+    <rect x="1182" y="668" width="358" height="132" rx="14" fill="#101B2E" stroke="#F87171" stroke-opacity="0.4"/>
+    <text x="1204" y="706" fill="#FCA5A5" font-size="18" font-weight="700">Age-gated resources</text>
+    <text x="1204" y="738" fill="#CBD5E1">Take It Down for under-18,</text><text x="1204" y="764" fill="#CBD5E1">StopNCII for adults, crisis lines.</text>
+  </g>
+  <text x="60" y="858" fill="#64748B" font-size="14">SHIELD · architecture overview · Phase 0–2 implemented, Phase 3+ planned</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F0C29"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03"/></pattern>
+  </defs>
+  <rect width="1400" height="800" fill="url(#bg)"/><rect width="1400" height="800" fill="url(#grid)"/>
+  <text x="56" y="64" fill="#F8FAFC" font-size="34" font-weight="800">Repository map</text>
+  <text x="56" y="98" fill="#94A3B8" font-size="18">One Rust workspace, one pnpm workspace, five delivery surfaces</text>
+
+  <g>
+    <rect x="56" y="140" width="416" height="166" rx="16" fill="#10231C" stroke="#34D399"/>
+    <text x="80" y="178" fill="#6EE7B7" font-size="14" font-weight="700" letter-spacing="2">PHASE 1 · IMPLEMENTED</text>
+    <text x="80" y="216" fill="#F8FAFC" font-family="Consolas, monospace" font-size="24" font-weight="700">ml-engine/</text>
+    <text x="80" y="250" fill="#CBD5E1" font-size="16">Rust → WASM · browser-side classifier</text>
+    <text x="80" y="278" fill="#CBD5E1" font-size="16">PII stripper · RF · RAG · generated forest</text>
+
+    <rect x="492" y="140" width="416" height="166" rx="16" fill="#14233A" stroke="#22D3EE"/>
+    <text x="516" y="178" fill="#67E8F9" font-size="14" font-weight="700" letter-spacing="2">PHASE 2 · IMPLEMENTED</text>
+    <text x="516" y="216" fill="#F8FAFC" font-family="Consolas, monospace" font-size="24" font-weight="700">backend/</text>
+    <text x="516" y="250" fill="#CBD5E1" font-size="16">Axum API · middleware · prompts</text>
+    <text x="516" y="278" fill="#CBD5E1" font-size="16">OpenAI client · embedded triage data</text>
+
+    <rect x="928" y="140" width="416" height="166" rx="16" fill="#1E2415" stroke="#FBBF24"/>
+    <text x="952" y="178" fill="#FDE68A" font-size="14" font-weight="700" letter-spacing="2">PHASE 3 · STUB</text>
+    <text x="952" y="216" fill="#F8FAFC" font-family="Consolas, monospace" font-size="24" font-weight="700">edge/</text>
+    <text x="952" y="250" fill="#CBD5E1" font-size="16">Rust → WASM Cloudflare Worker</text>
+    <text x="952" y="278" fill="#CBD5E1" font-size="16">Rate limiting · routing · KV cache</text>
+
+    <rect x="56" y="326" width="416" height="166" rx="16" fill="#1E1A35" stroke="#A78BFA"/>
+    <text x="80" y="364" fill="#C4B5FD" font-size="14" font-weight="700" letter-spacing="2">PHASE 4 · WASM GLUE ONLY</text>
+    <text x="80" y="402" fill="#F8FAFC" font-family="Consolas, monospace" font-size="24" font-weight="700">frontend/</text>
+    <text x="80" y="436" fill="#CBD5E1" font-size="16">React 18 + Vite + Tailwind (planned)</text>
+    <text x="80" y="464" fill="#CBD5E1" font-size="16">Generated WASM bindings present</text>
+
+    <rect x="492" y="326" width="416" height="166" rx="16" fill="#131B2B" stroke="#475569"/>
+    <text x="516" y="364" fill="#94A3B8" font-size="14" font-weight="700" letter-spacing="2">PHASE 7 · SCAFFOLD</text>
+    <text x="516" y="402" fill="#F8FAFC" font-family="Consolas, monospace" font-size="24" font-weight="700">extension/</text>
+    <text x="516" y="436" fill="#CBD5E1" font-size="16">Manifest V3 Chrome popup</text>
+    <text x="516" y="464" fill="#CBD5E1" font-size="16">Config only — no source yet</text>
+
+    <rect x="928" y="326" width="416" height="166" rx="16" fill="#101B2E" stroke="#64748B"/>
+    <text x="952" y="364" fill="#94A3B8" font-size="14" font-weight="700" letter-spacing="2">ROOT · SHARED</text>
+    <text x="952" y="402" fill="#F8FAFC" font-family="Consolas, monospace" font-size="24" font-weight="700">Cargo.toml · package.json</text>
+    <text x="952" y="436" fill="#CBD5E1" font-size="16">Makefile · docker-compose · fly.toml</text>
+    <text x="952" y="464" fill="#CBD5E1" font-size="16">pnpm workspaces · strict TypeScript</text>
+  </g>
+
+  <text x="56" y="546" fill="#F8FAFC" font-size="22" font-weight="700">Supporting material</text>
+  <g>
+    <rect x="56" y="570" width="416" height="126" rx="14" fill="#111831" stroke="#334155"/>
+    <text x="80" y="608" fill="#C7D2FE" font-size="18" font-weight="700">docs/</text>
+    <text x="80" y="640" fill="#CBD5E1" font-size="16">Product definition · revised stack ·</text>
+    <text x="80" y="666" fill="#CBD5E1" font-size="16">master plan · phase specs</text>
+    <rect x="492" y="570" width="416" height="126" rx="14" fill="#111831" stroke="#334155"/>
+    <text x="516" y="608" fill="#C7D2FE" font-size="18" font-weight="700">assets/</text>
+    <text x="516" y="640" fill="#CBD5E1" font-size="16">SVG sources + PNG exports for</text>
+    <text x="516" y="666" fill="#CBD5E1" font-size="16">README, docs and presentations</text>
+    <rect x="928" y="570" width="416" height="126" rx="14" fill="#111831" stroke="#334155"/>
+    <text x="952" y="608" fill="#C7D2FE" font-size="18" font-weight="700">.github/</text>
+    <text x="952" y="640" fill="#CBD5E1" font-size="16">CI placeholder · full workflow</text>
+    <text x="952" y="666" fill="#CBD5E1" font-size="16">arrives in Phase 12</text>
+  </g>
+  <text x="56" y="748" fill="#64748B" font-size="14">SHIELD · repository layout · status reflects the current working tree</text>
+</svg>

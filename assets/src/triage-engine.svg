@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A0A0A"/><stop offset="1" stop-color="#0F0C29"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#14B8A6"/></marker>
+  </defs>
+  <rect width="1400" height="760" fill="url(#bg)"/><rect width="1400" height="760" fill="url(#grid)"/>
+  <text x="56" y="64" fill="#F8FAFC" font-size="34" font-weight="800">Deterministic triage engine</text>
+  <text x="56" y="98" fill="#94A3B8" font-size="18">Example: the sextortion flow. Answers are consumed in visit order, not by index.</text>
+
+  <g>
+    <rect x="56" y="170" width="240" height="88" rx="14" fill="#1A1224" stroke="#DC2626"/>
+    <text x="78" y="204" fill="#FCA5A5" font-size="14" font-weight="700">Q0 · sensitive</text>
+    <text x="78" y="236" fill="#F8FAFC" font-size="17">Threatened to share?</text>
+
+    <rect x="404" y="140" width="250" height="88" rx="14" fill="#1A1224" stroke="#F87171"/>
+    <text x="426" y="174" fill="#FCA5A5" font-size="14" font-weight="700">Q1 · +2 pts on yes</text>
+    <text x="426" y="206" fill="#F8FAFC" font-size="17">Content already shared?</text>
+
+    <rect x="404" y="270" width="250" height="88" rx="14" fill="#14233A" stroke="#22D3EE"/>
+    <text x="426" y="304" fill="#67E8F9" font-size="14" font-weight="700">Q4 · +1 pt on yes</text>
+    <text x="426" y="336" fill="#F8FAFC" font-size="17">Evidence saved safely?</text>
+
+    <rect x="764" y="140" width="250" height="88" rx="14" fill="#1A1224" stroke="#F87171"/>
+    <text x="786" y="174" fill="#FCA5A5" font-size="14" font-weight="700">Q2 · +2 pts on yes</text>
+    <text x="786" y="206" fill="#F8FAFC" font-size="17">Under 18 at the time?</text>
+
+    <rect x="764" y="270" width="250" height="88" rx="14" fill="#1A1224" stroke="#F87171"/>
+    <text x="786" y="304" fill="#FCA5A5" font-size="14" font-weight="700">Q3 · +2 pts on yes</text>
+    <text x="786" y="336" fill="#F8FAFC" font-size="17">Still happening now?</text>
+
+    <rect x="1080" y="202" width="264" height="96" rx="14" fill="#101F2A" stroke="#14B8A6"/>
+    <text x="1102" y="236" fill="#5EEAD4" font-size="14" font-weight="700">COMPLETE</text>
+    <text x="1102" y="270" fill="#F8FAFC" font-size="19" font-weight="700">severity_points → band</text>
+  </g>
+  <line x1="298" y1="196" x2="398" y2="180" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="298" y1="234" x2="398" y2="306" stroke="#22D3EE" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="318" y="178" fill="#FCA5A5" font-size="14">yes</text><text x="318" y="258" fill="#67E8F9" font-size="14">no</text>
+  <line x1="656" y1="184" x2="758" y2="184" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1016" y1="184" x2="1074" y2="226" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1016" y1="314" x2="1074" y2="274" stroke="#14B8A6" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="656" y1="314" x2="1074" y2="314" stroke="#14B8A6" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+  <text x="56" y="418" fill="#F8FAFC" font-size="22" font-weight="700">Severity mapping</text>
+  <g font-size="17">
+    <rect x="56" y="442" width="306" height="58" rx="10" fill="#10231C" stroke="#34D399" stroke-opacity="0.5"/><text x="78" y="479" fill="#A7F3D0">0–1 points · LOW</text>
+    <rect x="378" y="442" width="306" height="58" rx="10" fill="#1E2415" stroke="#FBBF24" stroke-opacity="0.5"/><text x="400" y="479" fill="#FDE68A">2–3 points · MEDIUM</text>
+    <rect x="700" y="442" width="306" height="58" rx="10" fill="#2A1A12" stroke="#FB923C" stroke-opacity="0.5"/><text x="722" y="479" fill="#FED7AA">4–5 points · HIGH</text>
+    <rect x="1022" y="442" width="322" height="58" rx="10" fill="#2A1218" stroke="#F87171" stroke-opacity="0.5"/><text x="1044" y="479" fill="#FECACA">6+ points · CRITICAL</text>
+  </g>
+
+  <rect x="56" y="536" width="1288" height="140" rx="16" fill="#101827" stroke="#334155"/>
+  <text x="84" y="576" fill="#F8FAFC" font-size="20" font-weight="700"> invariants</text>
+  <text x="84" y="612" fill="#CBD5E1" font-size="16">• The frontend sends the full answer history; position is recomputed from the flow graph.</text>
+  <text x="84" y="642" fill="#CBD5E1" font-size="16">• The model may only refine the final severity label — it never invents questions.</text>
+  <text x="84" y="670" fill="#CBD5E1" font-size="16">• Each question carries a trauma-sensitive flag so the UI can soften its treatment.</text>
+  <text x="56" y="720" fill="#64748B" font-size="14">SHIELD · triage engine · docs/plans/phase_2.md §2.7</text>
+</svg>

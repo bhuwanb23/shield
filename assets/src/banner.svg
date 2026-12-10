@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F0C29"/><stop offset="0.55" stop-color="#171246"/><stop offset="1" stop-color="#0B1220"/></linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F8FAFC"/><stop offset="0.6" stop-color="#C7D2FE"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06B6D4" stop-opacity="0.30"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0.30"/></linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.035"/></pattern>
+    <radialGradient id="glow"><stop offset="0" stop-color="#4F46E5" stop-opacity="0.35"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="800" fill="url(#bg)"/>
+  <rect width="1600" height="800" fill="url(#grid)"/>
+  <ellipse cx="1260" cy="390" rx="420" ry="380" fill="url(#glow)"/>
+  <ellipse cx="180" cy="730" rx="420" ry="260" fill="url(#glow)" opacity="0.5"/>
+
+  <text x="88" y="150" fill="#22D3EE" font-size="22" font-weight="700" letter-spacing="6">STUDENT SAFETY COMPANION</text>
+  <text x="84" y="270" fill="url(#title)" font-size="126" font-weight="800" letter-spacing="6">SHIELD</text>
+  <text x="90" y="330" fill="#E2E8F0" font-size="29">Student Help for Intercepting Exploitation, Links &amp; Deception</text>
+  <text x="90" y="384" fill="#A5B4FC" font-size="27" font-style="italic">“Intercept the threat. Guide the response. Protect every student.”</text>
+
+  <g>
+    <rect x="88" y="436" width="196" height="50" rx="25" fill="#06B6D4" fill-opacity="0.12" stroke="#22D3EE" stroke-opacity="0.55"/>
+    <text x="186" y="468" text-anchor="middle" fill="#A5F3FC" font-size="20" font-weight="600">Zero storage</text>
+    <rect x="300" y="436" width="286" height="50" rx="25" fill="#7C3AED" fill-opacity="0.14" stroke="#A78BFA" stroke-opacity="0.55"/>
+    <text x="443" y="468" text-anchor="middle" fill="#DDD6FE" font-size="20" font-weight="600">On-device PII stripping</text>
+    <rect x="602" y="436" width="230" height="50" rx="25" fill="#10B981" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.55"/>
+    <text x="717" y="468" text-anchor="middle" fill="#A7F3D0" font-size="20" font-weight="600">GPT-4o assisted</text>
+  </g>
+
+  <g transform="translate(1070,170)">
+    <circle cx="220" cy="230" r="212" fill="none" stroke="#4F46E5" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="220" cy="230" r="164" fill="none" stroke="#22D3EE" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="8 12"/>
+    <g transform="translate(88,78) scale(1.1)">
+      <path d="M128 28 L210 60 V126 C210 176 174 212 128 232 C82 212 46 176 46 126 V60 Z" fill="url(#shield)" stroke="url(#stroke)" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M82 130 H106 L118 102 L136 158 L150 128 H176" fill="none" stroke="#22D3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="1030" y="556" width="246" height="76" rx="16" fill="#141B34" stroke="#22D3EE" stroke-opacity="0.45"/>
+    <text x="1054" y="588" fill="#F8FAFC" font-size="22" font-weight="700">01 · Scan Mode</text>
+    <text x="1054" y="616" fill="#94A3B8" font-size="17">Intercept scams before harm</text>
+    <rect x="1294" y="556" width="246" height="76" rx="16" fill="#1A1224" stroke="#F87171" stroke-opacity="0.45"/>
+    <text x="1318" y="588" fill="#F8FAFC" font-size="22" font-weight="700">02 · Crisis Mode</text>
+    <text x="1318" y="616" fill="#94A3B8" font-size="17">Triage &amp; action after harm</text>
+  </g>
+
+  <text x="88" y="742" fill="#64748B" font-size="17">Rust · WASM · Axum · React · GPT-4o</text>
+  <text x="1512" y="742" text-anchor="end" fill="#64748B" font-size="17">github.com / shield-safety</text>
+</svg>

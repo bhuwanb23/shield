@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F0C29"/><stop offset="1" stop-color="#10202E"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#22D3EE"/></marker>
+  </defs>
+  <rect width="1400" height="700" fill="url(#bg)"/><rect width="1400" height="700" fill="url(#grid)"/>
+  <text x="56" y="64" fill="#F8FAFC" font-size="34" font-weight="800">Privacy pipeline</text>
+  <text x="56" y="98" fill="#94A3B8" font-size="18">Personal information is replaced on the device before the model ever sees the text</text>
+
+  <rect x="56" y="140" width="242" height="150" rx="16" fill="#171A3D" stroke="#4F46E5"/>
+  <text x="78" y="176" fill="#A5B4FC" font-size="14" font-weight="700">ON DEVICE</text>
+  <text x="78" y="214" fill="#F8FAFC" font-size="22" font-weight="700">Raw message</text>
+  <text x="78" y="246" fill="#CBD5E1" font-size="16">Names · emails · phones</text>
+  <text x="78" y="272" fill="#CBD5E1" font-size="16">Cards · addresses · secrets</text>
+
+  <rect x="368" y="140" width="242" height="150" rx="16" fill="#14233A" stroke="#22D3EE"/>
+  <text x="390" y="176" fill="#22D3EE" font-size="14" font-weight="700">WASM · &lt; 1 MS</text>
+  <text x="390" y="214" fill="#F8FAFC" font-size="22" font-weight="700">PII stripper</text>
+  <text x="390" y="246" fill="#A5F3FC" font-family="Consolas, monospace" font-size="15">[EMAIL] [PHONE]</text>
+  <text x="390" y="272" fill="#A5F3FC" font-family="Consolas, monospace" font-size="15">[ADDRESS] [CREDENTIAL]</text>
+
+  <rect x="680" y="140" width="242" height="150" rx="16" fill="#101F2A" stroke="#14B8A6"/>
+  <text x="702" y="176" fill="#5EEAD4" font-size="14" font-weight="700">IN TRANSIT</text>
+  <text x="702" y="214" fill="#F8FAFC" font-size="22" font-weight="700">HTTPS API call</text>
+  <text x="702" y="246" fill="#CBD5E1" font-size="16">Masked text only</text>
+  <text x="702" y="272" fill="#CBD5E1" font-size="16">No file or image upload</text>
+
+  <rect x="992" y="140" width="352" height="150" rx="16" fill="#24121C" stroke="#DC2626"/>
+  <text x="1014" y="176" fill="#FCA5A5" font-size="14" font-weight="700">BACKEND SAFETY NET</text>
+  <text x="1014" y="214" fill="#F8FAFC" font-size="22" font-weight="700">PII guard + sanitizer</text>
+  <text x="1014" y="246" fill="#CBD5E1" font-size="16">Regex re-check · 400 on detection</text>
+  <text x="1014" y="272" fill="#CBD5E1" font-size="16">Prompt-injection patterns blocked</text>
+
+  <line x1="300" y1="215" x2="362" y2="215" stroke="#22D3EE" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="612" y1="215" x2="674" y2="215" stroke="#22D3EE" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="924" y1="215" x2="986" y2="215" stroke="#22D3EE" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <path d="M56 318 H610" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="333" y="312" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="700">Never leaves the device</text>
+
+  <text x="56" y="378" fill="#F8FAFC" font-size="22" font-weight="700">Four standing commitments</text>
+  <g>
+    <rect x="56" y="404" width="314" height="148" rx="14" fill="#10231C" stroke="#34D399" stroke-opacity="0.5"/>
+    <text x="80" y="444" fill="#6EE7B7" font-size="19" font-weight="700">Zero storage</text>
+    <text x="80" y="478" fill="#CBD5E1" font-size="16">Analyze-and-forget. No database,</text>
+    <text x="80" y="504" fill="#CBD5E1" font-size="16">no logs of message content.</text>
+    <rect x="386" y="404" width="314" height="148" rx="14" fill="#14233A" stroke="#22D3EE" stroke-opacity="0.5"/>
+    <text x="410" y="444" fill="#67E8F9" font-size="19" font-weight="700">No account</text>
+    <text x="410" y="478" fill="#CBD5E1" font-size="16">No sign-up, no identity,</text>
+    <text x="410" y="504" fill="#CBD5E1" font-size="16">no tracking profile.</text>
+    <rect x="716" y="404" width="314" height="148" rx="14" fill="#1E1A35" stroke="#A78BFA" stroke-opacity="0.5"/>
+    <text x="740" y="444" fill="#C4B5FD" font-size="19" font-weight="700">No images</text>
+    <text x="740" y="478" fill="#CBD5E1" font-size="16">QR / OCR handled locally;</text>
+    <text x="740" y="504" fill="#CBD5E1" font-size="16">photos are never uploaded.</text>
+    <rect x="1046" y="404" width="298" height="148" rx="14" fill="#2A1218" stroke="#F87171" stroke-opacity="0.5"/>
+    <text x="1070" y="444" fill="#FCA5A5" font-size="19" font-weight="700">No invented advice</text>
+    <text x="1070" y="478" fill="#CBD5E1" font-size="16">Static fallback on failure;</text>
+    <text x="1070" y="504" fill="#CBD5E1" font-size="16">503 for crisis plans.</text>
+  </g>
+  <text x="56" y="608" fill="#64748B" font-size="14">SHIELD · privacy commitments · see docs/01-product-definition.md §3.1</text>
+</svg>
