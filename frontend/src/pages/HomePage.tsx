@@ -57,9 +57,6 @@ export default function HomePage() {
         </Card>
       </section>
 
-      <section id="stats">
-        {/* Stats section — populated in Phase 5 */}
-      </section>
     </div>
   );
 }

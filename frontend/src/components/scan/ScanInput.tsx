@@ -36,6 +36,7 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
   const [strippedPreview, setStrippedPreview] = useState<string | null>(null);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
+  const [placeholderOpacity, setPlaceholderOpacity] = useState(1);
   const [pasteNotice, setPasteNotice] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const clearTimerRef = useRef<number | null>(null);
@@ -44,12 +45,20 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
   const charCount = rawText.length;
   const tooShort = rawText.trim().length < MIN_CHARS;
 
-  // Placeholder cycling (4s) with a simple opacity fade.
+  // Placeholder cycling (4s): fade opacity to 0 over 300ms, swap text, fade back to 1.
   useEffect(() => {
+    let fadeTimer: number | null = null;
     const id = window.setInterval(() => {
-      setPlaceholderIndex((i) => (i + 1) % PLACEHOLDERS.length);
+      setPlaceholderOpacity(0);
+      fadeTimer = window.setTimeout(() => {
+        setPlaceholderIndex((i) => (i + 1) % PLACEHOLDERS.length);
+        setPlaceholderOpacity(1);
+      }, 300);
     }, 4000);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearInterval(id);
+      if (fadeTimer !== null) window.clearTimeout(fadeTimer);
+    };
   }, []);
 
   // Auto-resize the textarea to fit content (max height via CSS).
@@ -131,13 +140,14 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
   };
 
   // PII preview: words present in raw but gone in stripped + placeholders found.
-  const removedWords =
+  const removedAll =
     strippedPreview !== null && strippedPreview !== rawText
       ? rawText
           .split(/\s+/)
           .filter((w) => w.length > 1 && !strippedPreview.includes(w))
-          .slice(0, 4)
       : [];
+  const removedWords = removedAll.slice(0, 4);
+  const extraRemoved = removedAll.length - removedWords.length;
   const placeholders =
     strippedPreview !== null
       ? [...new Set(strippedPreview.match(/\[[A-Z_]+]/g) ?? [])].slice(0, 4)
@@ -157,8 +167,9 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
         onChange={(e) => handleChange(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={PLACEHOLDERS[placeholderIndex] ?? PLACEHOLDERS[0]}
+        style={{ opacity: rawText === "" ? placeholderOpacity : 1 }}
         aria-label="Suspicious message text"
-        className="w-full max-h-64 overflow-y-auto bg-shield-surface/50 border border-shield-border rounded-2xl px-4 py-3 text-shield-foreground placeholder-shield-muted resize-none transition-all duration-200 focus:outline-none focus:border-shield-shieldPurple focus:ring-2 focus:ring-shield-shieldPurple/30 font-mono text-sm leading-relaxed disabled:opacity-60"
+        className="w-full max-h-64 overflow-y-auto bg-shield-surface/50 border border-shield-border rounded-2xl px-4 py-3 text-shield-foreground placeholder-shield-muted resize-none transition-all duration-300 focus:outline-none focus:border-shield-shieldPurple focus:ring-2 focus:ring-shield-shieldPurple/30 font-mono text-sm leading-relaxed disabled:opacity-60"
       />
 
       <div className="flex items-center justify-between gap-2">
@@ -209,6 +220,11 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
               </span>
             ))}
           </div>
+          {extraRemoved > 0 && (
+            <span className="text-xs text-shield-muted">
+              and {extraRemoved} more tokens anonymized
+            </span>
+          )}
           <p className="mt-2 text-xs text-shield-muted">
             This anonymized version is what SHIELD analyzes — your original is
             never sent.

@@ -5,6 +5,7 @@ import type { ScamCategory, Verdict } from "../../types/shield";
 import { Badge } from "../shared/Badge";
 import { Card, type CardGlow } from "../shared/Card";
 import { Spinner } from "../shared/Spinner";
+import { cn } from "../../lib/utils";
 
 /**
  * Verdict card (Phase 5 §5.4): slide-up entry, score count-up over 600ms,
@@ -102,6 +103,16 @@ export function VerdictDisplay({
   isPartial,
 }: VerdictDisplayProps) {
   const config = CONFIG[verdict];
+  // §5.4: partial spinner fades out over 200ms when analysis completes.
+  const [showSpinner, setShowSpinner] = useState(isPartial);
+  useEffect(() => {
+    if (isPartial) {
+      setShowSpinner(true);
+      return;
+    }
+    const id = window.setTimeout(() => setShowSpinner(false), 200);
+    return () => window.clearTimeout(id);
+  }, [isPartial]);
   const motionScore = useMotionValue(0);
   const [displayScore, setDisplayScore] = useState(0);
 
@@ -149,8 +160,13 @@ export function VerdictDisplay({
               {config.label}
             </h2>
             <Badge variant={verdict} label={config.badgeLabel} />
-            {isPartial && (
-              <span className="inline-flex items-center gap-1.5">
+            {showSpinner && (
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 transition-opacity duration-200",
+                  !isPartial && "opacity-0",
+                )}
+              >
                 <Spinner size="xs" color="cyan" label="Updating analysis" />
                 <span className="text-xs text-shield-muted">(updating...)</span>
               </span>
