@@ -1,42 +1,30 @@
 # SHIELD extension
 
-Manifest V3 Chrome extension that brings Scan Mode to the pages students already use. See the [root README](../README.md) and the [Phase 7 specification](../docs/plans/phase_7.md).
+Manifest V3 Chrome extension that brings Scan Mode and the crisis gateway to the pages students already use. See the [root README](../README.md) and the [phase 7 specification](../docs/plans/phase_7.md).
 
-**Status:** ✅ Implemented (Phase 7). Popup, options page, background service worker, icon set, and CRXJS build are in place.
-
-## Surface
-
-- **Popup (400×600)** — paste a message, link, or QR text; get verdict, confidence, red flags, and action steps. Compact crisis gateway with all six scenarios.
-- **Background service worker** — owns the `POST /api/analyze` call (30s timeout), maps failures to the shared `ShieldError` shape, and manages `chrome.storage.session`.
-- **Options page** — "Open SHIELD in full tab" plus the version string.
-- **Privacy** — PII is stripped in the popup before anything leaves the browser; only `last_result` and `last_text` are ever stored, and only for the browser session.
+**Status:** ✅ Phase 7 implemented. The MV3 manifest, popup, options page, background service worker, shared API/PII helpers, tests, icon generation, and a validated `dist/` build are present.
 
 ## Commands
 
 ```bash
-pnpm install
-pnpm icons          # regenerate public/icons/*.png from the SHIELD logo geometry
-pnpm typecheck
-pnpm test           # vitest — shared helpers, popup components, manifest contract
-pnpm build          # CRXJS build → dist/, then postbuild renames the SW to background.js
-pnpm validate:dist  # structural checks on dist/ (25 assertions)
+pnpm --dir extension dev            # Vite build --watch
+pnpm --dir extension build          # production build + postbuild validation
+pnpm --dir extension test           # Vitest
+pnpm --dir extension typecheck      # strict TypeScript check
+pnpm --dir extension icons          # regenerate popup/toolbar icons
+pnpm --dir extension validate:dist  # verify built extension output
 ```
 
-## Loading it
+## Layout
 
-1. `pnpm build`
-2. Open `chrome://extensions` and enable **Developer mode**
-3. **Load unpacked** → select `extension/dist/`
+- `manifest.json` — MV3 permissions, popup, options, background worker
+- `src/popup/` — scan input, result, crisis gateway, loading states
+- `src/background/` — service worker
+- `src/options/` — settings page
+- `src/shared/` — API client, PII helpers, scenario mapping, formatting
+- `public/icons/` — 16/32/48/128px icons generated from the SHIELD mark
+- `scripts/` — icon generation, post-build validation, local dist server
 
-## Configuration
+The popup uses API-only mode by default (Layers 2 and 3), keeping WASM out of the service-worker-adjacent context. No message content is persisted.
 
-Copy `.env.example` to `.env.local`:
-
-- `VITE_API_BASE_URL` — edge origin used by the service worker (defaults to `https://shield-edge.workers.dev`)
-- `VITE_PWA_URL` — deployed PWA origin; when set, crisis scenarios open `${VITE_PWA_URL}/crisis/<scenario>` in a full tab
-
-## Notes
-
-- The popup runs **API-only** (no WASM): the on-device classifier is omitted, so scoring uses the backend's Layers 2+3.
-- `dist/background.js` is the CRXJS service-worker loader; the worker chunk lives in `dist/assets/`.
-- No sourcemaps are emitted — extension sourcemaps are readable by anyone who loads the unpacked build.
+Diagram: [Scan Mode user journey](../assets/images/scan-mode-flow.png).

@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/shared/Layout";
 import { PageSkeleton } from "./components/shared/PageSkeleton";
+import { UpdateBanner } from "./components/shared/UpdateBanner";
 
 // Every page is code-split (§4.4) and rendered inside <Layout>.
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -38,6 +39,8 @@ function App() {
             </Routes>
           </Suspense>
         </Layout>
+        {/* §8.2 — outside <Layout> so a route change never unmounts it. */}
+        <UpdateBanner />
       </BrowserRouter>
     </QueryClientProvider>
   );

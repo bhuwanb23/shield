@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
-description = "SHIELD backend API (Rust + Axum on Fly.io) — Phase 2.1–2.3: Axum setup, data models, middleware stack. Route logic lands in 2.6–2.9."
+description = "SHIELD backend API (Rust + Axum on Fly.io) — middleware, OpenAI integration, prompts, embedded triage data, and all Phase 2 routes."
 
 [[bin]]
 name = "shield-backend"

@@ -4,9 +4,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F46E5' stroke-width='2'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0F0C29" />
     <meta name="description" content="SHIELD — real-time scam detection and crisis guidance, built for students." />
     <title>SHIELD — Your safety shield online</title>
+
+    <!-- PWA (§8.1) -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0F0C29" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0F0C29" />
+
+    <!-- iOS Safari installability (§8.1) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SHIELD" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <link rel="apple-touch-startup-image" href="/splashscreens/apple-splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" />
+    <link rel="apple-touch-startup-image" href="/splashscreens/apple-splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" />
+    <link rel="apple-touch-startup-image" href="/splashscreens/apple-splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" />
+    <link rel="apple-touch-startup-image" href="/splashscreens/apple-splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" />
+    <link rel="apple-touch-startup-image" href="/splashscreens/apple-splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" />
+    <link rel="apple-touch-startup-image" href="/splashscreens/apple-splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" />
+
+    <!-- Microsoft tile (§8.1) -->
+    <meta name="msapplication-TileColor" content="#0F0C29" />
+    <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
   </head>
   <body>
     <div id="root"></div>

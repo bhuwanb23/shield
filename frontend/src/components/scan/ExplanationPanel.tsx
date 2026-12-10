@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, WifiOff } from "lucide-react";
 import type { Layer1Result, Layer3Result } from "../../types/shield";
 import { Card } from "../shared/Card";
 import { Spinner } from "../shared/Spinner";
@@ -19,6 +19,8 @@ export interface ExplanationPanelProps {
   layer2Score: number | null;
   finalScore: number | null;
   weightsLabel: string;
+  /** §8.2 — the result came from on-device layers only. */
+  offline?: boolean;
 }
 
 const fmt = (v: number | null | undefined) => (v === null || v === undefined ? "N/A" : `${v}`);
@@ -31,6 +33,7 @@ export function ExplanationPanel({
   layer2Score,
   finalScore,
   weightsLabel,
+  offline = false,
 }: ExplanationPanelProps) {
   const [showTech, setShowTech] = useState(false);
 
@@ -81,6 +84,18 @@ export function ExplanationPanel({
       <h3 className="text-sm font-semibold text-shield-foreground">
         What SHIELD Found
       </h3>
+      {offline && (
+        <div className="mt-2 flex items-start gap-2 rounded-lg border border-shield-warningAmber/30 bg-shield-warningAmber/10 px-3 py-2">
+          <WifiOff
+            size={14}
+            aria-hidden="true"
+            className="mt-0.5 flex-shrink-0 text-shield-warningAmber"
+          />
+          <p className="text-xs text-shield-warningAmber">
+            Offline result — on-device analysis only. Confidence is capped at 75%.
+          </p>
+        </div>
+      )}
       <p className="text-sm text-shield-foreground leading-relaxed mt-2">
         {explanation}
       </p>

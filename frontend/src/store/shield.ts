@@ -34,6 +34,10 @@ export interface ShieldState {
   planStatus: PlanStatus;
   activeMode: ActiveMode;
   wasmReady: boolean;
+  /** §8.3 — true after the first successful scan; gates the install prompt. */
+  hasCompletedFirstScan: boolean;
+  /** §8.2 — true when the last scan ran without the Layer 2 API call. */
+  scanOffline: boolean;
 }
 
 export interface ShieldActions {
@@ -54,6 +58,8 @@ export interface ShieldActions {
   resetCrisis: () => void;
   setActiveMode: (mode: ActiveMode) => void;
   setWasmReady: (ready: boolean) => void;
+  setCompletedFirstScan: () => void;
+  setScanOffline: (offline: boolean) => void;
 }
 
 export type ShieldStore = ShieldState & ShieldActions;
@@ -73,6 +79,8 @@ const initialState: ShieldState = {
   planStatus: "idle",
   activeMode: "scan",
   wasmReady: false,
+  hasCompletedFirstScan: false,
+  scanOffline: false,
 };
 
 const crisisDefaults = {
@@ -97,7 +105,13 @@ export const useShieldStore = create<ShieldStore>()(
 
       setScanResult: (result) =>
         set(
-          { scanResult: result, scanStatus: "success", scanError: null },
+          {
+            scanResult: result,
+            scanStatus: "success",
+            scanError: null,
+            // §8.3: the install prompt unlocks after the first real result.
+            hasCompletedFirstScan: true,
+          },
           false,
           "setScanResult",
         ),
@@ -107,7 +121,13 @@ export const useShieldStore = create<ShieldStore>()(
 
       clearScan: () =>
         set(
-          { inputText: "", scanResult: null, scanStatus: "idle", scanError: null },
+          {
+            inputText: "",
+            scanResult: null,
+            scanStatus: "idle",
+            scanError: null,
+            scanOffline: false,
+          },
           false,
           "clearScan",
         ),
@@ -152,6 +172,11 @@ export const useShieldStore = create<ShieldStore>()(
       setActiveMode: (mode) => set({ activeMode: mode }, false, "setActiveMode"),
 
       setWasmReady: (ready) => set({ wasmReady: ready }, false, "setWasmReady"),
+
+      setCompletedFirstScan: () =>
+        set({ hasCompletedFirstScan: true }, false, "setCompletedFirstScan"),
+
+      setScanOffline: (offline) => set({ scanOffline: offline }, false, "setScanOffline"),
     }),
     { name: "SHIELD", enabled: import.meta.env.DEV },
   ),

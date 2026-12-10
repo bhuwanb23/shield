@@ -6,7 +6,9 @@ import { ResourceLinks } from "../components/crisis/ResourceLinks";
 import { SaveCrisisPlan } from "../components/crisis/SaveCrisisPlan";
 import { Badge, type BadgeVariant } from "../components/shared/Badge";
 import { Button } from "../components/shared/Button";
+import { Card } from "../components/shared/Card";
 import { triageFlows } from "../data/triageFlows";
+import { useNetworkStatus } from "../hooks/useNetworkStatus";
 import { useShieldStore } from "../store/shield";
 import type { TriageSeverity } from "../types/shield";
 
@@ -29,6 +31,7 @@ export default function ActionPlanPage() {
   const triageSeverity = useShieldStore((s) => s.triageSeverity);
   const isMinor = useShieldStore((s) => s.isMinor);
   const resetCrisis = useShieldStore((s) => s.resetCrisis);
+  const { isOnline } = useNetworkStatus();
 
   useEffect(() => {
     if (actionPlan === null || activeScenario === null) {
@@ -68,6 +71,15 @@ export default function ActionPlanPage() {
           <Badge variant="uncertain" label={severity.toUpperCase()} size="sm" />
         </div>
       </section>
+
+      {!isOnline && (
+        <Card padding="md" glow="none" className="border-shield-warningAmber/40">
+          <p className="text-sm text-shield-foreground">
+            You&apos;re offline — this plan was built from SHIELD&apos;s built-in guidance.
+            Every step below still works without a connection.
+          </p>
+        </Card>
+      )}
 
       <div id="crisis-plan-content">
         <ActionPlan plan={actionPlan} scenario={activeScenario} severity={severity} />

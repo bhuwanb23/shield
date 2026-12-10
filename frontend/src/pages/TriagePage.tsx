@@ -6,6 +6,7 @@ import { Card } from "../components/shared/Card";
 import { Spinner } from "../components/shared/Spinner";
 import { buildFallbackPlan } from "../data/actionPlanTemplates";
 import { triageFlows } from "../data/triageFlows";
+import { useNetworkStatus } from "../hooks/useNetworkStatus";
 import { generatePlan } from "../lib/api";
 import { useShieldStore } from "../store/shield";
 import {
@@ -36,6 +37,7 @@ export default function TriagePage() {
   const setPlanStatus = useShieldStore((s) => s.setPlanStatus);
   const setActionPlan = useShieldStore((s) => s.setActionPlan);
 
+  const { isOnline } = useNetworkStatus();
   const [planError, setPlanError] = useState(false);
   const triageResultRef = useRef<PlanTriageResult | null>(null);
   const retriedRef = useRef(false);
@@ -56,6 +58,21 @@ export default function TriagePage() {
       if (!valid) return;
       setPlanStatus("loading");
       setPlanError(false);
+
+      // §8.2 — offline: skip the API and go straight to the local template.
+      // Crisis guidance must never be blocked on connectivity.
+      if (!isOnline) {
+        const fallback = buildFallbackPlan(
+          scenario,
+          result.severity,
+          result.isMinor ? true : null,
+        );
+        setActionPlan(fallback);
+        setPlanStatus("success");
+        navigate(`/crisis/${scenario}/plan`);
+        return;
+      }
+
       try {
         const plan = await generatePlan(scenario, result);
         setActionPlan(plan);
@@ -78,7 +95,7 @@ export default function TriagePage() {
         }
       }
     },
-    [valid, scenario, setActionPlan, setPlanStatus, navigate],
+    [valid, scenario, isOnline, setActionPlan, setPlanStatus, navigate],
   );
 
   const handleTriageComplete = useCallback(
@@ -153,8 +170,12 @@ export default function TriagePage() {
       {loading && (
         <div className="fixed inset-0 bg-shield-deepNavy/80 backdrop-blur-sm flex flex-col items-center justify-center gap-4 z-50">
           <Spinner size="lg" color="cyan" />
-          <p className="text-shield-foreground font-medium">Building your action plan...</p>
-          <p className="text-shield-muted text-sm">This takes about 5 seconds</p>
+          <p className="text-shield-foreground font-medium">
+            {isOnline ? "Building your action plan..." : "Building your plan from local data..."}
+          </p>
+          <p className="text-shield-muted text-sm">
+            {isOnline ? "This takes about 5 seconds" : "No connection needed"}
+          </p>
         </div>
       )}
     </div>

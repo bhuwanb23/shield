@@ -149,6 +149,56 @@ const FALLBACK_STEPS = [
   "If money was already sent, contact your bank immediately",
 ];
 
+/** §8.2 — shown in place of the GPT-4o explanation while offline. */
+export const OFFLINE_EXPLANATION =
+  "You're offline, so this verdict comes from on-device analysis only. The AI explanation needs a connection — reconnect and scan again for the full picture.";
+
+/** §8.2 — offline confidence ceiling: two local layers are weaker evidence. */
+export const OFFLINE_CONFIDENCE_CAP = 75;
+
+/**
+ * §8.2 offline result: Layers 1 + 3 only, renormalized 57/43 (the same
+ * weighting `mergeLayerScores` applies when Layer 2 is missing), with the
+ * confidence capped at 75 because no LLM corroboration exists.
+ */
+export function buildOfflineResult(
+  l1: Layer1Result | null,
+  l3: Layer3Result | null,
+): AnalyzeResponse {
+  const merged = mergeLayerScores({
+    s1: l1?.score ?? null,
+    s2: null,
+    s3: l3?.score ?? null,
+  });
+  const redFlags: RedFlag[] = l3
+    ? l3.matchedPatterns.map((p) => ({
+        name: p.name,
+        severity: p.severity,
+        explanation: p.explanation,
+      }))
+    : [];
+
+  return {
+    score: merged.score,
+    verdict: merged.verdict,
+    confidence: Math.min(merged.confidence, OFFLINE_CONFIDENCE_CAP),
+    explanation: OFFLINE_EXPLANATION,
+    redFlags,
+    actionSteps: FALLBACK_STEPS,
+    category: "none",
+    layerScores: {
+      onDeviceRf: l1?.score ?? null,
+      ragMatch: l3?.score ?? null,
+      llm: 50,
+      finalWeighted: merged.score,
+    },
+  };
+}
+
+function isOffline(): boolean {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
 function asShieldError(err: unknown): ShieldError {
   if (
     typeof err === "object" &&
@@ -193,6 +243,7 @@ export function useAnalyze(): UseAnalyzeReturn {
   const setScanResult = useShieldStore((s) => s.setScanResult);
   const setScanError = useShieldStore((s) => s.setScanError);
   const setScanStatus = useShieldStore((s) => s.setScanStatus);
+  const setScanOffline = useShieldStore((s) => s.setScanOffline);
   const clearScan = useShieldStore((s) => s.clearScan);
 
   const [layer1Result, setLayer1Result] = useState<Layer1Result | null>(null);
@@ -225,6 +276,7 @@ export function useAnalyze(): UseAnalyzeReturn {
       setLayer2Result(null);
       setFinalResult(null);
       setError(null);
+      setScanOffline(false);
       setScanStatus("loading");
 
       // Step 2 — local layers in parallel (never rejects; null = unavailable).
@@ -240,6 +292,29 @@ export function useAnalyze(): UseAnalyzeReturn {
         l3Settled.status === "fulfilled" ? l3Settled.value : null;
       if (l1 !== null) setLayer1Result(l1);
       if (l3 !== null) setLayer3Result(l3);
+
+      // Step 2b (§8.2) — offline: skip the API entirely and answer from the
+      // on-device layers. No request is attempted, so nothing hangs.
+      if (isOffline()) {
+        if (l1 !== null || l3 !== null) {
+          const offlineResult = buildOfflineResult(l1, l3);
+          setFinalResult(offlineResult);
+          setScanResult(offlineResult);
+          setScanOffline(true);
+          setPhase("complete");
+          return;
+        }
+        const offlineFailure: ShieldError = {
+          code: "NETWORK",
+          message:
+            "You're offline and on-device analysis is unavailable. Reconnect to run a full scan.",
+          retryable: true,
+        };
+        setError(offlineFailure);
+        setScanError(offlineFailure);
+        setPhase("error");
+        return;
+      }
 
       // Step 3 — API call, forwarding local layer scores to the backend.
       setPhase("api_call");
@@ -335,7 +410,14 @@ export function useAnalyze(): UseAnalyzeReturn {
       setScanError(failure);
       setPhase("error");
     },
-    [classifyText, matchPatterns, setScanResult, setScanError, setScanStatus],
+    [
+      classifyText,
+      matchPatterns,
+      setScanResult,
+      setScanError,
+      setScanStatus,
+      setScanOffline,
+    ],
   );
 
   return {

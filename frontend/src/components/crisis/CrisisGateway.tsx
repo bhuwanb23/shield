@@ -134,7 +134,9 @@ export function CrisisGateway({ onSelectScenario }: CrisisGatewayProps) {
               <h2 className="text-base font-semibold text-shield-foreground mb-1">
                 {triageFlows[scenario].displayName}
               </h2>
-              <p className="text-sm text-shield-muted leading-snug">{description}</p>
+              {/* pr-20 keeps the text clear of the absolutely positioned
+                  badge at narrow widths instead of running underneath it. */}
+              <p className="text-sm text-shield-muted leading-snug pr-20">{description}</p>
               <div className="absolute bottom-4 right-4">
                 <Badge variant={badgeVariant} label={badgeLabel} size="sm" />
               </div>

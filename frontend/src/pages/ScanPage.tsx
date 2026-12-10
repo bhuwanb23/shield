@@ -38,6 +38,7 @@ const CATEGORY_TO_SCENARIO: Partial<Record<string, CrisisScenario>> = {
 export default function ScanPage() {
   const navigate = useNavigate();
   const setScenario = useShieldStore((s) => s.setScenario);
+  const scanOffline = useShieldStore((s) => s.scanOffline);
   const { isReady: wasmReady } = useWasmEngine();
 
   const {
@@ -112,7 +113,9 @@ export default function ScanPage() {
 
   const weightsLabel =
     finalResult !== null
-      ? `L1 40% · L2 30% · L3 30% (final ${finalResult.score})`
+      ? scanOffline
+        ? `L1 57% · L3 43% (offline, final ${finalResult.score})`
+        : `L1 40% · L2 30% · L3 30% (final ${finalResult.score})`
       : "L1 40% · L2 30% · L3 30%";
 
   const showEmptyState =
@@ -233,6 +236,7 @@ export default function ScanPage() {
           layer2Score={finalResult?.layerScores.llm ?? null}
           finalScore={finalResult?.score ?? null}
           weightsLabel={weightsLabel}
+          offline={scanOffline}
         />
 
         {finalResult !== null && (
