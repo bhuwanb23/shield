@@ -4,9 +4,29 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
-description = "SHIELD on-device ML engine — Rust/WASM browser classifier (wasm-bindgen exports land in Phase 1)."
+description = "SHIELD on-device ML engine — Rust/WASM browser classifier (Phase 1)."
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+serde-wasm-bindgen = "0.6"
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+regex = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+console_error_panic_hook = "0.1"
+
+# Native training binary (Phase 1.4): reads the labeled CSV, trains the
+# Random Forest, and emits src/trained_forest.rs. Never shipped to browser.
+[[bin]]
+name = "train_forest"
+path = "src/bin/train_forest.rs"
+required-features = []
+
+[profile.release]
+debug = false
+strip = true
