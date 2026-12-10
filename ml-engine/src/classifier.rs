@@ -120,10 +120,18 @@ mod tests {
 
     #[test]
     fn scam_scores_high_clean_low() {
+        // Spec 1.7 Test 1 (>70) and Test 2 (<35) thresholds.
         let scam = classify_text("URGENT: You have been selected for a remote job earning $800/day! No experience needed. Send $50 training fee via gift card to get started. Limited spots — ACT NOW! Click here: bit.ly/job123");
         let clean = classify_text("Hi! Just wanted to confirm our meeting tomorrow at 2pm in the conference room. Let me know if that works for you.");
-        assert!(scam.score > 60, "scam {scam:?}");
-        assert!(clean.score < 40, "clean {clean:?}");
+        assert!(scam.score > 70, "scam {scam:?}");
+        assert!(clean.score < 35, "clean {clean:?}");
         assert!(scam.contributing_flags.len() <= 3);
+    }
+
+    #[test]
+    fn ambiguous_scores_mid_range() {
+        // Spec 1.7 Test 4: referral-style money text, no urgency/threat/link → 35–69.
+        let ambig = classify_text("Hey! I found this great opportunity to earn extra income from home. It's totally legitimate — my friend made $200 last week. Interested?");
+        assert!((35..=69).contains(&ambig.score), "ambiguous {ambig:?}");
     }
 }

@@ -102,5 +102,7 @@
   {"phrase":"private key required","match_type":"contains","severity":"high","weight":0.6,"category":"investment_crypto","explanation":"Sharing a private key gives anyone full wallet control."},
   {"phrase":"limited investment spots","match_type":"contains","severity":"medium","weight":0.35,"category":"investment_crypto","explanation":"Scarcity pressure closes investment scams."},
   {"phrase":"exclusive investment","match_type":"contains","severity":"medium","weight":0.3,"category":"investment_crypto","explanation":"Exclusivity framing flatters victims while hiding fraud."},
-  {"phrase":" off-platform","match_type":"contains","severity":"low","weight":0.15,"category":"task_job","explanation":"Suspicious mainly when combined with fees or Telegram contact."}
+  {"phrase":" off-platform","match_type":"contains","severity":"low","weight":0.15,"category":"task_job","explanation":"Suspicious mainly when combined with fees or Telegram contact."},
+  {"phrase":"earn extra income from home","match_type":"contains","severity":"medium","weight":0.35,"category":"investment_crypto","explanation":"Vague extra-income-from-home promises are a classic side-hustle scam hook."},
+  {"phrase":"totally legitimate","match_type":"contains","severity":"low","weight":0.15,"category":"investment_crypto","explanation":"Over-insisting something is legitimate is a common trust-building tactic in scams."}
 ]

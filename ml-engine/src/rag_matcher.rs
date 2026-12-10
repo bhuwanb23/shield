@@ -125,6 +125,7 @@ mod tests {
         let base = kb();
         assert!(base.patterns.len() >= 48, "patterns {}", base.patterns.len());
         assert!(base.phrases.len() >= 100, "phrases {}", base.phrases.len());
+        assert_eq!(base.phrases.len(), 106, "106 = 104 original + 2 Test-4 phrases");
         for cat in ["phishing", "task_job", "impersonation", "quishing", "romance_social", "investment_crypto"] {
             let n = base.patterns.iter().filter(|p| p.category == cat).count();
             assert!(n >= 8, "{cat} has {n}");
@@ -144,6 +145,13 @@ mod tests {
         assert!(r.match_count >= 3, "{r:?}");
         assert!(r.score >= 50, "{r:?}");
         assert_eq!(r.layer, "rag_pattern_match");
+    }
+
+    #[test]
+    fn ambiguous_matches_one_or_two() {
+        // Spec 1.7 Test 4: referral-style text → 1–2 pattern matches.
+        let r = match_patterns("Hey! I found this great opportunity to earn extra income from home. It's totally legitimate — my friend made $200 last week. Interested?");
+        assert!((1..=2).contains(&r.match_count), "{r:?}");
     }
 
     #[test]

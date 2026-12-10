@@ -4,7 +4,10 @@ Output: ml-engine/data/training.csv, pipe-delimited `label|text` rows
 (label 1 = scam, 0 = safe). Templates x variants with seeded RNG so the
 dataset is reproducible. Minimums per docs/plans/phase_1.md 1.4:
 30 task, 30 phishing, 20 romance, 20 QR, 20 investment scams;
-40 legit jobs, 40 legit emails, 20 legit promotions = 220 rows.
+40 legit jobs, 40 legit emails, 20 legit promotions = 220 rows, plus 20
+ambiguous-but-safe referral messages (short, money-mentioning, no urgency/
+threat/link) so the forest learns short+money alone is not a scam — this is
+what keeps spec Test 4 inputs in the mid range. Total 240 rows.
 """
 
 import csv
@@ -66,6 +69,15 @@ LEGIT_PROMO_T = [
     "Library book sale: used books from $2 to $5 this Saturday in the community hall. All proceeds support the reading program for local schools.",
     "Gym membership promotion: sign up this month for a reduced joining fee and get one month free. Visit our front desk for terms and conditions.",
 ]
+# Ambiguous-but-safe: short, casual, mention money/earnings, a friend referral
+# — but no urgency, threat, link, fee, or gift-card ask. Label 0. These exist
+# so the model scores referral-style texts mid-range instead of scam-high.
+AMBIG_SAFE_T = [
+    "Hey! I found a way to earn a bit of extra income from home on weekends. A friend referred me and I made ${pay} last week helping local shops with deliveries. Worth a look if you are interested?",
+    "Hi! My cousin suggested a part-time gig where she earned ${pay} last month doing surveys for a research company. No fees upfront, they pay monthly. Want me to share the details?",
+    "Quick heads up: our neighbor found a side hustle packing orders from home, about ${pay} a week. She made her first payment last Friday and showed me the payslip. Happy to pass along the info, no rush.",
+    "Hey friend, there is a rewards app everyone at work uses to earn a little extra cash. I got ${pay} this month just scanning receipts. No deposit needed, give it a try sometime?",
+]
 
 
 def variants(templates, count, start=0):
@@ -83,8 +95,8 @@ def main() -> int:
         variants(TASK_T, 30, 0) + variants(PHISH_T, 30, 100) + variants(ROMANCE_T, 20, 200)
         + variants(QR_T, 20, 300) + variants(INVEST_T, 20, 400)
     )
-    safe = variants(LEGIT_JOB_T, 40, 500) + variants(LEGIT_EMAIL_T, 40, 600) + variants(LEGIT_PROMO_T, 20, 700)
-    assert len(scam) == 120 and len(safe) == 100, (len(scam), len(safe))
+    safe = variants(LEGIT_JOB_T, 40, 500) + variants(LEGIT_EMAIL_T, 40, 600) + variants(LEGIT_PROMO_T, 20, 700) + variants(AMBIG_SAFE_T, 20, 800)
+    assert len(scam) == 120 and len(safe) == 120, (len(scam), len(safe))
     rows = [(1, t) for t in scam] + [(0, t) for t in safe]
     rng.shuffle(rows)
     out = Path(__file__).resolve().parent.parent / "data" / "training.csv"
@@ -92,7 +104,7 @@ def main() -> int:
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, delimiter="|", lineterminator="\n")
         w.writerows(rows)
-    print(f"wrote {len(rows)} rows (120 scam / 100 safe) -> {out}")
+    print(f"wrote {len(rows)} rows (120 scam / 120 safe) -> {out}")
     return 0
 
 

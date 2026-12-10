@@ -26,7 +26,4 @@ console_error_panic_hook = "0.1"
 name = "train_forest"
 path = "src/bin/train_forest.rs"
 required-features = []
-
-[profile.release]
-debug = false
-strip = true
+# [profile.release] lives in the workspace root Cargo.toml (strip/lto).
