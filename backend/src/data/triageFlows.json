@@ -1,0 +1,294 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "sextortion",
+      "questions": [
+        {
+          "index": 0,
+          "text": "Has someone threatened to share private images of you?",
+          "yes_label": "Yes, they threatened me",
+          "no_label": "No threats so far",
+          "is_sensitive": true,
+          "yes_next": 1,
+          "no_next": 4,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 1,
+          "text": "Has any private content already been shared?",
+          "yes_label": "Yes, it was shared",
+          "no_label": "Not shared yet",
+          "is_sensitive": true,
+          "yes_next": 2,
+          "no_next": 2,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 2,
+          "text": "Were you under 18 when this content was created?",
+          "yes_label": "Yes, under 18",
+          "no_label": "I was 18 or older",
+          "is_sensitive": true,
+          "yes_next": 3,
+          "no_next": 3,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 3,
+          "text": "Is the threat or sharing still happening now?",
+          "yes_label": "Yes, still happening",
+          "no_label": "It has stopped",
+          "is_sensitive": false,
+          "yes_next": 4,
+          "no_next": 4,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 4,
+          "text": "Have you saved screenshots or other evidence safely?",
+          "yes_label": "Yes, I saved evidence",
+          "no_label": "No evidence saved",
+          "is_sensitive": false,
+          "yes_next": null,
+          "no_next": null,
+          "severity_contribution": "medium"
+        }
+      ]
+    },
+    {
+      "scenario_id": "deepfake",
+      "questions": [
+        {
+          "index": 0,
+          "text": "Is there fake private content of you online?",
+          "yes_label": "Yes, fake content exists",
+          "no_label": "No fake content",
+          "is_sensitive": true,
+          "yes_next": 1,
+          "no_next": 2,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 1,
+          "text": "Has it been shared with other people?",
+          "yes_label": "Yes, widely shared",
+          "no_label": "Not shared much",
+          "is_sensitive": true,
+          "yes_next": 2,
+          "no_next": 2,
+          "severity_contribution": "medium"
+        },
+        {
+          "index": 2,
+          "text": "Were you under 18 when this content was created?",
+          "yes_label": "Yes, under 18",
+          "no_label": "I was 18 or older",
+          "is_sensitive": true,
+          "yes_next": 3,
+          "no_next": 3,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 3,
+          "text": "Is it still being shared now?",
+          "yes_label": "Yes, still shared",
+          "no_label": "Sharing stopped",
+          "is_sensitive": false,
+          "yes_next": 4,
+          "no_next": 4,
+          "severity_contribution": "medium"
+        },
+        {
+          "index": 4,
+          "text": "Have you saved screenshots or other evidence safely?",
+          "yes_label": "Yes, I saved evidence",
+          "no_label": "No evidence saved",
+          "is_sensitive": false,
+          "yes_next": null,
+          "no_next": null,
+          "severity_contribution": "low"
+        }
+      ]
+    },
+    {
+      "scenario_id": "money_sent",
+      "questions": [
+        {
+          "index": 0,
+          "text": "Have you sent money, gift cards, or crypto to someone?",
+          "yes_label": "Yes, I sent something",
+          "no_label": "I sent nothing",
+          "is_sensitive": false,
+          "yes_next": 1,
+          "no_next": 2,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 1,
+          "text": "Were you pressured or threatened to send it?",
+          "yes_label": "Yes, I felt pressured",
+          "no_label": "No pressure",
+          "is_sensitive": true,
+          "yes_next": 2,
+          "no_next": 2,
+          "severity_contribution": "medium"
+        },
+        {
+          "index": 2,
+          "text": "Have you told your bank or the platform yet?",
+          "yes_label": "Yes, I reported it",
+          "no_label": "Not yet",
+          "is_sensitive": false,
+          "yes_next": 3,
+          "no_next": 3,
+          "severity_contribution": "low"
+        },
+        {
+          "index": 3,
+          "text": "Do you still have the chats or receipts?",
+          "yes_label": "Yes, I kept them",
+          "no_label": "No records left",
+          "is_sensitive": false,
+          "yes_next": null,
+          "no_next": null,
+          "severity_contribution": "medium"
+        }
+      ]
+    },
+    {
+      "scenario_id": "account_hacked",
+      "questions": [
+        {
+          "index": 0,
+          "text": "Has someone taken over one of your accounts?",
+          "yes_label": "Yes, account taken over",
+          "no_label": "Not taken over",
+          "is_sensitive": false,
+          "yes_next": 1,
+          "no_next": 2,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 1,
+          "text": "Are you locked out of your main account?",
+          "yes_label": "Yes, locked out",
+          "no_label": "I can still log in",
+          "is_sensitive": false,
+          "yes_next": 2,
+          "no_next": 2,
+          "severity_contribution": "medium"
+        },
+        {
+          "index": 2,
+          "text": "Have you changed passwords on your other accounts?",
+          "yes_label": "Yes, passwords changed",
+          "no_label": "Not changed yet",
+          "is_sensitive": false,
+          "yes_next": 3,
+          "no_next": 3,
+          "severity_contribution": "low"
+        },
+        {
+          "index": 3,
+          "text": "Do you have payment info linked to your accounts?",
+          "yes_label": "Yes, payments linked",
+          "no_label": "No payments linked",
+          "is_sensitive": false,
+          "yes_next": null,
+          "no_next": null,
+          "severity_contribution": "high"
+        }
+      ]
+    },
+    {
+      "scenario_id": "impersonation",
+      "questions": [
+        {
+          "index": 0,
+          "text": "Is someone pretending to be you online?",
+          "yes_label": "Yes, fake profiles exist",
+          "no_label": "No impersonation",
+          "is_sensitive": false,
+          "yes_next": 1,
+          "no_next": 2,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 1,
+          "text": "Have they asked your contacts for money?",
+          "yes_label": "Yes, asked for money",
+          "no_label": "No money requests",
+          "is_sensitive": false,
+          "yes_next": 2,
+          "no_next": 2,
+          "severity_contribution": "medium"
+        },
+        {
+          "index": 2,
+          "text": "Have you reported the fake account?",
+          "yes_label": "Yes, I reported it",
+          "no_label": "Not reported yet",
+          "is_sensitive": false,
+          "yes_next": 3,
+          "no_next": 3,
+          "severity_contribution": "low"
+        },
+        {
+          "index": 3,
+          "text": "Were you under 18 when this started?",
+          "yes_label": "Yes, under 18",
+          "no_label": "I was 18 or older",
+          "is_sensitive": false,
+          "yes_next": null,
+          "no_next": null,
+          "severity_contribution": "medium"
+        }
+      ]
+    },
+    {
+      "scenario_id": "not_sure",
+      "questions": [
+        {
+          "index": 0,
+          "text": "Is someone pressuring you for money or private images?",
+          "yes_label": "Yes, feeling pressured",
+          "no_label": "No pressure",
+          "is_sensitive": true,
+          "yes_next": 1,
+          "no_next": 2,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 1,
+          "text": "Have you already sent anything to them?",
+          "yes_label": "Yes, I sent something",
+          "no_label": "I sent nothing",
+          "is_sensitive": true,
+          "yes_next": 2,
+          "no_next": 2,
+          "severity_contribution": "high"
+        },
+        {
+          "index": 2,
+          "text": "Do you feel unsafe contacting them again?",
+          "yes_label": "Yes, feels unsafe",
+          "no_label": "Safe to stop contact",
+          "is_sensitive": true,
+          "yes_next": 3,
+          "no_next": 3,
+          "severity_contribution": "medium"
+        },
+        {
+          "index": 3,
+          "text": "Has anyone else seen these messages?",
+          "yes_label": "Others have seen them",
+          "no_label": "Only between us",
+          "is_sensitive": false,
+          "yes_next": null,
+          "no_next": null,
+          "severity_contribution": "low"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 # Pin the Rust toolchain so every developer (and CI/Docker) builds with
-# the exact same compiler. See docs/02-revised-tech-stack.md (Rust 1.82).
+# the exact same compiler. Bumped 1.82 -> stable: the current Cargo.lock
+# resolves edition-2024 crates (rand_pcg 0.10 via quinn-proto, via
+# reqwest's http3 feature) plus crates whose MSRV is 1.88-1.89
+# (time-core 0.1.9, uuid 1.29.3), which cargo 1.82-1.85 cannot build;
+# this broke the Docker build. `stable` tracks the current compiler.
 [toolchain]
-channel = "1.82"
+channel = "stable"
 profile = "minimal"
 components = ["rustfmt", "clippy"]

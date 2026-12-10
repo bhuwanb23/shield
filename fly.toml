@@ -1,0 +1,29 @@
+# SHIELD backend — Fly.io deployment (docs/plans/phase_2.md §2.10).
+# App: shield-api, region iad (N. Virginia). Secrets (never commit):
+#   fly secrets set OPENAI_API_KEY=... [SENTRY_DSN=...]
+app = "shield-api"
+primary_region = "iad"
+
+[build]
+  dockerfile = "backend/Dockerfile"
+
+[env]
+  SHIELD_ENV = "production"
+  PORT = "3000"
+  RUST_LOG = "info"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+[[http_service.checks]]
+  grace_period = "10s"
+  interval = "15s"
+  method = "GET"
+  path = "/health"
+  timeout = "5s"
+  type = "http"

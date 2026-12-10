@@ -1,0 +1,112 @@
+{
+  "resources": [
+    {
+      "id": "takeitdown",
+      "name": "NCMEC Take It Down",
+      "url": "https://takeitdown.ncmec.org",
+      "description": "Free NCMEC service that helps remove intimate images of minors from participating platforms.",
+      "age_restricted": "under_18",
+      "scenarios": ["sextortion", "deepfake"],
+      "keywords": ["take it down", "takeitdown"]
+    },
+    {
+      "id": "stopncii",
+      "name": "StopNCII.org",
+      "url": "https://stopncii.org",
+      "description": "Free service that helps adults stop intimate images from being shared online without consent.",
+      "age_restricted": "18_plus",
+      "scenarios": ["sextortion", "deepfake"],
+      "keywords": ["stopncii"]
+    },
+    {
+      "id": "cybertipline",
+      "name": "NCMEC CyberTipline",
+      "url": "https://cybertipline.org",
+      "description": "Report child sexual exploitation to NCMEC's CyberTipline.",
+      "age_restricted": null,
+      "scenarios": ["sextortion", "deepfake"],
+      "keywords": ["cybertipline", "ncmec", "missingkids"]
+    },
+    {
+      "id": "ic3",
+      "name": "IC3.gov (FBI)",
+      "url": "https://www.ic3.gov",
+      "description": "Report internet crime to the FBI's Internet Crime Complaint Center.",
+      "age_restricted": null,
+      "scenarios": ["all"],
+      "keywords": ["ic3", "fbi"]
+    },
+    {
+      "id": "ftc_fraud",
+      "name": "FTC ReportFraud",
+      "url": "https://reportfraud.ftc.gov",
+      "description": "Report fraud and scams to the Federal Trade Commission.",
+      "age_restricted": null,
+      "scenarios": ["all"],
+      "keywords": ["ftc", "reportfraud", "report fraud"]
+    },
+    {
+      "id": "ftc_identity",
+      "name": "FTC IdentityTheft",
+      "url": "https://www.identitytheft.gov",
+      "description": "Get a free step-by-step recovery plan if your identity was stolen.",
+      "age_restricted": null,
+      "scenarios": ["account_hacked", "impersonation"],
+      "keywords": ["identitytheft", "identity theft"]
+    },
+    {
+      "id": "lifeline988",
+      "name": "988 Suicide & Crisis Lifeline",
+      "url": "https://988lifeline.org",
+      "description": "Call or text 988 any time for free, confidential crisis support.",
+      "age_restricted": null,
+      "scenarios": ["sextortion", "deepfake"],
+      "keywords": ["988"]
+    },
+    {
+      "id": "crisistextline",
+      "name": "Crisis Text Line",
+      "url": "https://www.crisistextline.org",
+      "description": "Text HOME to 741741 any time to reach a live crisis counselor.",
+      "age_restricted": null,
+      "scenarios": ["sextortion", "deepfake"],
+      "keywords": ["crisis text", "741741"]
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram Report",
+      "url": "https://help.instagram.com",
+      "description": "Instagram's safety guidance and reporting tools from Meta.",
+      "age_restricted": null,
+      "scenarios": ["all"],
+      "keywords": ["instagram"]
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat Safety",
+      "url": "https://help.snapchat.com",
+      "description": "Snapchat's safety guidance and reporting tools.",
+      "age_restricted": null,
+      "scenarios": ["all"],
+      "keywords": ["snapchat"]
+    },
+    {
+      "id": "discord",
+      "name": "Discord Safety",
+      "url": "https://discord.com/safety",
+      "description": "Discord's safety guidance and reporting tools.",
+      "age_restricted": null,
+      "scenarios": ["all"],
+      "keywords": ["discord"]
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok Safety",
+      "url": "https://www.tiktok.com/safety",
+      "description": "TikTok's safety guidance and reporting tools.",
+      "age_restricted": null,
+      "scenarios": ["all"],
+      "keywords": ["tiktok"]
+    }
+  ]
+}

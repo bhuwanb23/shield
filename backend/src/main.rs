@@ -15,8 +15,11 @@
 //! → gzip → rate limiter → sanitizer → PII guard → handler. The code below
 //! applies them in reverse so execution matches the spec.
 
+mod data;
 mod middleware;
 mod models;
+mod openai;
+mod prompts;
 mod routes;
 
 use std::sync::Arc;
@@ -162,15 +165,22 @@ async fn main() -> Result<()> {
         .allow_headers([axum::http::header::CONTENT_TYPE, axum::http::header::AUTHORIZATION])
         .expose_headers([axum::http::header::HeaderName::from_static("x-request-id")]);
 
+    let openai_client = Arc::new(
+        openai::OpenAiClient::new(&config.openai_api_key, &config.openai_base_url)
+            .map_err(|e| anyhow::anyhow!("failed to initialize OpenAI client: {e}"))?,
+    );
+    // DataStore::load is infallible (panics with a clear message on malformed
+    // embedded JSON — a build-time bug discovered before binding).
+    let data_store = Arc::new(data::DataStore::load());
+
     let state = Arc::new(AppState {
-        openai_base_url: config.openai_base_url,
-        openai_api_key: config.openai_api_key,
+        openai: openai_client,
+        data: data_store,
         rate_limiter: Arc::new(RateLimiter::new(config.rate_limit_rpm)),
         _sentry_guard: sentry_guard,
     });
 
-    // 5. Router — all routes in one place (spec §2.1 table). Analyze/triage/
-    //    plan are 501 stubs until §2.6–2.8; /health and /ready are real (§2.9).
+    // 5. Router — all routes in one place (spec §2.1 table).
     let app = Router::new()
         .route("/api/analyze", post(routes::analyze_handler))
         .route("/api/triage", post(routes::triage_handler))

@@ -20,6 +20,58 @@ pub const VALID_SCENARIOS: [&str; 6] = [
     "not_sure",
 ];
 
+// ---------------------------------------------------------------------------
+// Timestamp helper (no chrono dependency)
+// ---------------------------------------------------------------------------
+
+/// Current UTC time formatted as ISO 8601 `YYYY-MM-DDTHH:MM:SSZ`.
+/// Used for circuit-breaker log lines (§2.4):
+/// `CIRCUIT_BREAKER_OPEN consecutive_failures=5 timestamp=<iso8601>`.
+pub fn iso8601_now() -> String {
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let days = (secs / 86_400) as i64;
+    let day_secs = secs % 86_400;
+    let (hour, minute, second) = (
+        day_secs / 3600,
+        (day_secs % 3600) / 60,
+        day_secs % 60,
+    );
+    // Civil-from-days algorithm (Howard Hinnant).
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = (z - era * 146_097) as u64; // [0, 146096]
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365; // [0, 399]
+    let y = yoe as i64 + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100); // [0, 365]
+    let mp = (5 * doy + 2) / 153; // [0, 11]
+    let day = doy - (153 * mp + 2) / 5 + 1; // [1, 31]
+    let month = if mp < 10 { mp + 3 } else { mp - 9 }; // [1, 12]
+    let year = if month <= 2 { y + 1 } else { y };
+    format!(
+        "{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}Z"
+    )
+}
+
+#[cfg(test)]
+mod iso8601_tests {
+    use super::iso8601_now;
+
+    #[test]
+    fn formats_current_utc_timestamp() {
+        let ts = iso8601_now();
+        // Shape: YYYY-MM-DDTHH:MM:SSZ (20 chars).
+        assert_eq!(ts.len(), 20, "unexpected timestamp shape: {ts}");
+        assert!(ts.ends_with('Z'));
+        assert_eq!(&ts[4..5], "-");
+        assert_eq!(&ts[7..8], "-");
+        assert_eq!(&ts[10..11], "T");
+        assert!(ts.starts_with("20"), "expected 20xx year: {ts}");
+    }
+}
+
 fn validate_scenario(scenario: &str) -> Result<(), ValidationError> {
     if VALID_SCENARIOS.contains(&scenario) {
         Ok(())
