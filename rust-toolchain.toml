@@ -1,0 +1,6 @@
+# Pin the Rust toolchain so every developer (and CI/Docker) builds with
+# the exact same compiler. See docs/02-revised-tech-stack.md (Rust 1.82).
+[toolchain]
+channel = "1.82"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

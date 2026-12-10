@@ -1,0 +1,26 @@
+# SHIELD — Rust workspace root.
+# Members: backend (Axum API), edge (Cloudflare Workers, WASM),
+# ml-engine (browser WASM). See docs/02-revised-tech-stack.md.
+#
+# Edition note: the plan specifies Rust 1.82, which predates the stable
+# 2024 edition (stabilized in Rust 1.85), so crates use edition 2021.
+# Bump the toolchain pin and editions together in a later phase.
+[workspace]
+resolver = "2"
+members = ["backend", "edge", "ml-engine"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["SHIELD contributors"]
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+debug = false
+strip = true
+lto = "thin"
+codegen-units = 1

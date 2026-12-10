@@ -1,0 +1,25 @@
+# SHIELD — local full-stack development.
+# Phase 0 ships the backend service only; frontend (Phase 4) and edge
+# (Phase 3) services are added as those phases land.
+#
+# Usage:  docker compose up --build
+# Backend health check:  curl http://localhost:8080/health
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: shield-backend:local
+    container_name: shield-backend
+    ports:
+      - "8080:8080"
+    environment:
+      # Axum binds this port (see backend/src/main.rs).
+      PORT: "8080"
+      RUST_LOG: "info"
+      # Placeholder — set a real key in .env.local (gitignored).
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+    env_file:
+      - path: .env.local
+        required: false

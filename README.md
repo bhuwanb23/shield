@@ -1,39 +1,53 @@
-# SHIELD
+# 🛡️ SHIELD
 
 **Student Help for Intercepting Exploitation, Links & Deception**
 
 > Intercept the threat. Guide the response. Protect every student.
 
-## Workspace status
+SHIELD is a student-first safety companion with two modes: **Scan Mode** (intercepts scams/phishing before harm) and **Crisis Mode** (guided triage and action plans after harm — sextortion, deepfakes, account compromise). Full product definition: [`docs/01-product-definition.md`](docs/01-product-definition.md). Tech stack: [`docs/02-revised-tech-stack.md`](docs/02-revised-tech-stack.md). Build sequence: [`docs/03-master-build-plan.md`](docs/03-master-build-plan.md).
 
-**Documentation intake only. Implementation has not started.**
+> **Status: Phase 0 (Foundation) complete.** Monorepo scaffolding only — no feature code yet. Phases 1+ build on this foundation.
 
-The user is supplying project information. Do not start coding, scaffold an app, install dependencies, or run services until the user explicitly authorizes implementation. Creating and organizing documentation has been authorized.
+## Monorepo layout
 
-## Workspace layout
+| Workspace | Stack | Purpose |
+|---|---|---|
+| `backend/` | Rust + Axum (Phase 2) | Stateless API on Fly.io — `/api/analyze`, `/api/triage`, `/api/plan` |
+| `edge/` | Rust → WASM, Cloudflare Workers (Phase 3) | Rate limiting, routing, caching at the edge |
+| `ml-engine/` | Rust → WASM in browser (Phase 1) | On-device classifier, PII stripper, pattern matcher |
+| `frontend/` | TypeScript strict + React + Vite (Phase 4) | PWA web app |
+| `extension/` | TypeScript + MV3 (Phase 7) | Chrome extension popup |
 
-```text
-/home/user/
-├── README.md                       # Workspace entry point and working boundaries
-└── docs/
-    ├── README.md                   # Documentation index and organization conventions
-    ├── 01-product-definition.md     # Initial user-supplied product idea (all 12 sections)
-    └── 02-revised-tech-stack.md     # Latest proposed stack and revised application layout
+Toolchain pins: Rust **1.82** (`rust-toolchain.toml`), Node **22 LTS** (`.nvmrc`), pnpm workspaces (`pnpm-workspace.yaml`).
+
+## Quick start
+
+Prerequisites: Rust 1.82 (rustup installs it automatically from `rust-toolchain.toml`), Node 22, pnpm, Docker.
+
+```bash
+pnpm install          # JS workspace deps
+cargo check           # verify the Rust workspace compiles
+docker compose up --build   # backend on http://localhost:8080/health
 ```
 
-## Documentation
+Unified commands (root `Makefile`): `make dev` · `make build` · `make test` · `make deploy` · `make setup` · `make audit`.
 
-Start with the [documentation index](docs/README.md) or read the [initial product definition](docs/01-product-definition.md).
+## Environment variables
 
-The product definition records proposed functionality, not built or verified capabilities. Its resource information, claims, dates, and technical assumptions remain as supplied pending review.
+Copy `.env.example` to `.env.local` (gitignored — never commit real secrets):
 
-The [revised tech stack](docs/02-revised-tech-stack.md) is the latest proposed technical direction and supersedes the initial stack and application folder plan where they conflict: Rust/Axum backend on Fly.io, Rust/WASM Cloudflare edge and browser processing, and a strict TypeScript frontend and extension. Its claims and performance figures are supplied proposals, not verified guarantees. See the documentation index for revision relationships.
+| Variable | Required by | Purpose |
+|---|---|---|
+| `OPENAI_API_KEY` | backend (Phase 2) | OpenAI API key for LLM analysis |
+| `SHIELD_API_URL` | frontend / extension | Base URL of the backend API (`http://localhost:8080` locally) |
+| `CLOUDFLARE_ACCOUNT_ID` | edge (Phase 3) | Cloudflare account owning the Worker |
+| `CF_API_TOKEN` | edge deploy | Cloudflare API token for Wrangler deploys |
+| `FLY_APP_NAME` | backend deploy (Phase 2) | Fly.io app name (`shield-safety`) |
 
-## Working conventions
+## Privacy commitments
 
-- Keep project reference material in `docs/`.
-- Preserve supplied information; do not silently replace source requirements with assumptions or corrections.
-- Record subsequent material as separately numbered, descriptively named Markdown documents and update the index.
-- Keep future decisions, proposed changes, and validation findings separate from original source material and clearly label their status.
-- Do not create the planned application folder structure until implementation is authorized.
-- Keep credentials, personal victim information, and sensitive evidence out of project documentation.
+Zero storage · PII stripped client-side before any API call · no images uploaded · no account required. See docs/01 §3.1 (Feature 3.1).
+
+## License
+
+MIT — see [LICENSE](LICENSE).

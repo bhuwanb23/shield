@@ -1,0 +1,13 @@
+[package]
+name = "shield-backend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "SHIELD backend API (Rust + Axum on Fly.io) — Phase 2 adds Axum routes; Phase 0 ships a std-only /health stub so Docker is verifiable now."
+
+[[bin]]
+name = "shield-backend"
+path = "src/main.rs"
+
+[dependencies]

@@ -1,0 +1,17 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "SHIELD PWA frontend (React + Vite lands in Phase 4)",
+  "type": "module",
+  "scripts": {
+    "dev": "echo \"frontend dev server lands in Phase 4 (Vite)\"",
+    "build": "echo \"frontend build lands in Phase 4 (Vite)\"",
+    "test": "echo \"frontend tests land in Phase 10 (Vitest)\"",
+    "lint": "eslint src --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

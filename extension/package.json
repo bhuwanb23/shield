@@ -1,0 +1,17 @@
+{
+  "name": "extension",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "SHIELD Chrome extension (MV3 + CRXJS lands in Phase 7)",
+  "type": "module",
+  "scripts": {
+    "dev": "echo \"extension dev server lands in Phase 7 (CRXJS)\"",
+    "build": "echo \"extension build lands in Phase 7 (CRXJS)\"",
+    "test": "echo \"extension tests land in Phase 10 (Vitest)\"",
+    "lint": "eslint src --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

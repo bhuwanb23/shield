@@ -1,0 +1,12 @@
+[package]
+name = "shield-ml-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "SHIELD on-device ML engine — Rust/WASM browser classifier (wasm-bindgen exports land in Phase 1)."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]

@@ -1,0 +1,40 @@
+# ─── SHIELD monorepo .gitignore ───
+
+# Rust
+/target
+**/target/
+Cargo.lock.tmp
+
+# Node / pnpm
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.turbo/
+.pnpm-store/
+
+# WASM build output (regenerated via wasm-pack / wasm-build.sh)
+**/pkg/
+ml-engine/pkg/
+frontend/src/wasm/
+
+# Environment & secrets — never commit real values.
+# .env.example (keys only, no secrets) is the only env file tracked.
+.env
+.env.*
+!.env.example
+
+# Logs & OS/editor noise
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Cloudflare / Fly local state
+.wrangler/
+.fly/
+
+# Test / coverage output
+coverage/
+htmlcov/
