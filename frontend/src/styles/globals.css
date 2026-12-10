@@ -61,3 +61,39 @@
     background-clip: text;
   }
 }
+
+/* Print styles (Phase 6 §6.8): crisis plans print cleanly on paper. */
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+    font-family: serif;
+  }
+
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 10px;
+  }
+
+  main {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  @page {
+    margin: 2cm;
+  }
+}

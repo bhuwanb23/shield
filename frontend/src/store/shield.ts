@@ -5,9 +5,11 @@ import type {
   AnalyzeResponse,
   CrisisScenario,
   PlanResponse,
+  PlanStatus,
   ScanStatus,
   ShieldError,
   TriageResponse,
+  TriageSeverity,
 } from "../types/shield";
 
 /**
@@ -25,6 +27,11 @@ export interface ShieldState {
   triagePage: number;
   triageResult: TriageResponse | null;
   actionPlan: PlanResponse | null;
+  /** Age-gate answer (§6.2): true = under 18, false = 18+, null = no age gate. */
+  isMinor: boolean | null;
+  /** Client-computed triage severity (§6.2). Vocab is backend's `medium` (§2.7). */
+  triageSeverity: TriageSeverity | null;
+  planStatus: PlanStatus;
   activeMode: ActiveMode;
   wasmReady: boolean;
 }
@@ -37,8 +44,13 @@ export interface ShieldActions {
   clearScan: () => void;
   setScenario: (scenario: CrisisScenario) => void;
   addTriageAnswer: (answer: boolean) => void;
+  /** Bulk-set answers (crisis hook mirrors/backtracks); triagePage follows length. */
+  setTriageAnswers: (answers: boolean[]) => void;
   setTriageResult: (result: TriageResponse) => void;
   setActionPlan: (plan: PlanResponse) => void;
+  setIsMinor: (isMinor: boolean | null) => void;
+  setTriageSeverity: (severity: TriageSeverity) => void;
+  setPlanStatus: (status: PlanStatus) => void;
   resetCrisis: () => void;
   setActiveMode: (mode: ActiveMode) => void;
   setWasmReady: (ready: boolean) => void;
@@ -56,6 +68,9 @@ const initialState: ShieldState = {
   triagePage: 0,
   triageResult: null,
   actionPlan: null,
+  isMinor: null,
+  triageSeverity: null,
+  planStatus: "idle",
   activeMode: "scan",
   wasmReady: false,
 };
@@ -66,6 +81,9 @@ const crisisDefaults = {
   triagePage: 0,
   triageResult: null,
   actionPlan: null,
+  isMinor: null,
+  triageSeverity: null,
+  planStatus: "idle",
 } satisfies Partial<ShieldState>;
 
 export const useShieldStore = create<ShieldStore>()(
@@ -111,9 +129,23 @@ export const useShieldStore = create<ShieldStore>()(
           "addTriageAnswer",
         ),
 
+      setTriageAnswers: (answers) =>
+        set(
+          { triageAnswers: answers, triagePage: answers.length },
+          false,
+          "setTriageAnswers",
+        ),
+
       setTriageResult: (result) => set({ triageResult: result }, false, "setTriageResult"),
 
       setActionPlan: (plan) => set({ actionPlan: plan }, false, "setActionPlan"),
+
+      setIsMinor: (isMinor) => set({ isMinor }, false, "setIsMinor"),
+
+      setTriageSeverity: (severity) =>
+        set({ triageSeverity: severity }, false, "setTriageSeverity"),
+
+      setPlanStatus: (status) => set({ planStatus: status }, false, "setPlanStatus"),
 
       resetCrisis: () => set({ ...crisisDefaults }, false, "resetCrisis"),
 

@@ -1,10 +1,25 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { TriageFlow } from "../components/crisis/TriageFlow";
 import { Button } from "../components/shared/Button";
 import { Card } from "../components/shared/Card";
-import { ProgressBar } from "../components/shared/ProgressBar";
+import { Spinner } from "../components/shared/Spinner";
+import { buildFallbackPlan } from "../data/actionPlanTemplates";
+import { triageFlows } from "../data/triageFlows";
+import { generatePlan } from "../lib/api";
 import { useShieldStore } from "../store/shield";
-import { CRISIS_SCENARIOS, type CrisisScenario } from "../types/shield";
+import {
+  CRISIS_SCENARIOS,
+  type CrisisScenario,
+  type PlanTriageResult,
+  type TriageSeverity,
+} from "../types/shield";
+
+/**
+ * Triage page assembly (Phase 6 §6.9): client-side flow → severity +
+ * age gate → POST /plan (real Phase 2 shape) → on failure, inline error
+ * banner + one manual retry → static template fallback.
+ */
 
 function isValidScenario(value: string | undefined): value is CrisisScenario {
   return value !== undefined && (CRISIS_SCENARIOS as readonly string[]).includes(value);
@@ -13,41 +28,135 @@ function isValidScenario(value: string | undefined): value is CrisisScenario {
 export default function TriagePage() {
   const navigate = useNavigate();
   const { scenario } = useParams<{ scenario: string }>();
-  const activeScenario = useShieldStore((s) => s.activeScenario);
-  const triagePage = useShieldStore((s) => s.triagePage);
-  const setScenario = useShieldStore((s) => s.setScenario);
-
   const valid = isValidScenario(scenario);
 
+  const setScenario = useShieldStore((s) => s.setScenario);
+  const setTriageSeverity = useShieldStore((s) => s.setTriageSeverity);
+  const setIsMinor = useShieldStore((s) => s.setIsMinor);
+  const setPlanStatus = useShieldStore((s) => s.setPlanStatus);
+  const setActionPlan = useShieldStore((s) => s.setActionPlan);
+
+  const [planError, setPlanError] = useState(false);
+  const triageResultRef = useRef<PlanTriageResult | null>(null);
+  const retriedRef = useRef(false);
+
+  // Mount guard: invalid scenario → gateway; keep store in sync with URL.
   useEffect(() => {
     if (!valid) {
       navigate("/crisis", { replace: true });
       return;
     }
-    // Keep the store in sync with the URL (covers direct links / refresh).
-    if (activeScenario === null) {
+    if (useShieldStore.getState().activeScenario !== scenario) {
       setScenario(scenario);
     }
-  }, [valid, scenario, activeScenario, setScenario, navigate]);
+  }, [valid, scenario, setScenario, navigate]);
 
-  // Approximate progress — final question count is known in Phase 6 (§4.9).
-  const progress = Math.min(100, (triagePage / 5) * 100);
+  const requestPlan = useCallback(
+    async (result: PlanTriageResult, allowFallback: boolean) => {
+      if (!valid) return;
+      setPlanStatus("loading");
+      setPlanError(false);
+      try {
+        const plan = await generatePlan(scenario, result);
+        setActionPlan(plan);
+        setPlanStatus("success");
+        navigate(`/crisis/${scenario}/plan`);
+      } catch {
+        setPlanStatus("error");
+        if (allowFallback) {
+          // Second failure (§6.9 step 7): static template fallback.
+          const fallback = buildFallbackPlan(
+            scenario,
+            result.severity,
+            result.isMinor ? true : null,
+          );
+          setActionPlan(fallback);
+          setPlanStatus("success");
+          navigate(`/crisis/${scenario}/plan`);
+        } else {
+          setPlanError(true);
+        }
+      }
+    },
+    [valid, scenario, setActionPlan, setPlanStatus, navigate],
+  );
+
+  const handleTriageComplete = useCallback(
+    (answers: boolean[], severity: TriageSeverity, isMinor: boolean | null) => {
+      if (!valid) return;
+      setTriageSeverity(severity);
+      setIsMinor(isMinor);
+      retriedRef.current = false;
+
+      // Derive backend-only triage fields deterministically from answers.
+      // Primary signal per scenario: the first question's answer.
+      const first = answers[0] ?? false;
+      const evidenceQ = answers[answers.length - 1] ?? false;
+      const result: PlanTriageResult = {
+        severity,
+        isMinor: isMinor ?? false,
+        evidenceExists:
+          scenario === "sextortion" || scenario === "deepfake" ? evidenceQ : first,
+        threatActive: first,
+        moneyLost:
+          scenario === "money_sent" ? true : scenario === "sextortion" ? (answers[1] ?? null) : null,
+      };
+      triageResultRef.current = result;
+      void requestPlan(result, false);
+    },
+    [valid, scenario, setIsMinor, setTriageSeverity, requestPlan],
+  );
+
+  const handleRetry = useCallback(() => {
+    const result = triageResultRef.current;
+    if (result === null || retriedRef.current) return;
+    retriedRef.current = true;
+    void requestPlan(result, true);
+  }, [requestPlan]);
+
+  if (!valid) return null;
+
+  const planStatus = useShieldStore((s) => s.planStatus);
+  const loading = planStatus === "loading";
 
   return (
     <div className="space-y-6">
-      <ProgressBar value={progress} colorScale="confidence" aria-label="Triage progress" />
-      <Card>
-        {/* TriageQuestion component — Phase 6 */}
-        <p className="text-shield-muted">Guided questions land in Phase 6.</p>
-      </Card>
-      <div className="flex gap-3">
-        <Button variant="primary" disabled onClick={() => {}}>
-          Yes
-        </Button>
-        <Button variant="secondary" disabled onClick={() => {}}>
-          No
-        </Button>
-      </div>
+      <section>
+        <h1 className="text-2xl font-bold text-shield-foreground">
+          {triageFlows[scenario].displayName}
+        </h1>
+      </section>
+
+      {planError && (
+        <Card padding="md" glow="none" className="border-shield-dangerRed/40">
+          <p className="text-sm text-shield-foreground">
+            We couldn&apos;t generate your plan — showing our best guidance instead.
+          </p>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleRetry}
+            className="mt-3"
+            disabled={loading}
+          >
+            Try again
+          </Button>
+        </Card>
+      )}
+
+      <TriageFlow
+        scenario={scenario}
+        onComplete={handleTriageComplete}
+        onBack={() => navigate("/crisis")}
+      />
+
+      {loading && (
+        <div className="fixed inset-0 bg-shield-deepNavy/80 backdrop-blur-sm flex flex-col items-center justify-center gap-4 z-50">
+          <Spinner size="lg" color="cyan" />
+          <p className="text-shield-foreground font-medium">Building your action plan...</p>
+          <p className="text-shield-muted text-sm">This takes about 5 seconds</p>
+        </div>
+      )}
     </div>
   );
 }

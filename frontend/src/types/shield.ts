@@ -23,6 +23,9 @@ export const CRISIS_SCENARIOS: readonly CrisisScenario[] = [
 
 export type ScanStatus = "idle" | "loading" | "success" | "error";
 
+/** POST /plan request lifecycle (§6.9). Same shape as `ScanStatus`. */
+export type PlanStatus = "idle" | "loading" | "success" | "error";
+
 export type ActiveMode = "scan" | "crisis";
 
 export type Verdict = "safe" | "suspicious" | "danger" | "uncertain";
