@@ -32,6 +32,10 @@ const KV_PATTERNS_KEY: &str = "high_confidence_patterns";
 /// §3.2 429 response values (exact spec strings).
 const RETRY_AFTER_SECONDS: u64 = 60;
 
+/// `limit;w=window-seconds`, mirroring `[[ratelimits]]` in wrangler.toml
+/// (60 requests per 60 seconds). Exposed as a response header on 429.
+const RATE_LIMIT_POLICY: &str = "60;w=60";
+
 /// Backend security headers also injected at the edge (belt-and-suspenders,
 /// spec §3.3). CSP mirrors `backend/src/middleware.rs` exactly so Test 3's
 /// 6-header check passes even on edge-generated responses (429, cache hit,
@@ -226,6 +230,11 @@ fn rate_limited_response(request_id: &str) -> Result<Response> {
     };
     let resp = Response::from_json(&body)?.with_status(429);
     let _ = resp.headers().set("Retry-After", &RETRY_AFTER_SECONDS.to_string());
+    // §9.2 — advertise the policy alongside the retry hint so a client can
+    // back off correctly without hardcoding our numbers.
+    let _ = resp
+        .headers()
+        .set("X-RateLimit-Policy", RATE_LIMIT_POLICY);
     let _ = request_id; // header injected by the caller via inject_security_headers
     Ok(resp)
 }
@@ -545,6 +554,23 @@ mod tests {
         assert!(!is_rate_limit_exempt("/api/analyze", &Method::Post));
         assert!(!is_rate_limit_exempt("/healthz", &Method::Get));
         assert!(!is_rate_limit_exempt("/api/health", &Method::Get));
+    }
+
+    #[test]
+    fn rate_limit_policy_matches_wrangler_config() {
+        // §9.2: the 429 header must advertise the limiter we actually deploy.
+        let cfg = include_str!("../wrangler.toml");
+        let value = |key: &str| -> String {
+            cfg.lines()
+                .find(|l| l.trim_start().starts_with(key))
+                .and_then(|l| l.split('=').nth(1))
+                .map(|v| v.trim().trim_matches('"').to_string())
+                .unwrap_or_default()
+        };
+        assert_eq!(value("limit"), "60");
+        assert_eq!(value("period"), "60");
+        assert_eq!(RATE_LIMIT_POLICY, "60;w=60");
+        assert_eq!(RETRY_AFTER_SECONDS, 60);
     }
 
     #[test]

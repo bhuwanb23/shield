@@ -11,12 +11,54 @@ const __dirname = path.dirname(__filename);
 
 const DAY = 24 * 60 * 60;
 
+/**
+ * §9.1 — Content-Security-Policy, defence in depth.
+ *
+ * The authoritative policy is the HTTP header set at the Cloudflare edge
+ * (Phase 3). A `<meta>` tag cannot carry `frame-ancestors` (header-only per
+ * CSP3), so clickjacking protection relies on the edge's
+ * `X-Frame-Options: DENY` + `frame-ancestors 'none'`.
+ *
+ * Injected for production builds only: Vite's dev server needs inline scripts
+ * (Fast Refresh preamble) and a `ws://localhost` connection, so a meta CSP in
+ * `index.html` would break `pnpm dev` while adding no protection there.
+ */
+function cspMetaPlugin() {
+  const policy = [
+    "default-src 'self'",
+    "script-src 'self' 'wasm-unsafe-eval'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self' https://*.workers.dev https://*.fly.dev",
+    "worker-src 'self'",
+    "media-src 'none'",
+    "object-src 'none'",
+    "frame-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+
+  return {
+    name: "shield-csp-meta",
+    apply: "build" as const,
+    transformIndexHtml(html: string) {
+      return html.replace(
+        "<head>",
+        `<head>\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`,
+      );
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     wasm(),
     topLevelAwait(),
+    cspMetaPlugin(),
     VitePWA({
       // §8.2 — security-relevant updates must not wait for a manual refresh.
       registerType: "autoUpdate",

@@ -9,6 +9,7 @@ import {
 import { Card } from "../shared/Card";
 import { actionPlanTemplates } from "../../data/actionPlanTemplates";
 import { resourceLinks } from "../../data/resourceLinks";
+import { externalLinkProps } from "../../lib/links";
 import { cn } from "../../lib/utils";
 import type {
   ActionStep,
@@ -209,8 +210,7 @@ export function ActionPlan({ plan, scenario, severity }: ActionPlanProps) {
                               <a
                                 key={link.url}
                                 href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                {...externalLinkProps}
                                 className="text-xs text-shield-cyberCyan hover:underline flex items-center gap-1"
                               >
                                 <ExternalLink size={10} aria-hidden="true" />

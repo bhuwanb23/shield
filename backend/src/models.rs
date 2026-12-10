@@ -27,6 +27,12 @@ pub const VALID_SCENARIOS: [&str; 6] = [
 /// Current UTC time formatted as ISO 8601 `YYYY-MM-DDTHH:MM:SSZ`.
 /// Used for circuit-breaker log lines (§2.4):
 /// `CIRCUIT_BREAKER_OPEN consecutive_failures=5 timestamp=<iso8601>`.
+/// The day/era arithmetic below is Howard Hinnant's canonical civil-from-days
+/// algorithm, transcribed as specified; rewriting it with checked arithmetic
+/// would obscure a well-known, bounded computation (inputs are UNIX seconds
+/// from the local clock). Reviewed exception to
+/// `clippy::arithmetic_side_effects` — see SECURITY.md.
+#[allow(clippy::arithmetic_side_effects)]
 pub fn iso8601_now() -> String {
     let secs = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)

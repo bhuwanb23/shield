@@ -90,6 +90,10 @@ impl DataStore {
     /// Parse the embedded JSON. Panics with a clear message on malformed
     /// embedded data (build-time assets — a panic here is a compile-time bug,
     /// discovered at startup before binding, which is the correct fail-fast).
+    // Startup-class exception (§9.2): these parse `include_str!` assets, so a
+    // failure is a build-time bug that aborts before the port binds. Audited
+    // exception to `clippy::expect_used` — see SECURITY.md.
+    #[allow(clippy::expect_used)]
     pub fn load() -> Self {
         let flows_file: TriageFlowsFile = serde_json::from_str(TRIAGE_FLOWS_JSON)
             .expect("embedded triageFlows.json must be valid JSON");
@@ -114,13 +118,16 @@ impl DataStore {
         }
     }
 
-    /// All scenario ids (sorted for deterministic error bodies).
+    /// All scenario ids, sorted for deterministic error bodies.
+    /// Used by the unit tests that pin the embedded dataset's shape.
+    #[allow(dead_code)]
     pub fn scenario_ids(&self) -> Vec<String> {
         let mut ids: Vec<String> = self.flows.keys().cloned().collect();
         ids.sort();
         ids
     }
 
+    #[allow(dead_code)]
     pub fn has_scenario(&self, scenario: &str) -> bool {
         self.flows.contains_key(scenario)
     }
@@ -142,7 +149,7 @@ impl DataStore {
         for &yes in answers.iter().take(8) {
             let q = by_index.get(&current_idx)?;
             if yes {
-                points += severity_points(q.severity_contribution.as_deref());
+                points = points.saturating_add(severity_points(q.severity_contribution.as_deref()));
             }
             match if yes { q.yes_next } else { q.no_next } {
                 Some(n) => current_idx = n,
@@ -167,7 +174,7 @@ impl DataStore {
         let longest = self
             .flows
             .get(scenario)
-            .map(|f| longest_path_len(f))
+            .map(longest_path_len)
             .unwrap_or(0);
         if longest == 0 {
             return 100;
@@ -293,12 +300,12 @@ fn longest_path_len(flow: &TriageFlow) -> usize {
         let Some(q) = by_index.get(&idx) else {
             return depth;
         };
-        let mut best = depth + 1; // this question itself counts
+        let mut best = depth.saturating_add(1); // this question itself counts
         if let Some(y) = q.yes_next {
-            best = best.max(dfs(by_index, y, depth + 1));
+            best = best.max(dfs(by_index, y, depth.saturating_add(1)));
         }
         if let Some(n) = q.no_next {
-            best = best.max(dfs(by_index, n, depth + 1));
+            best = best.max(dfs(by_index, n, depth.saturating_add(1)));
         }
         best
     }

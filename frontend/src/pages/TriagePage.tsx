@@ -36,6 +36,10 @@ export default function TriagePage() {
   const setIsMinor = useShieldStore((s) => s.setIsMinor);
   const setPlanStatus = useShieldStore((s) => s.setPlanStatus);
   const setActionPlan = useShieldStore((s) => s.setActionPlan);
+  // Read before any early return: hooks must run in the same order on every
+  // render (§9.1 — caught by react-hooks/rules-of-hooks).
+  const planStatus = useShieldStore((s) => s.planStatus);
+  const loading = planStatus === "loading";
 
   const { isOnline } = useNetworkStatus();
   const [planError, setPlanError] = useState(false);
@@ -132,9 +136,6 @@ export default function TriagePage() {
   }, [requestPlan]);
 
   if (!valid) return null;
-
-  const planStatus = useShieldStore((s) => s.planStatus);
-  const loading = planStatus === "loading";
 
   return (
     <div className="space-y-6">

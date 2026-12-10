@@ -4,6 +4,7 @@ import { ChevronDown, ExternalLink, Phone } from "lucide-react";
 import { Badge } from "../shared/Badge";
 import { Card } from "../shared/Card";
 import { resourceLinks } from "../../data/resourceLinks";
+import { externalLinkProps } from "../../lib/links";
 import type {
   CrisisScenario,
   PlanResponse,
@@ -136,10 +137,10 @@ export function ResourceLinks({
               <p className="text-xs text-shield-muted leading-relaxed mt-1 mb-3">
                 {resource.description}
               </p>
+              {/* Always use externalLinkProps() for external links — see SECURITY.md */}
               <a
                 href={resource.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...externalLinkProps}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-shield-cyberCyan hover:underline"
               >
                 <ExternalLink size={14} aria-hidden="true" />
@@ -179,7 +180,7 @@ export function ResourceLinks({
                   <Badge variant="safe" size="sm" label="24/7" />
                 </div>
                 <p className="text-xs text-shield-muted leading-relaxed mt-1 mb-3">{line.contact}</p>
-                <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-shield-cyberCyan hover:underline">
+                <a href={href} {...externalLinkProps} className="inline-flex items-center gap-1.5 text-sm font-medium text-shield-cyberCyan hover:underline">
                   <ExternalLink size={14} aria-hidden="true" />
                   Visit {line.name} →
                 </a>
@@ -229,8 +230,7 @@ export function ResourceLinks({
                     <a
                       key={link.url}
                       href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...externalLinkProps}
                       className="flex items-center gap-2 px-3 py-2 rounded-xl border border-shield-border hover:border-shield-shieldPurple/40 text-xs text-shield-muted hover:text-shield-foreground transition-colors"
                     >
                       {link.platform}

@@ -15,6 +15,27 @@
 //! → gzip → rate limiter → sanitizer → PII guard → handler. The code below
 //! applies them in reverse so execution matches the spec.
 
+// ─── Phase 9 §9.2 — security lint gates ────────────────────────────────────
+// Promoted to `deny` so `cargo clippy -- -D warnings` fails on any new one.
+// `#[cfg(test)]` code is exempt from unwrap/expect via the test module's own
+// allow, so tests keep their concise assertions.
+#![deny(clippy::unwrap_used)]
+#![deny(clippy::expect_used)]
+#![deny(clippy::panic)]
+#![deny(clippy::indexing_slicing)]
+#![warn(clippy::arithmetic_side_effects)]
+// Tests may unwrap freely: a panic there is a failed assertion, not a
+// runtime path a user can reach.
+#![cfg_attr(
+    test,
+    allow(
+        clippy::unwrap_used,
+        clippy::expect_used,
+        clippy::panic,
+        clippy::indexing_slicing
+    )
+)]
+
 mod data;
 mod middleware;
 mod models;
@@ -193,6 +214,10 @@ async fn main() -> Result<()> {
         //    PII guard → handler.
         .layer(axum::middleware::from_fn(middleware::pii_guard))
         .layer(axum::middleware::from_fn(middleware::input_sanitizer))
+        // §9.3 Test 3f — reject oversized bodies before any parsing. The
+        // sanitizer/PII middlewares read the body themselves (same limit);
+        // this layer covers Axum's typed `Json` extractors.
+        .layer(axum::extract::DefaultBodyLimit::max(middleware::MAX_BODY_BYTES))
         .layer(axum::middleware::from_fn_with_state(state.clone(), middleware::rate_limit))
         .layer(CompressionLayer::new())
         .layer(TraceLayer::new_for_http())

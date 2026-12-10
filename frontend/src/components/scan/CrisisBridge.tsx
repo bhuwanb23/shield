@@ -2,6 +2,7 @@ import { HeartHandshake, MessageSquare, Phone } from "lucide-react";
 import type { CrisisScenario, ScamCategory, Verdict } from "../../types/shield";
 import { Button } from "../shared/Button";
 import { Card } from "../shared/Card";
+import { externalLinkProps } from "../../lib/links";
 
 /**
  * Crisis bridge (Phase 5 §5.9): renders only for danger/uncertain verdicts.
@@ -59,10 +60,10 @@ export function CrisisBridge({
         Get Crisis Help →
       </Button>
       <div className="flex flex-col sm:flex-row gap-2 justify-center mt-4 pt-4 border-t border-shield-border">
+        {/* Always use externalLinkProps() for external links — see SECURITY.md */}
         <a
           href="https://988lifeline.org"
-          target="_blank"
-          rel="noopener noreferrer"
+          {...externalLinkProps}
           className="flex items-center gap-1.5 text-sm text-shield-supportTeal hover:underline"
         >
           <Phone size={14} aria-hidden />
@@ -70,8 +71,7 @@ export function CrisisBridge({
         </a>
         <a
           href="https://crisistextline.org"
-          target="_blank"
-          rel="noopener noreferrer"
+          {...externalLinkProps}
           className="flex items-center gap-1.5 text-sm text-shield-supportTeal hover:underline"
         >
           <MessageSquare size={14} aria-hidden />

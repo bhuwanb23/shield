@@ -126,9 +126,6 @@ pub enum OpenAiError {
     #[error("invalid max_tokens: {0}")]
     InvalidTokenCap(u32),
 
-    /// Constructed without a usable API key.
-    #[error("missing api key")]
-    MissingApiKey,
 }
 
 /// Result of a `/models` reachability probe for `/ready` (§2.9).
@@ -186,16 +183,6 @@ impl OpenAiClient {
             opened_at: Mutex::new(None),
             probe_in_flight: AtomicBool::new(false),
         })
-    }
-
-    /// Current consecutive-failure counter (for tests/diagnostics).
-    pub fn consecutive_failures(&self) -> u8 {
-        self.consecutive_failures.load(Ordering::SeqCst)
-    }
-
-    /// Whether the circuit is currently open.
-    pub fn is_circuit_open(&self) -> bool {
-        self.circuit_open.load(Ordering::SeqCst)
     }
 
     /// Clamp `max_tokens` to the hard ceiling; 0 is invalid (§2.4).
@@ -276,6 +263,18 @@ impl OpenAiClient {
         }
     }
 
+    /// Current consecutive-failure counter. Used by the circuit-breaker tests.
+    #[allow(dead_code)]
+    pub fn consecutive_failures(&self) -> u8 {
+        self.consecutive_failures.load(Ordering::SeqCst)
+    }
+
+    /// Whether the circuit is currently open. Used by the breaker tests.
+    #[allow(dead_code)]
+    pub fn is_circuit_open(&self) -> bool {
+        self.circuit_open.load(Ordering::SeqCst)
+    }
+
     /// Send a chat completion and return `choices[0].message.content`.
     ///
     /// Retries transient statuses (429/500/502/503) up to `MAX_ATTEMPTS` total
@@ -318,7 +317,7 @@ impl OpenAiClient {
                 Err(e) => {
                     let retryable = e.is_retryable();
                     last_error = Some(e);
-                    if !retryable || attempt + 1 >= MAX_ATTEMPTS {
+                    if !retryable || attempt.saturating_add(1) >= MAX_ATTEMPTS {
                         break;
                     }
                 }
@@ -442,8 +441,10 @@ fn backoff_delay(retry_index: u32) -> Duration {
     x ^= x << 13;
     x ^= x >> 7;
     x ^= x << 17;
-    let jitter = x % (jitter_window_ms + 1);
-    Duration::from_millis(base_ms + jitter)
+    // `checked_rem` rather than `%`: the divisor is never zero, but the lint
+    // (and any future edit to the window table) should not have to prove it.
+    let jitter = x.checked_rem(jitter_window_ms.saturating_add(1)).unwrap_or(0);
+    Duration::from_millis(base_ms.saturating_add(jitter))
 }
 
 #[cfg(test)]

@@ -7,3 +7,7 @@ allowBuilds:
 overrides:
   '@swc/core': 1.12.14
   '@swc/wasm': 1.12.14
+  # §9.2 audit: eslint-plugin-react-hooks declares `zod: ^3.25.0 || ^4.0.0`,
+  # so this stays inside its supported range while dropping the vulnerable
+  # zod 3.x line (GHSA-mrhx-c7xc-m3w5) from the dev toolchain.
+  zod: ^4.6.6

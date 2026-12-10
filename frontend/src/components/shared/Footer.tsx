@@ -1,4 +1,5 @@
 import { MessageCircle, Phone } from "lucide-react";
+import { externalLinkProps } from "../../lib/links";
 
 /**
  * Always-visible footer (§4.5 safety commitment): crisis lines are never
@@ -14,21 +15,12 @@ export function Footer() {
       <div className="max-w-4xl mx-auto px-4">
         <p className="text-xs text-shield-muted text-center">Crisis help is always free.</p>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          <a
-            href="https://988lifeline.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={chipClass}
-          >
+          {/* Always use externalLinkProps() for external links — see SECURITY.md */}
+          <a href="https://988lifeline.org" {...externalLinkProps} className={chipClass}>
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
             988 Lifeline
           </a>
-          <a
-            href="https://crisistextline.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={chipClass}
-          >
+          <a href="https://crisistextline.org" {...externalLinkProps} className={chipClass}>
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
             Text HOME to 741741
           </a>

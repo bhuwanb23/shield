@@ -1,0 +1,11 @@
+# SHIELD backend — Clippy configuration (Phase 9 §9.2).
+#
+# The security-relevant lints are promoted to `deny` in `src/main.rs`
+# (`unwrap_used`, `expect_used`, `panic`, `indexing_slicing`) so that
+# `cargo clippy -- -D warnings` fails the build on any new one.
+#
+# `clippy::pedantic` is deliberately NOT enabled: it is a style-only group
+# whose ~60 lints would each need an `#[allow]` to satisfy `-D warnings`,
+# which buries real findings under noise. See SECURITY.md §9.2.
+avoid-breaking-exported-api = false
+msrv = "1.82"

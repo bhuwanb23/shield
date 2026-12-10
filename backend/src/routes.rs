@@ -54,8 +54,17 @@ fn user_msg(content: String) -> ChatMessage {
 /// rounding of the weighted average (`(sum + 50) / 100`), which the
 /// spec's worked thresholds assume.
 fn weighted_final(layer1: u16, layer3: u16, llm: u16) -> u16 {
-    let final_raw = (layer1 * 40 + layer3 * 30 + llm * 30 + 50) / 100;
-    final_raw.clamp(0, 100)
+    // Wider integer for the intermediate sum: 100*40 + 100*30 + 100*30 + 50
+    // already exceeds u16 for out-of-range inputs, and this function must not
+    // depend on callers having clamped first.
+    let sum = u32::from(layer1)
+        .saturating_mul(40)
+        .saturating_add(u32::from(layer3).saturating_mul(30))
+        .saturating_add(u32::from(llm).saturating_mul(30))
+        .saturating_add(50);
+    let final_raw = (sum / 100).min(100);
+    // `final_raw` is now provably 0..=100, so the narrowing cast is exact.
+    final_raw as u16
 }
 
 fn verdict_for(final_score: u16) -> crate::models::Verdict {

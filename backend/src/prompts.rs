@@ -52,8 +52,9 @@ PLATFORM CONTEXT (if available):\n{context_block}"
 }
 
 /// §2.5.2 explanation prompt (user message). The analyze handler folds
-/// explanation into the §2.5.1 call (spec allows merging); this builder
-/// exists for the standalone path and is unit-tested.
+/// explanation into the §2.5.1 call (spec allows merging); this builder is
+/// retained because §2.5.2 specifies it as the standalone path.
+#[allow(dead_code)]
 pub fn explanation_prompt(score: u8, verdict: &Verdict, top_flags: &[String]) -> String {
     let flags_block = if top_flags.is_empty() {
         "(none)".to_string()
@@ -99,7 +100,13 @@ pub fn crisis_triage_prompt(
         answers
             .iter()
             .enumerate()
-            .map(|(i, a)| format!("Q{}: {}", i + 1, if *a { "Yes" } else { "No" }))
+            .map(|(i, a)| {
+                format!(
+                    "Q{}: {}",
+                    i.saturating_add(1),
+                    if *a { "Yes" } else { "No" }
+                )
+            })
             .collect::<Vec<_>>()
             .join(", ")
     };
@@ -164,6 +171,10 @@ pub struct LlmScanOutput {
 
 /// §2.5.3 LLM output. Handlers use `severity` only (validated against the
 /// allowlist); `next_question` is never trusted — the walk is deterministic.
+// These fields are part of the §2.5.3 output contract and are deserialized
+// so the model's shape is validated, but the handler deliberately trusts only
+// `severity` (the walk is deterministic — see the doc comment above).
+#[allow(dead_code)]
 #[derive(Debug, serde::Deserialize)]
 pub struct LlmTriageOutput {
     #[serde(default)]
@@ -176,6 +187,7 @@ pub struct LlmTriageOutput {
     pub progress_percent: Option<u8>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, serde::Deserialize)]
 pub struct LlmNextQuestion {
     #[serde(default)]

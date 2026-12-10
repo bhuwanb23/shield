@@ -239,7 +239,7 @@ export interface UseAnalyzeReturn {
 }
 
 export function useAnalyze(): UseAnalyzeReturn {
-  const { classifyText, matchPatterns } = useWasmEngine();
+  const { stripPii, classifyText, matchPatterns } = useWasmEngine();
   const setScanResult = useShieldStore((s) => s.setScanResult);
   const setScanError = useShieldStore((s) => s.setScanError);
   const setScanStatus = useShieldStore((s) => s.setScanStatus);
@@ -279,11 +279,25 @@ export function useAnalyze(): UseAnalyzeReturn {
       setScanOffline(false);
       setScanStatus("loading");
 
+      // Step 1 (§5.3, §9.1) — strip PII in the WASM engine *before* anything
+      // else touches the text. `strippedText` is the ONLY value that may
+      // reach the on-device classifiers or leave the device; every call site
+      // below is named accordingly so a mistake is visible in review.
+      //
+      // If the engine is unavailable the raw text falls through, and the
+      // backend's PII guard (Phase 2 §2.3.3) rejects any PII-bearing request
+      // with 400 — so no PII can reach OpenAI even on this path.
+      const stripped = await stripPii(text);
+      if (!isCurrent()) return;
+      const strippedText = stripped ?? text;
+
       // Step 2 — local layers in parallel (never rejects; null = unavailable).
+      // DOCUMENTATION GUARD (§9.1): `strippedText` has already been through
+      // `stripPii()`. Never pass `text` here — see SECURITY.md.
       setPhase("local_analysis");
       const [l1Settled, l3Settled] = await Promise.allSettled([
-        classifyText(text),
-        matchPatterns(text),
+        classifyText(strippedText),
+        matchPatterns(strippedText),
       ]);
       if (!isCurrent()) return;
       const l1 =
@@ -321,7 +335,8 @@ export function useAnalyze(): UseAnalyzeReturn {
       let response: AnalyzeResponse | null = null;
       let apiError: ShieldError | null = null;
       try {
-        response = await analyzeText(text, {
+        // Only the PII-stripped text crosses the network boundary.
+        response = await analyzeText(strippedText, {
           ...(l1 !== null ? { layer1Score: l1.score } : {}),
           ...(l3 !== null
             ? {
@@ -411,6 +426,7 @@ export function useAnalyze(): UseAnalyzeReturn {
       setPhase("error");
     },
     [
+      stripPii,
       classifyText,
       matchPatterns,
       setScanResult,
