@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SHIELD ML Engine — Phase 1.7 Browser Integration Test</title>
+<style>
+  body { font-family: ui-monospace, monospace; margin: 2rem; background:#0b1020; color:#e6edf3; }
+  h1 { font-size: 1.25rem; } h2 { font-size: 1rem; margin-top: 1.5rem; }
+  .pass { color: #3fb950; font-weight: bold; } .fail { color: #f85149; font-weight: bold; }
+  pre { background:#161b22; padding:1rem; border-radius:8px; overflow-x:auto; }
+  td, th { border:1px solid #30363d; padding:.3rem .6rem; }
+</style>
+</head>
+<body>
+<h1>SHIELD ML Engine — Phase 1.7 Browser Integration Test</h1>
+<pre id="results">loading…</pre>
+<table id="perf"><thead><tr><th>Measurement</th><th>ms</th><th>Target</th><th>Verdict</th></tr></thead><tbody></tbody></table>
+
+<script type="module">
+import init, { extract_features, strip_pii, classify_text, match_patterns }
+  from "../pkg/shield_ml_engine.js";
+
+const out = [];
+const log = (s) => { out.push(s); document.getElementById("results").textContent = out.join("\n"); };
+const perfRows = [];
+function perf(name, ms, target) {
+  const ok = ms < target;
+  perfRows.push({ name, ms, target, ok });
+  const tb = document.querySelector("#perf tbody");
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${name}</td><td>${ms.toFixed(3)}</td><td>&lt; ${target}</td><td class="${ok ? "pass" : "fail"}">${ok ? "PASS" : "FAIL"}</td>`;
+  tb.appendChild(tr);
+  return ok;
+}
+
+const TESTS = [
+  { n: 1, name: "Known scam", text: "URGENT: You have been selected for a remote job earning $800/day! No experience needed. Send $50 training fee via gift card to get started. Limited spots — ACT NOW! Click here: bit.ly/job123",
+    check: (rf, rag, stripped, orig) => rf.score > 70 && rag.match_count >= 3 && stripped === orig,
+    expect: "RF>70, RAG>=3 matches, strip unchanged" },
+  { n: 2, name: "Clean message", text: "Hi! Just wanted to confirm our meeting tomorrow at 2pm in the conference room. Let me know if that works for you.",
+    check: (rf, rag, stripped, orig) => rf.score < 35 && rag.match_count === 0 && stripped === orig,
+    expect: "RF<35, RAG=0 matches, strip unchanged" },
+  { n: 3, name: "PII-heavy text", text: "My name is John Smith, email is john@email.com, phone 555-123-4567, SSN 123-45-6789. Please verify.",
+    check: (rf, rag, stripped) => stripped.includes("[EMAIL]") && stripped.includes("[PHONE]") && stripped.includes("[CREDENTIAL]")
+      && !stripped.includes("john@email.com") && !stripped.includes("555-123-4567") && !stripped.includes("123-45-6789"),
+    expect: "stripped contains [EMAIL] [PHONE] [CREDENTIAL], no original PII" },
+  { n: 4, name: "Ambiguous message", text: "Hey! I found this great opportunity to earn extra income from home. It's totally legitimate — my friend made $200 last week. Interested?",
+    check: (rf, rag) => rf.score >= 35 && rf.score <= 69 && rag.match_count >= 1 && rag.match_count <= 2,
+    expect: "RF 35-69, RAG 1-2 matches" },
+];
+
+try {
+  const t0 = performance.now();
+  await init();
+  const loadMs = performance.now() - t0;
+  perf("WASM module load (init)", loadMs, 50);
+  log(`WASM loaded in ${loadMs.toFixed(2)}ms`);
+
+  let allPass = true;
+  const totals = { strip: 0, feat: 0, rf: 0, rag: 0 };
+  for (const t of TESTS) {
+    let a = performance.now(); const stripped = strip_pii(t.text); totals.strip += performance.now() - a;
+    a = performance.now(); const feats = extract_features(stripped); totals.feat += performance.now() - a;
+    a = performance.now(); const rf = classify_text(stripped); totals.rf += performance.now() - a;
+    a = performance.now(); const rag = match_patterns(stripped); totals.rag += performance.now() - a;
+
+    const pass = t.check(rf, rag, stripped, t.text);
+    allPass = allPass && pass;
+    log(`\n=== Test ${t.n} — ${t.name}: ${pass ? "PASS" : "FAIL"} (expect ${t.expect})`);
+    log(`features: [${feats.map((v) => v.toFixed(3)).join(", ")}]`);
+    log(`RF: score=${rf.score} layer=${rf.layer} flags=${JSON.stringify(rf.contributing_flags)}`);
+    log(`RAG: score=${rag.score} layer=${rag.layer} matches=${rag.match_count} names=${JSON.stringify(rag.matched_patterns.map((p) => p.name))}`);
+    log(`stripped: ${stripped}`);
+  }
+
+  // Average per-call timings across the 4 inputs (spec targets are per-call).
+  const p1 = perf("PII strip (avg/call)", totals.strip / 4, 1);
+  const p2 = perf("Feature extraction (avg/call)", totals.feat / 4, 1);
+  const p3 = perf("RF classification (avg/call)", totals.rf / 4, 5);
+  const p4 = perf("RAG pattern match (avg/call)", totals.rag / 4, 2);
+  const totalMs = totals.strip + totals.feat + totals.rf + totals.rag;
+  const p5 = perf("Total pipeline (4 inputs)", totalMs, 10);
+  const perfPass = p1 && p2 && p3 && p4 && p5 && perfRows[0].ok;
+  log(`\nSUMMARY: tests ${allPass ? "ALL PASS" : "FAILURES PRESENT"} · perf ${perfPass ? "ALL PASS" : "MISSES PRESENT"}`);
+  log(`Phase 1.7 browser test: ${allPass && perfPass ? "PASS" : "FAIL"}`);
+} catch (err) {
+  log(`ERROR: ${err && err.stack ? err.stack : err}`);
+  log("Phase 1.7 browser test: FAIL");
+}
+</script>
+</body>
+</html>

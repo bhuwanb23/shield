@@ -20,14 +20,17 @@ struct Patterns {
 fn patterns() -> &'static Patterns {
     static P: OnceLock<Patterns> = OnceLock::new();
     P.get_or_init(|| Patterns {
-        credit_card: Regex::new(r"\b(?:\d[ -]?){15}\d\b").unwrap(),
-        ssn: Regex::new(r"\b\d{3}-\d{2}-\d{4}\b").unwrap(),
-        email: Regex::new(r"(?i)\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b").unwrap(),
-        intl_phone: Regex::new(r"\+\d{1,3}[\s\-]?\(?\d{2,4}\)?[\s\-]?\d{3,4}[\s\-]?\d{3,4}\b").unwrap(),
-        us_phone: Regex::new(r"(?:\+\d{1,3}[\s\-]?)?(?:\(\d{3}\)\s?|\d{3}[\s\-])\d{3}[\s\-]\d{4}\b|\b\d{10}\b").unwrap(),
-        api_key: Regex::new(r"(?i)\b(?:api[_ ]?key|access[_ ]?token|auth[_ ]?token|secret|token|password|pwd|passwd)\b\s*[:=]?\s*\S+").unwrap(),
-        password: Regex::new(r"(?i)\b(?:my password is|password is|password)\s*[:=]?\s*\S+").unwrap(),
-        address: Regex::new(r"(?i)\b\d{1,6}[A-Za-z]?\s+(?:[A-Za-z]+\s+){0,4}?(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Court|Ct|Place|Pl|Highway|Hwy)\b\.?" ).unwrap(),
+        // (?-u) ASCII mode: regex built without unicode tables (1.6 size
+        // pass). Digits already normalized to ASCII by normalize_digits().
+        credit_card: Regex::new(r"(?-u)\b(?:\d[ -]?){15}\d\b").unwrap(),
+        ssn: Regex::new(r"(?-u)\b\d{3}-\d{2}-\d{4}\b").unwrap(),
+        email: Regex::new(r"(?-u)(?i)\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b").unwrap(),
+        intl_phone: Regex::new(r"(?-u)\+\d{1,3}[\s\-]?\(?\d{2,4}\)?[\s\-]?\d{3,4}[\s\-]?\d{3,4}\b").unwrap(),
+        us_phone: Regex::new(r"(?-u)(?:\+\d{1,3}[\s\-]?)?(?:\(\d{3}\)\s?|\d{3}[\s\-])\d{3}[\s\-]\d{4}\b|\b\d{10}\b").unwrap(),
+        // Token class instead of \S: under (?-u) \S can match invalid UTF-8.
+        api_key: Regex::new(r"(?-u)(?i)\b(?:api[_ ]?key|access[_ ]?token|auth[_ ]?token|secret|token|password|pwd|passwd)\b\s*[:=]?\s*[A-Za-z0-9_!@#$%^&*.\-+~]+").unwrap(),
+        password: Regex::new(r"(?-u)(?i)\b(?:my password is|password is|password)\s*[:=]?\s*[A-Za-z0-9_!@#$%^&*.\-+~]+").unwrap(),
+        address: Regex::new(r"(?-u)(?i)\b\d{1,6}[A-Za-z]?\s+(?:[A-Za-z]+\s+){0,4}?(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Court|Ct|Place|Pl|Highway|Hwy)\b\.?" ).unwrap(),
     })
 }
 

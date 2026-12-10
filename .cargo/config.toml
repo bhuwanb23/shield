@@ -1,0 +1,6 @@
+# SHIELD — cargo config (Phase 1.6: WASM build optimization).
+# SIMD128 for wasm32-unknown-unknown: up to 4x speedup on f32 vector ops
+# (the Random Forest hot path). Supported Chrome 91+, Firefox 89+, Safari 16.4+.
+# Note: RUSTFLAGS env var, if set, overrides this file.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]

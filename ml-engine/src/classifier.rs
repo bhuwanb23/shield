@@ -29,7 +29,7 @@ pub const FEATURE_FLAGS: [&str; 9] = [
     "Threat or pressure language",
 ];
 
-#[derive(serde::Serialize, Debug)]
+#[derive(Debug)]
 pub struct ClassifyResult {
     pub score: u8,
     pub contributing_flags: Vec<String>,

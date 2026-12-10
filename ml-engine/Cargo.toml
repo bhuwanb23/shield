@@ -11,11 +11,19 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 wasm-bindgen = "0.2"
-wasm-bindgen-futures = "0.4"
-serde-wasm-bindgen = "0.6"
-serde = { workspace = true, features = ["derive"] }
-serde_json = { workspace = true }
-regex = "1"
+# wasm-bindgen-futures dropped in 1.6 size pass: no async/JsFuture use in
+# src (grep-verified); it pulled js-sys/unused code into the WASM budget.
+# Re-add when an async export is actually implemented.
+# 1.6 size pass: serde-wasm-bindgen dropped — it pulls js-sys + futures
+# (~16MB rlib) into the budget. lib.rs builds JsValue objects manually.
+# serde/serde_json dropped too: rag_matcher uses a manual JSON parser over
+# the embedded KB (serde_json pulls zmij float formatting ~200KB rlib),
+# and result structs no longer derive Serialize. js-sys used directly for
+# Reflect/Object/Array — far smaller than the serde-wasm-bindgen bridge.
+js-sys = "0.3"
+# 1.6 size pass: no unicode tables (\d/\b become ASCII; normalize_digits()
+# already maps non-ASCII digits to ASCII before matching). Keeps std+perf+case.
+regex = { version = "1", default-features = false, features = ["std"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 console_error_panic_hook = "0.1"
@@ -27,3 +35,9 @@ name = "train_forest"
 path = "src/bin/train_forest.rs"
 required-features = []
 # [profile.release] lives in the workspace root Cargo.toml (strip/lto).
+
+# Phase 1.6: wasm-pack's built-in wasm-opt runs WITHOUT --enable-simd and
+# rejects our SIMD128 code (.cargo/config.toml). Disable it; the explicit
+# `wasm-opt -O3 --enable-simd ...` pass in wasm-build.sh does optimization.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

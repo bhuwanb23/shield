@@ -22,5 +22,14 @@ serde_json = "1.0"
 [profile.release]
 debug = false
 strip = true
-lto = "thin"
+lto = "fat"
 codegen-units = 1
+# Phase 1.6 WASM size budget (<400KB raw / <150KB gzip): panic=abort drops
+# unwinding frames that dwarf the browser module. Cargo only allows panic
+# at profile level, so this applies workspace-wide; native stubs
+# (train_forest, backend Phase 0) are unaffected in practice. Revisit when
+# backend becomes a real long-lived service (Phase 2).
+panic = "abort"
+# Size-optimized codegen for the WASM crate only (native stays opt-level 3).
+[profile.release.package.shield-ml-engine]
+opt-level = "z"
