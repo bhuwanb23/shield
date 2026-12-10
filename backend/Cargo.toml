@@ -4,10 +4,32 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
-description = "SHIELD backend API (Rust + Axum on Fly.io) — Phase 2 adds Axum routes; Phase 0 ships a std-only /health stub so Docker is verifiable now."
+description = "SHIELD backend API (Rust + Axum on Fly.io) — Phase 2.1–2.3: Axum setup, data models, middleware stack. Route logic lands in 2.6–2.9."
 
 [[bin]]
 name = "shield-backend"
 path = "src/main.rs"
 
 [dependencies]
+# Phase 2.1 dependency map (docs/plans/phase_2.md §2.1). Versions and
+# feature flags follow the spec exactly; dashmap + regex are added because
+# §2.3.2 (DashMap token bucket) and §2.3.3 (regex PII guard) require them.
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors", "timeout", "trace", "compression-gzip", "set-header"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# rustls (pure Rust TLS) instead of openssl: no system C dependency, so the
+# Docker builder stage stays clean (spec §2.1).
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+validator = { version = "0.18", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+anyhow = "1"
+thiserror = "1"
+sentry = { version = "0.34", default-features = false, features = ["anyhow", "tracing"] }
+dotenvy = "0.15"
+uuid = { version = "1", features = ["v4", "serde"] }
+dashmap = "6"
+regex = "1"
