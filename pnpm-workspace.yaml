@@ -1,3 +1,9 @@
 packages:
   - frontend
   - extension
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+overrides:
+  '@swc/core': 1.12.14
+  '@swc/wasm': 1.12.14

@@ -1,0 +1,63 @@
+@import "@fontsource-variable/inter/index.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --shield-deep-navy: #0f0c29;
+    --shield-shield-purple: #4f46e5;
+    --shield-electric-violet: #7c3aed;
+    --shield-cyber-cyan: #06b6d4;
+    --shield-safe-green: #10b981;
+    --shield-warning-amber: #f59e0b;
+    --shield-danger-red: #ef4444;
+    --shield-support-teal: #14b8a6;
+    --shield-surface: #1a1740;
+    --shield-border: #2d2a5e;
+    --shield-muted: #64748b;
+    --shield-foreground: #f8fafc;
+    --radius: 1rem;
+  }
+
+  html {
+    font-family: "Inter Variable", sans-serif;
+    background-color: #0f0c29;
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: rgba(79, 70, 229, 0.4);
+    color: #f8fafc;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(26, 23, 64, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(45, 42, 94, 0.8);
+    border-radius: var(--radius);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
