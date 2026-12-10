@@ -34,6 +34,8 @@ frontend/src/wasm/
 # Cloudflare / Fly local state
 .wrangler/
 .fly/
+.dev.vars
+edge/build/
 
 # Test / coverage output
 coverage/

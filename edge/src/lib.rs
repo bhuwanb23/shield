@@ -97,7 +97,8 @@ pub async fn main(mut req: Request, env: Env, _ctx: Context) -> Result<Response>
     let is_health = path == "/health" || path == "/ready";
 
     // Validation (spec §3.3): known POST routes reject other methods…
-    if POST_ROUTES.contains(&path.as_str()) && method != Method::Post {
+    // (OPTIONS exempt: CORS preflight must reach the backend, §3.2.)
+    if POST_ROUTES.contains(&path.as_str()) && method != Method::Post && method != Method::Options {
         return error_json_response(
             405,
             "method_not_allowed",
