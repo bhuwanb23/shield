@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Phase 7 §7.2 — extension stylesheet.
+ *
+ * The spec names this file `globals.css` in §7.2 but its own `popup.html`
+ * (and `options.html`) link `/src/popup/index.css`, so the single stylesheet
+ * lives here to keep one source of truth and avoid double-emitting Tailwind.
+ * No @fontsource import: the extension uses the system font stack (§7.2).
+ */
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0f0c29;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Compact scrollbars so the 400px popup keeps its content width. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2d2a5e transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #2d2a5e;
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Text gradient used by the popup wordmark. */
+.text-gradient {
+  background-image: linear-gradient(90deg, #22d3ee, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
