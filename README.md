@@ -2,7 +2,7 @@
 
 <img src="assets/images/banner.png" alt="SHIELD — Student Help for Intercepting Exploitation, Links & Deception" width="100%">
 
-[![Phase 2 · Backend](https://img.shields.io/badge/phase-2%20%7C%20backend-06B6D4?style=for-the-badge)](docs/03-master-build-plan.md)
+[![Status · active development](https://img.shields.io/badge/status-active%20development-06B6D4?style=for-the-badge)](docs/03-master-build-plan.md)
 [![Rust · stable](https://img.shields.io/badge/Rust-stable-DEA584?style=for-the-badge&logo=rust&logoColor=white)](rust-toolchain.toml)
 [![Node 22 · pnpm 11](https://img.shields.io/badge/Node%2022%20%C2%B7%20pnpm%2011-339933?style=for-the-badge&logo=pnpm&logoColor=white)](package.json)
 [![Privacy · zero storage](https://img.shields.io/badge/privacy-zero%20storage-7C3AED?style=for-the-badge)](docs/01-product-definition.md)
@@ -78,9 +78,9 @@ The question flow is owned by the backend, not the model — an LLM may only ref
 |---|---|---|---|
 | [`ml-engine/`](ml-engine/) | Rust → WASM | Feature extraction, PII stripping, 100-tree forest, RAG matcher | ✅ Implemented |
 | [`backend/`](backend/) | Rust + Axum + Tokio | Stateless API, middleware, prompts, triage data, OpenAI client | ✅ Implemented |
-| [`edge/`](edge/) | Rust → WASM on Cloudflare Workers | Edge rate limiting, routing, pattern cache | ⏳ In progress |
-| [`frontend/`](frontend/) | Strict TypeScript + React + Vite | PWA web app (generated WASM bindings present) | ⏳ Next |
-| [`extension/`](extension/) | TypeScript + MV3 | Chrome popup and service worker | ⏳ Planned |
+| [`edge/`](edge/) | Rust → WASM on Cloudflare Workers | Edge rate limiting, routing, pattern cache | ✅ Implemented |
+| [`frontend/`](frontend/) | Strict TypeScript + React + Vite | PWA app shell, WASM hook, typed API client | 🚧 In progress |
+| [`extension/`](extension/) | TypeScript + MV3 | Chrome popup and service worker | 🚧 In progress |
 
 <img src="assets/images/monorepo-map.png" alt="Repository and workspace map" width="100%">
 
@@ -169,12 +169,12 @@ The OpenAI client uses three attempts with jittered backoff, a five-failure circ
 | 0 | Foundation & repo setup | ✅ Done |
 | 1 | ML engine (Rust → WASM) | ✅ Done |
 | 2 | Backend API (Axum on Fly.io) | ✅ Implemented |
-| 3 | Edge layer (Cloudflare Workers) | ⏳ In progress |
-| 4 | Frontend core (React + Vite) | ⏳ Next |
-| 5 | Scan Mode — full feature | ⏳ Planned |
-| 6 | Crisis Mode — full feature | ⏳ Planned |
-| 7 | Chrome extension (MV3) | ⏳ Planned |
-| 8 | PWA & offline | ⏳ Planned |
+| 3 | Edge layer (Cloudflare Workers) | ✅ Done |
+| 4 | Frontend core (React + Vite) | ✅ Done |
+| 5 | Scan Mode — full feature | 🚧 In progress |
+| 6 | Crisis Mode — full feature | 🚧 In progress |
+| 7 | Chrome extension (MV3) | 🚧 In progress |
+| 8 | PWA & offline | 🚧 In progress |
 | 9 | Security hardening | ⏳ Planned |
 | 10 | Testing suite | ⏳ Planned |
 | 11 | Performance optimisation | ⏳ Planned |

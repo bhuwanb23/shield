@@ -44,7 +44,7 @@
     <rect x="472" y="378" width="256" height="46" rx="10" fill="#1C1F42"/><text x="488" y="407" fill="#E2E8F0" font-size="16">Token-bucket rate limiting</text>
     <rect x="472" y="434" width="256" height="46" rx="10" fill="#1C1F42"/><text x="488" y="463" fill="#E2E8F0" font-size="16">Route / redirect to origin</text>
     <rect x="472" y="490" width="256" height="46" rx="10" fill="#1C1F42"/><text x="488" y="519" fill="#E2E8F0" font-size="16">KV scam-pattern cache</text>
-    <text x="472" y="562" fill="#64748B" font-size="14">Phase 3 — in progress</text>
+    <text x="472" y="562" fill="#64748B" font-size="14">Phase 3 · implemented</text>
 
     <rect x="810" y="322" width="340" height="260" rx="16" fill="#12142E" stroke="#312C63"/>
     <text x="832" y="356" fill="#34D399" font-size="18" font-weight="700">Backend responsibilities</text>
@@ -76,5 +76,5 @@
     <text x="1204" y="706" fill="#FCA5A5" font-size="18" font-weight="700">Age-gated resources</text>
     <text x="1204" y="738" fill="#CBD5E1">Take It Down for under-18,</text><text x="1204" y="764" fill="#CBD5E1">StopNCII for adults, crisis lines.</text>
   </g>
-  <text x="60" y="858" fill="#64748B" font-size="14">SHIELD · architecture overview · Phase 0–2 implemented, Phase 3+ planned</text>
+  <text x="60" y="858" fill="#64748B" font-size="14">SHIELD · architecture overview · Phases 0–4 implemented · Phases 5–8 in progress</text>
 </svg>

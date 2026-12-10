@@ -4,4 +4,4 @@ jobs:
   placeholder:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Phase 0 placeholder — full CI lands in Phase 12"
+      - run: echo "SHIELD CI placeholder — full test/lint/audit pipeline lands in Phase 12"
