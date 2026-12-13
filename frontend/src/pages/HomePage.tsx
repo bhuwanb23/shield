@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ScanLine, ShieldAlert } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Gamepad2, ScanLine, ShieldAlert } from "lucide-react";
 import panelImg from "../assets/panel.jpg";
 import { resourceLinks } from "../data/resourceLinks";
 import { TRIAGE_QUESTION_COUNT, triageFlows } from "../data/triageFlows";
@@ -167,13 +167,13 @@ export default function HomePage() {
       <section className="border-b border-hair">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
           <div className="pt-12">
-            <Legend index="02" right="Two instruments, one shell">
+            <Legend index="02" right="Three instruments, one shell">
               Choose the instrument
             </Legend>
           </div>
 
           <div className="mt-6 grid gap-px overflow-hidden rounded-xl bg-hair pb-12 lg:grid-cols-12">
-            <Link to="/scan" className="group relative bg-panel px-5 py-8 transition-colors duration-300 hover:bg-panel-2 sm:px-7 lg:col-span-7">
+            <Link to="/scan" className="group relative bg-panel px-5 py-8 transition-colors duration-300 hover:bg-panel-2 sm:px-7 lg:col-span-4">
               <span className="absolute right-5 top-6 font-mono tnum text-[46px] font-medium leading-none text-[var(--c-ghost)] transition-colors duration-300 group-hover:text-shield/60">
                 01
               </span>
@@ -192,9 +192,28 @@ export default function HomePage() {
               </span>
             </Link>
 
-            <Link to="/crisis" className="group relative bg-panel px-5 py-8 transition-colors duration-300 hover:bg-panel-2 sm:px-7 lg:col-span-5">
-              <span className="absolute right-5 top-6 font-mono tnum text-[46px] font-medium leading-none text-[var(--c-ghost)] transition-colors duration-300 group-hover:text-ink/60">
+            <Link to="/practice" className="group relative bg-panel px-5 py-8 transition-colors duration-300 hover:bg-panel-2 sm:px-7 lg:col-span-4">
+              <span className="absolute right-5 top-6 font-mono tnum text-[46px] font-medium leading-none text-[var(--c-ghost)] transition-colors duration-300 group-hover:text-signal/70">
                 02
+              </span>
+              <span className="legend text-signal">Practice Room</span>
+              <h2 className="mt-4 max-w-[16ch] font-display text-[30px] font-semibold leading-[1.06] tracking-[-0.03em] text-ink sm:text-[38px]">
+                Can you beat the scammer?
+              </h2>
+              <p className="mt-4 max-w-[42ch] text-[14px] leading-relaxed text-body">
+                A safe fake-chat game. Pick your reply, see why it was safe or
+                risky, and get a score card. Works offline.
+              </p>
+              <span className="mt-7 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-legend transition-colors group-hover:text-ink">
+                <Gamepad2 size={14} strokeWidth={1.8} />
+                Play the game
+                <ArrowUpRight size={14} strokeWidth={1.8} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </Link>
+
+            <Link to="/crisis" className="group relative bg-panel px-5 py-8 transition-colors duration-300 hover:bg-panel-2 sm:px-7 lg:col-span-4">
+              <span className="absolute right-5 top-6 font-mono tnum text-[46px] font-medium leading-none text-[var(--c-ghost)] transition-colors duration-300 group-hover:text-ink/60">
+                03
               </span>
               <span className="legend text-ink">Crisis mode</span>
               <h2 className="mt-4 max-w-[14ch] font-display text-[30px] font-semibold leading-[1.06] tracking-[-0.03em] text-ink sm:text-[38px]">

@@ -11,6 +11,7 @@ const ScanPage = lazy(() => import("./pages/ScanPage"));
 const CrisisGatewayPage = lazy(() => import("./pages/CrisisGatewayPage"));
 const TriagePage = lazy(() => import("./pages/TriagePage"));
 const ActionPlanPage = lazy(() => import("./pages/ActionPlanPage"));
+const PracticePage = lazy(() => import("./pages/PracticePage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 const queryClient = new QueryClient({
@@ -32,6 +33,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/scan" element={<ScanPage />} />
+              <Route path="/practice" element={<PracticePage />} />
               <Route path="/crisis" element={<CrisisGatewayPage />} />
               <Route path="/crisis/:scenario" element={<TriagePage />} />
               <Route path="/crisis/:scenario/plan" element={<ActionPlanPage />} />

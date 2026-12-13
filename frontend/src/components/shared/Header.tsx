@@ -12,7 +12,7 @@ import { useNetworkStatus } from "../../hooks/useNetworkStatus";
 
 const SYSTEM_ROWS: Array<[string, string]> = [
   ["Build", "SHIELD frontend · beta"],
-  ["Routes", "6 · home, scan, crisis, triage, plan"],
+  ["Routes", "7 · home, scan, practice, crisis, triage, plan"],
   ["State", "zustand · session only"],
   ["Analysis", "on-device ML · pattern match · AI (online)"],
   ["Transport", "ky client · /api in production"],

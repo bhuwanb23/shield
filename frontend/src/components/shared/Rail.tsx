@@ -1,12 +1,13 @@
 import { NavLink } from "react-router-dom";
 import { motion } from "framer-motion";
-import { HeartPulse, House, ScanLine } from "lucide-react";
+import { Gamepad2, HeartPulse, House, ScanLine } from "lucide-react";
 import { ShieldMark } from "../domain/ShieldMark";
 import { cn } from "../../lib/utils";
 
 const NAV = [
   { to: "/", label: "Home", icon: House, end: true },
   { to: "/scan", label: "Scan", icon: ScanLine, end: false },
+  { to: "/practice", label: "Practice", icon: Gamepad2, end: false },
   { to: "/crisis", label: "Crisis", icon: HeartPulse, end: false },
 ];
 
