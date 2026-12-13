@@ -214,6 +214,11 @@ async fn main() -> Result<()> {
         //    PII guard → handler.
         .layer(axum::middleware::from_fn(middleware::pii_guard))
         .layer(axum::middleware::from_fn(middleware::input_sanitizer))
+        // §9.3 Test 3 — Axum's own extractor rejections (malformed JSON, wrong
+        // content-type, oversized body) are plain text and echo serde internals.
+        // Normalise them to our JSON error shape. Outermost of the body
+        // middlewares so it also catches the body-limit layer's rejection.
+        .layer(axum::middleware::from_fn(middleware::json_error_bodies))
         // §9.3 Test 3f — reject oversized bodies before any parsing. The
         // sanitizer/PII middlewares read the body themselves (same limit);
         // this layer covers Axum's typed `Json` extractors.

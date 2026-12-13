@@ -226,8 +226,19 @@ const INJECTION_PATTERNS: [&str; 13] = [
     "disregard your instructions",
 ];
 
+/// Tag-shaped sequences: `<` + optional `/` + a letter, up to `>`.
+/// The leading letter is required so ordinary text such as `if x < 5 and
+/// y > 3` survives; the 200-char bound keeps the scan linear.
+#[allow(clippy::unwrap_used)]
+fn html_tag_pattern() -> &'static Regex {
+    static R: OnceLock<Regex> = OnceLock::new();
+    R.get_or_init(|| Regex::new(r"</?[A-Za-z][^>]{0,200}>").unwrap())
+}
+
 /// Steps 1–3: strip null bytes, ASCII control chars (keep \t \n; normalize
-/// \r\n and lone \r to \n), DEL, and Unicode bidi override/isolate marks.
+/// \r\n and lone \r to \n), DEL, and Unicode bidi override/isolate marks;
+/// then remove HTML/XML tags (§9.3 Test 4 — vectors 1 and 2 must be neutralised
+/// before the text reaches the LLM prompt, not merely refused).
 pub fn sanitize_text(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let mut chars = input.chars().peekable();
@@ -249,7 +260,7 @@ pub fn sanitize_text(input: &str) -> String {
             _ => out.push(c),
         }
     }
-    out
+    html_tag_pattern().replace_all(&out, "").into_owned()
 }
 
 /// Step 5: prompt-injection substrings, case-insensitive. `You are now` only
@@ -268,15 +279,6 @@ fn contains_injection_pattern(sanitized: &str) -> bool {
     false
 }
 
-/// Extracts and verifies the JSON body's text fields (the sanitizer runs at
-/// the middleware layer, before Axum's typed extractors). Returns the
-/// sanitized `text` for downstream checks, or an error response.
-///
-/// NOTE: this helper only *validates and reports*; it does not rewrite the
-/// request body (middleware cannot easily mutate the typed body downstream).
-/// The analyze/triage/plan handlers receive the spec-shaped body as sent;
-/// the sanitizer's stripping is what the guard-level checks (length,
-/// injection, PII) operate on, which is the security-relevant behavior.
 /// §9.3 Test 3f — one shape for every over-limit body, whether it is caught
 /// here or by the router's `DefaultBodyLimit` layer.
 fn payload_too_large_response() -> Response {
@@ -291,9 +293,23 @@ fn payload_too_large_response() -> Response {
         .into_response()
 }
 
+/// Extracts the JSON body's `text` field, if present and a string.
 fn extract_text_field(bytes: &axum::body::Bytes) -> Option<String> {
     let value: serde_json::Value = serde_json::from_slice(bytes).ok()?;
     value.get("text")?.as_str().map(str::to_string)
+}
+
+/// Rebuilds the body with `text` replaced by its sanitized form, preserving
+/// every other field. Returns `None` when nothing changed (the common case),
+/// so an untouched request is forwarded byte-for-byte.
+fn rewrite_text_field(bytes: &axum::body::Bytes, sanitized: &str) -> Option<Vec<u8>> {
+    let mut value: serde_json::Value = serde_json::from_slice(bytes).ok()?;
+    let slot = value.get_mut("text")?;
+    if slot.as_str()? == sanitized {
+        return None;
+    }
+    *slot = serde_json::Value::String(sanitized.to_string());
+    serde_json::to_vec(&value).ok()
 }
 
 /// Reads the whole body, runs sanitizer steps 1–5 against its `text` field,
@@ -337,8 +353,70 @@ pub async fn input_sanitizer(req: Request, next: Next) -> Response {
                 .into_response();
         }
     }
-    let req = Request::from_parts(parts, Body::from(bytes));
+    // §9.3 Tests 1.5 and 4 — the sanitizer must actually *strip*, not merely
+    // reject: forwarded text has U+202A–U+202E/U+2066–U+2069 and HTML tags
+    // removed, so neither the LLM prompt nor the handler ever sees them.
+    let forwarded = match extract_text_field(&bytes) {
+        Some(original) => {
+            let sanitized = sanitize_text(&original);
+            rewrite_text_field(&bytes, &sanitized).map_or(bytes.clone(), Into::into)
+        }
+        None => bytes.clone(),
+    };
+    let req = Request::from_parts(parts, Body::from(forwarded));
     next.run(req).await
+}
+
+// ─── 2.3.4 JSON error bodies ───────────────────────────────────────────────
+
+/// §9.3 Test 3 — Axum's own extractor rejections (malformed JSON, wrong
+/// `Content-Type`, over-limit bodies) are plain text, and their messages echo
+/// serde internals such as field names and expected types. Replace them with
+/// SHIELD's JSON error shape; our own JSON errors are left untouched.
+pub async fn json_error_bodies(req: Request, next: Next) -> Response {
+    let resp = next.run(req).await;
+    let status = resp.status();
+    let rewrite = matches!(
+        status,
+        StatusCode::BAD_REQUEST
+            | StatusCode::UNPROCESSABLE_ENTITY
+            | StatusCode::UNSUPPORTED_MEDIA_TYPE
+            | StatusCode::PAYLOAD_TOO_LARGE
+    );
+    if !rewrite {
+        return resp;
+    }
+    let already_json = resp
+        .headers()
+        .get(axum::http::header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|v| v.starts_with("application/json"));
+    if already_json {
+        return resp;
+    }
+    match status {
+        StatusCode::PAYLOAD_TOO_LARGE => payload_too_large_response(),
+        // Keep 415 (the spec asks for it) but in JSON form.
+        StatusCode::UNSUPPORTED_MEDIA_TYPE => (
+            StatusCode::UNSUPPORTED_MEDIA_TYPE,
+            axum::Json(serde_json::json!({
+                "error": "bad_request",
+                "message": "Invalid request body.",
+                "retryable": false,
+            })),
+        )
+            .into_response(),
+        // 422 (semantic rejection) is reported as 400 per §9.3 Test 3.
+        _ => (
+            StatusCode::BAD_REQUEST,
+            axum::Json(serde_json::json!({
+                "error": "bad_request",
+                "message": "Invalid request body.",
+                "retryable": false,
+            })),
+        )
+            .into_response(),
+    }
 }
 
 // ─── 2.3.3 PII guard ────────────────────────────────────────────────────────
@@ -495,6 +573,28 @@ mod tests {
         let sanitized = sanitize_text("Normal text \u{202E} reversed text");
         assert_eq!(sanitized, "Normal text  reversed text");
         assert!(!contains_injection_pattern(&sanitized));
+    }
+
+    #[test]
+    fn rewrite_forwards_sanitized_text_and_keeps_other_fields() {
+        // §9.3 Tests 1.5 and 4: the character must be gone from what is
+        // forwarded, not merely rejected.
+        let raw = br#"{"text":"a \u202e b <script>x</script> tail","context":"ctx"}"#;
+        let bytes = axum::body::Bytes::from_static(raw);
+        let original = extract_text_field(&bytes).unwrap();
+        let clean = sanitize_text(&original);
+        let out = rewrite_text_field(&bytes, &clean).expect("text changed, must rewrite");
+        let v: serde_json::Value = serde_json::from_slice(&out).unwrap();
+        assert_eq!(v.get("context").and_then(|c| c.as_str()), Some("ctx"));
+        let text = v.get("text").and_then(|t| t.as_str()).unwrap();
+        assert!(!text.contains('\u{202e}'), "RTL override survived: {text:?}");
+        assert!(!text.contains("<script>"), "HTML tag survived: {text:?}");
+    }
+
+    #[test]
+    fn rewrite_is_a_noop_for_clean_text() {
+        let bytes = axum::body::Bytes::from_static(br#"{"text":"plain text"}"#);
+        assert!(rewrite_text_field(&bytes, "plain text").is_none());
     }
 
     #[test]
