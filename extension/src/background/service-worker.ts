@@ -14,6 +14,19 @@ import {
  * events, `chrome.storage.session` management, and active-tab URL retrieval.
  * MV3 workers are terminated when idle, so this file holds no module-level
  * mutable state — everything lives in session storage or the message payload.
+ *
+ * chrome.storage.session schema (cleared on browser restart):
+ *
+ * "last_result": AnalyzeResponse | undefined
+ *   The most recent scan result. Restored when popup reopens within same session.
+ *   Contains: score, verdict, explanation, red_flags, action_steps, source_layers.
+ *   Does NOT contain: original user text, stripped text, PII.
+ *
+ * "last_text": string | undefined
+ *   The analyzed text (PII-stripped). Used to pre-fill textarea on reopen.
+ *   This is the stripped version — original user text is NEVER stored.
+ *
+ * No other keys are written. No data persists beyond the browser session.
  */
 
 const API_BASE = resolveApiBase(import.meta.env as Record<string, string | undefined>);

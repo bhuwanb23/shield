@@ -23,7 +23,9 @@ serde_json = "1"
 # rustls (pure Rust TLS) instead of openssl: no system C dependency, so the
 # Docker builder stage stays clean (spec §2.1).
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
-validator = { version = "0.18", features = ["derive"] }
+# validator 0.20 replaces 0.18: 0.18 pins the vulnerable idna 0.5
+# (RUSTSEC-2024-0421). 0.20 uses idna 1.x. Phase 9 cargo audit.
+validator = { version = "0.20", features = ["derive"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 anyhow = "1"
