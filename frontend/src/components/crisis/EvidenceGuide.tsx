@@ -51,9 +51,9 @@ export function EvidenceGuide({ scenario, defaultExpanded = false }: EvidenceGui
 
   return (
     <section aria-label="Evidence preservation" className="mt-8">
-      <div className="flex items-center gap-3 bg-shield-dangerRed/10 border border-shield-dangerRed/30 rounded-2xl px-4 py-3">
-        <AlertTriangle size={18} className="text-shield-dangerRed flex-shrink-0" aria-hidden="true" />
-        <p className="text-sm font-semibold text-shield-foreground">
+      <div className="flex items-center gap-3 bg-danger/10 border border-danger/30 rounded-2xl px-4 py-3">
+        <AlertTriangle size={18} className="text-danger flex-shrink-0" aria-hidden="true" />
+        <p className="text-sm font-semibold text-ink">
           Do NOT delete the messages or content yet — screenshots and evidence
           are critical for reports and legal action.
         </p>
@@ -62,10 +62,10 @@ export function EvidenceGuide({ scenario, defaultExpanded = false }: EvidenceGui
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="flex items-center justify-between w-full mt-4 px-4 py-3 rounded-xl border border-shield-border hover:border-shield-shieldPurple/40 transition-colors no-print"
+        className="flex items-center justify-between w-full mt-4 px-4 py-3 rounded-xl border border-hair hover:border-shield/40 transition-colors no-print"
         aria-expanded={expanded}
       >
-        <span className="text-sm font-semibold text-shield-foreground">
+        <span className="text-sm font-semibold text-ink">
           How to Preserve Evidence
         </span>
         <ChevronDown
@@ -91,9 +91,9 @@ export function EvidenceGuide({ scenario, defaultExpanded = false }: EvidenceGui
               {STEPS.map((text, i) => (
                 <li
                   key={i}
-                  className="flex gap-2 items-start text-sm text-shield-foreground"
+                  className="flex gap-2 items-start text-sm text-ink"
                 >
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-shield-shieldPurple/20 border border-shield-shieldPurple/40 flex items-center justify-center text-[11px] font-bold text-shield-shieldPurple mt-0.5">
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-shield/20 border border-shield/40 flex items-center justify-center text-[11px] font-bold text-shield-lift mt-0.5">
                     {i + 1}
                   </span>
                   <span className="leading-relaxed">{text}</span>
@@ -102,7 +102,7 @@ export function EvidenceGuide({ scenario, defaultExpanded = false }: EvidenceGui
             </ol>
 
             <div className="mt-6">
-              <div className="flex gap-4 border-b border-shield-border" role="tablist" aria-label="Platform tips">
+              <div className="flex gap-4 border-b border-hair" role="tablist" aria-label="Platform tips">
                 {(
                   [
                     { id: "ios" as const, label: "iPhone / iOS" },
@@ -118,8 +118,8 @@ export function EvidenceGuide({ scenario, defaultExpanded = false }: EvidenceGui
                     className={cn(
                       "pb-2 text-sm font-medium border-b-2 -mb-px transition-colors no-print",
                       tab === t.id
-                        ? "border-shield-shieldPurple text-shield-foreground"
-                        : "border-transparent text-shield-muted hover:text-shield-foreground",
+                        ? "border-shield text-ink"
+                        : "border-transparent text-legend hover:text-ink",
                     )}
                   >
                     {t.label}
@@ -136,7 +136,7 @@ export function EvidenceGuide({ scenario, defaultExpanded = false }: EvidenceGui
                   className="flex flex-col gap-2 mt-3"
                 >
                   {tips.map((tip) => (
-                    <li key={tip} className="text-sm text-shield-muted leading-relaxed">
+                    <li key={tip} className="text-sm text-legend leading-relaxed">
                       {tip}
                     </li>
                   ))}

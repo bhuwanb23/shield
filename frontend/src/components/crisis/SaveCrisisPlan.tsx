@@ -108,7 +108,7 @@ export function SaveCrisisPlan({ plan, scenario, severity }: SaveCrisisPlanProps
         </Button>
       </div>
       {error !== null && (
-        <p role="alert" className="text-xs text-shield-dangerRed mt-2">
+        <p role="alert" className="text-xs text-danger mt-2">
           {error}
         </p>
       )}

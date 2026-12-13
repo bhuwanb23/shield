@@ -33,8 +33,8 @@ const SCENARIO_CARDS: ScenarioCardMeta[] = [
     scenario: "sextortion",
     description: "Someone is threatening to share intimate images of you",
     Icon: ShieldAlert,
-    iconBgClass: "bg-shield-dangerRed/15",
-    iconTextClass: "text-shield-dangerRed",
+    iconBgClass: "bg-danger/15",
+    iconTextClass: "text-danger",
     badgeVariant: "danger",
     badgeLabel: "Urgent",
   },
@@ -42,8 +42,8 @@ const SCENARIO_CARDS: ScenarioCardMeta[] = [
     scenario: "deepfake",
     description: "Fake images or videos of you have been created using AI",
     Icon: Bot,
-    iconBgClass: "bg-shield-electricViolet/15",
-    iconTextClass: "text-shield-electricViolet",
+    iconBgClass: "bg-signal/15",
+    iconTextClass: "text-signal",
     badgeVariant: "danger",
     badgeLabel: "Urgent",
   },
@@ -51,8 +51,8 @@ const SCENARIO_CARDS: ScenarioCardMeta[] = [
     scenario: "money_sent",
     description: "You were tricked into sending money or gift cards",
     Icon: Banknote,
-    iconBgClass: "bg-shield-warningAmber/15",
-    iconTextClass: "text-shield-warningAmber",
+    iconBgClass: "bg-amber/15",
+    iconTextClass: "text-amber",
     badgeVariant: "danger",
     badgeLabel: "Urgent",
   },
@@ -60,8 +60,8 @@ const SCENARIO_CARDS: ScenarioCardMeta[] = [
     scenario: "account_hacked",
     description: "Someone has taken over your account or changed your login",
     Icon: Lock,
-    iconBgClass: "bg-shield-cyberCyan/15",
-    iconTextClass: "text-shield-cyberCyan",
+    iconBgClass: "bg-signal/15",
+    iconTextClass: "text-signal",
     badgeVariant: "suspicious",
     badgeLabel: "Act fast",
   },
@@ -69,8 +69,8 @@ const SCENARIO_CARDS: ScenarioCardMeta[] = [
     scenario: "impersonation",
     description: "Someone is pretending to be you to contact others",
     Icon: UserX,
-    iconBgClass: "bg-shield-shieldPurple/15",
-    iconTextClass: "text-shield-shieldPurple",
+    iconBgClass: "bg-shield/15",
+    iconTextClass: "text-shield-lift",
     badgeVariant: "suspicious",
     badgeLabel: "Time-sensitive",
   },
@@ -79,7 +79,7 @@ const SCENARIO_CARDS: ScenarioCardMeta[] = [
     description: "Something feels wrong but you're not sure what it is",
     Icon: HelpCircle,
     iconBgClass: "bg-shield-muted/15",
-    iconTextClass: "text-shield-muted",
+    iconTextClass: "text-legend",
     badgeVariant: "uncertain",
     badgeLabel: "Let's find out",
   },
@@ -93,21 +93,21 @@ export function CrisisGateway({ onSelectScenario }: CrisisGatewayProps) {
   return (
     <div>
       <section>
-        <h1 className="text-3xl font-bold text-shield-foreground text-center">
+        <h1 className="text-3xl font-bold text-ink text-center">
           Get Crisis Help
         </h1>
-        <p className="text-shield-muted text-center max-w-xl mx-auto mt-2 text-base leading-relaxed">
+        <p className="text-legend text-center max-w-xl mx-auto mt-2 text-base leading-relaxed">
           You did the right thing by being here. Everything here is private and
           free. We&apos;ll guide you through what to do — one step at a time.
         </p>
 
-        <div className="bg-shield-supportTeal/10 border border-shield-supportTeal/30 rounded-2xl px-5 py-3 flex items-center justify-between gap-4 mt-4">
-          <span className="text-sm text-shield-supportTeal font-medium">
+        <div className="bg-teal/10 border border-teal/30 rounded-2xl px-5 py-3 flex items-center justify-between gap-4 mt-4">
+          <span className="text-sm text-teal font-medium">
             If you are in immediate danger right now
           </span>
           <a
             href="tel:988"
-            className="text-shield-supportTeal font-bold text-sm hover:underline flex items-center gap-1.5"
+            className="text-teal font-bold text-sm hover:underline flex items-center gap-1.5"
           >
             <Phone size={14} aria-hidden="true" />
             Call 988
@@ -124,19 +124,19 @@ export function CrisisGateway({ onSelectScenario }: CrisisGatewayProps) {
               onClick={() => onSelectScenario(scenario)}
               padding="md"
               glow="none"
-              className="relative hover:border-shield-shieldPurple/60 hover:glow-purple"
+              className="relative hover:border-shield/60"
             >
               <div
                 className={`${iconBgClass} w-12 h-12 rounded-2xl flex items-center justify-center mb-4`}
               >
                 <Icon size={24} className={iconTextClass} aria-hidden="true" />
               </div>
-              <h2 className="text-base font-semibold text-shield-foreground mb-1">
+              <h2 className="text-base font-semibold text-ink mb-1">
                 {triageFlows[scenario].displayName}
               </h2>
               {/* pr-20 keeps the text clear of the absolutely positioned
                   badge at narrow widths instead of running underneath it. */}
-              <p className="text-sm text-shield-muted leading-snug pr-20">{description}</p>
+              <p className="text-sm text-legend leading-snug pr-20">{description}</p>
               <div className="absolute bottom-4 right-4">
                 <Badge variant={badgeVariant} label={badgeLabel} size="sm" />
               </div>
@@ -145,7 +145,7 @@ export function CrisisGateway({ onSelectScenario }: CrisisGatewayProps) {
         )}
       </div>
 
-      <p className="text-xs text-shield-muted text-center mt-6 max-w-md mx-auto">
+      <p className="text-xs text-legend text-center mt-6 max-w-md mx-auto">
         Not sure which applies? Choose &ldquo;Not Sure&rdquo; — we&apos;ll help
         you identify the situation. All responses are private and never stored.
       </p>

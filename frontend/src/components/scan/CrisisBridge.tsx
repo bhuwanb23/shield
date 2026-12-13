@@ -42,12 +42,12 @@ export function CrisisBridge({
   return (
     <Card padding="lg" glow="purple" className="border-l-4 border-l-shield-electricViolet">
       <div className="flex items-center gap-2 mb-3">
-        <HeartHandshake size={20} className="text-shield-supportTeal" aria-hidden />
-        <h3 className="text-sm font-semibold text-shield-foreground">
+        <HeartHandshake size={20} className="text-teal" aria-hidden />
+        <h3 className="text-sm font-semibold text-ink">
           Need more support?
         </h3>
       </div>
-      <p className="text-sm text-shield-muted mb-4">
+      <p className="text-sm text-legend mb-4">
         Our step-by-step crisis guide gives you a personalized action plan —
         private, free, and built for students.
       </p>
@@ -59,12 +59,12 @@ export function CrisisBridge({
       >
         Get Crisis Help →
       </Button>
-      <div className="flex flex-col sm:flex-row gap-2 justify-center mt-4 pt-4 border-t border-shield-border">
+      <div className="flex flex-col sm:flex-row gap-2 justify-center mt-4 pt-4 border-t border-hair">
         {/* Always use externalLinkProps() for external links — see SECURITY.md */}
         <a
           href="https://988lifeline.org"
           {...externalLinkProps}
-          className="flex items-center gap-1.5 text-sm text-shield-supportTeal hover:underline"
+          className="flex items-center gap-1.5 text-sm text-teal hover:underline"
         >
           <Phone size={14} aria-hidden />
           988 Suicide &amp; Crisis Lifeline
@@ -72,7 +72,7 @@ export function CrisisBridge({
         <a
           href="https://crisistextline.org"
           {...externalLinkProps}
-          className="flex items-center gap-1.5 text-sm text-shield-supportTeal hover:underline"
+          className="flex items-center gap-1.5 text-sm text-teal hover:underline"
         >
           <MessageSquare size={14} aria-hidden />
           Text HOME to 741741

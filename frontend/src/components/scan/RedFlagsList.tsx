@@ -70,9 +70,9 @@ function resolveIcon(iconName: string | undefined): LucideIcon {
 export function RedFlagsList({ redFlags, isPartial }: RedFlagsListProps) {
   return (
     <section aria-label="Red flags">
-      <h3 className="text-sm font-semibold text-shield-foreground uppercase tracking-wide mb-3">
+      <h3 className="text-sm font-semibold text-ink uppercase tracking-wide mb-3">
         Red Flags{" "}
-        <span className="text-shield-muted font-normal normal-case tracking-normal">
+        <span className="text-legend font-normal normal-case tracking-normal">
           ({redFlags.length})
         </span>
       </h3>
@@ -80,7 +80,7 @@ export function RedFlagsList({ redFlags, isPartial }: RedFlagsListProps) {
       {isPartial && redFlags.length === 0 ? (
         <div className="h-10 rounded-xl bg-white/5 animate-shimmer" aria-hidden />
       ) : redFlags.length === 0 && !isPartial ? (
-        <div className="flex items-center gap-2 text-shield-safeGreen border border-shield-safeGreen/30 bg-shield-safeGreen/5 rounded-xl p-3">
+        <div className="flex items-center gap-2 text-safe border border-safe/30 bg-safe/5 rounded-xl p-3">
           <CheckCircle size={18} aria-hidden />
           <span className="text-sm font-medium">No specific red flags detected</span>
         </div>
@@ -103,22 +103,22 @@ export function RedFlagsList({ redFlags, isPartial }: RedFlagsListProps) {
                 transition={{ delay: index * 0.05, duration: 0.2, ease: "easeOut" }}
                 className={`flex items-start gap-3 p-3 rounded-xl border ${
                   isHigh
-                    ? "border-shield-dangerRed/30 bg-shield-dangerRed/5"
-                    : "border-shield-warningAmber/30 bg-shield-warningAmber/5"
+                    ? "border-danger/30 bg-danger/5"
+                    : "border-amber/30 bg-amber/5"
                 }`}
               >
                 <Icon
                   size={16}
                   aria-hidden
                   className={`flex-shrink-0 mt-0.5 ${
-                    isHigh ? "text-shield-dangerRed" : "text-shield-warningAmber"
+                    isHigh ? "text-danger" : "text-amber"
                   }`}
                 />
                 <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-                  <span className="text-sm font-medium text-shield-foreground">
+                  <span className="text-sm font-medium text-ink">
                     {flag.name}
                   </span>
-                  <span className="text-xs text-shield-muted">{explanation}</span>
+                  <span className="text-xs text-legend">{explanation}</span>
                 </div>
                 <Badge
                   variant={isHigh ? "danger" : "suspicious"}

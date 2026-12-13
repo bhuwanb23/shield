@@ -46,11 +46,11 @@ const GROUP_META: Record<PlanPriority, { label: string; description: string }> =
 
 const NUMBER_CLASSES: Record<PlanPriority, string> = {
   immediate:
-    "bg-shield-dangerRed/20 border-shield-dangerRed/40 text-shield-dangerRed",
+    "bg-danger/20 border-danger/40 text-danger",
   today:
-    "bg-shield-warningAmber/20 border-shield-warningAmber/40 text-shield-warningAmber",
+    "bg-amber/20 border-amber/40 text-amber",
   this_week:
-    "bg-shield-safeGreen/20 border-shield-safeGreen/40 text-shield-safeGreen",
+    "bg-safe/20 border-safe/40 text-safe",
 };
 
 const resourceById = new Map(resourceLinks.map((r) => [r.id, r]));
@@ -116,10 +116,10 @@ export function ActionPlan({ plan, scenario, severity }: ActionPlanProps) {
           <div className="flex items-center gap-2">
             <AlertTriangle
               size={18}
-              className="text-shield-dangerRed animate-pulse"
+              className="text-danger animate-pulse"
               aria-hidden="true"
             />
-            <p className="text-sm font-semibold text-shield-dangerRed">
+            <p className="text-sm font-semibold text-danger">
               This situation is urgent — start with the steps marked &ldquo;Do
               Immediately.&rdquo;
             </p>
@@ -129,8 +129,8 @@ export function ActionPlan({ plan, scenario, severity }: ActionPlanProps) {
       {severity === "high" && (
         <Card padding="sm" glow="none" className="mb-4">
           <div className="flex items-center gap-2">
-            <AlertCircle size={18} className="text-shield-warningAmber" aria-hidden="true" />
-            <p className="text-sm font-semibold text-shield-warningAmber">
+            <AlertCircle size={18} className="text-amber" aria-hidden="true" />
+            <p className="text-sm font-semibold text-amber">
               This situation needs prompt action — start with the steps marked
               &ldquo;Do Immediately.&rdquo;
             </p>
@@ -144,8 +144,8 @@ export function ActionPlan({ plan, scenario, severity }: ActionPlanProps) {
         const meta = GROUP_META[priority];
         return (
           <section key={priority} aria-label={meta.label} className="mb-6">
-            <h3 className="text-base font-semibold text-shield-foreground">{meta.label}</h3>
-            <p className="text-xs text-shield-muted mb-3">{meta.description}</p>
+            <h3 className="text-base font-semibold text-ink">{meta.label}</h3>
+            <p className="text-xs text-legend mb-3">{meta.description}</p>
             <ol className="flex flex-col gap-3">
               {groupSteps.map((planStep) => {
                 const isChecked = checked.has(planStep.order);
@@ -168,7 +168,7 @@ export function ActionPlan({ plan, scenario, severity }: ActionPlanProps) {
                       <span className="flex flex-col gap-1 flex-1 min-w-0">
                         <span
                           className={cn(
-                            "text-sm text-shield-foreground font-medium",
+                            "text-sm text-ink font-medium",
                             isChecked && "line-through opacity-50",
                           )}
                         >
@@ -182,7 +182,7 @@ export function ActionPlan({ plan, scenario, severity }: ActionPlanProps) {
                                 e.preventDefault();
                                 toggleExpanded(planStep.order);
                               }}
-                              className="text-xs text-shield-muted hover:text-shield-foreground flex items-center gap-1 mt-0.5 no-print"
+                              className="text-xs text-legend hover:text-ink flex items-center gap-1 mt-0.5 no-print"
                               aria-expanded={isExpanded}
                             >
                               {isExpanded ? "Less ↑" : "More detail ↓"}
@@ -196,7 +196,7 @@ export function ActionPlan({ plan, scenario, severity }: ActionPlanProps) {
                                   transition={{ duration: 0.2 }}
                                   className="overflow-hidden"
                                 >
-                                  <p className="text-xs text-shield-muted leading-relaxed mt-1">
+                                  <p className="text-xs text-legend leading-relaxed mt-1">
                                     {planStep.detail}
                                   </p>
                                 </motion.div>
@@ -211,7 +211,7 @@ export function ActionPlan({ plan, scenario, severity }: ActionPlanProps) {
                                 key={link.url}
                                 href={link.url}
                                 {...externalLinkProps}
-                                className="text-xs text-shield-cyberCyan hover:underline flex items-center gap-1"
+                                className="text-xs text-signal hover:underline flex items-center gap-1"
                               >
                                 <ExternalLink size={10} aria-hidden="true" />
                                 {link.name}
@@ -239,8 +239,8 @@ export function ActionPlan({ plan, scenario, severity }: ActionPlanProps) {
       {allChecked && (
         <Card padding="md" glow="green">
           <div className="flex items-start gap-3">
-            <CheckCircle2 size={20} className="text-shield-safeGreen flex-shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-sm text-shield-foreground leading-relaxed">
+            <CheckCircle2 size={20} className="text-safe flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-sm text-ink leading-relaxed">
               You&apos;ve completed your action plan. Take care of yourself —
               this was hard, and you handled it. If you need anything else,
               we&apos;re here.

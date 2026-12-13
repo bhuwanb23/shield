@@ -109,12 +109,12 @@ export function ResourceLinks({
 
   return (
     <section aria-label="Support and reporting resources" className="mt-8">
-      <h3 className="text-sm font-semibold text-shield-foreground uppercase tracking-wide mb-4">
+      <h3 className="text-sm font-semibold text-ink uppercase tracking-wide mb-4">
         Support &amp; Reporting Resources
       </h3>
 
       {note !== null && (
-        <p className="text-xs text-shield-muted mb-4">{note}</p>
+        <p className="text-xs text-legend mb-4">{note}</p>
       )}
 
       <div className="flex flex-col gap-3">
@@ -122,9 +122,9 @@ export function ResourceLinks({
           const isPrimary = primary !== undefined && resource === primary;
           const crisis = isCrisisLine(resource);
           return (
-            <Card key={resource.url} as="article" padding="md" glow="none" className="hover:border-shield-cyberCyan/40">
+            <Card key={resource.url} as="article" padding="md" glow="none" className="hover:border-signal/40">
               <div className="flex items-start justify-between gap-4">
-                <span className="text-sm font-semibold text-shield-foreground">
+                <span className="text-sm font-semibold text-ink">
                   {resource.name}
                 </span>
                 {isPrimary && (
@@ -134,14 +134,14 @@ export function ResourceLinks({
                   <Badge variant="safe" size="sm" label="24/7" />
                 )}
               </div>
-              <p className="text-xs text-shield-muted leading-relaxed mt-1 mb-3">
+              <p className="text-xs text-legend leading-relaxed mt-1 mb-3">
                 {resource.description}
               </p>
               {/* Always use externalLinkProps() for external links — see SECURITY.md */}
               <a
                 href={resource.url}
                 {...externalLinkProps}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-shield-cyberCyan hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-signal hover:underline"
               >
                 <ExternalLink size={14} aria-hidden="true" />
                 Visit {resource.name} →
@@ -150,7 +150,7 @@ export function ResourceLinks({
                 <p className="mt-2">
                   <a
                     href="tel:988"
-                    className="inline-flex items-center gap-1.5 text-xs text-shield-muted hover:text-shield-foreground"
+                    className="inline-flex items-center gap-1.5 text-xs text-legend hover:text-ink"
                   >
                     <Phone size={12} aria-hidden="true" />
                     Or call 988 directly
@@ -158,7 +158,7 @@ export function ResourceLinks({
                 </p>
               )}
               {crisis && /crisis text/i.test(resource.name) && (
-                <p className="text-xs text-shield-muted mt-2">
+                <p className="text-xs text-legend mt-2">
                   Or text HOME to 741741
                 </p>
               )}
@@ -174,19 +174,19 @@ export function ResourceLinks({
             const href = line.url.startsWith("http") ? line.url : `https://${line.url}`;
             const is988 = /988/.test(line.name);
             return (
-              <Card key={line.name} as="article" padding="md" glow="none" className="hover:border-shield-supportTeal/40">
+              <Card key={line.name} as="article" padding="md" glow="none" className="hover:border-teal/40">
                 <div className="flex items-start justify-between gap-4">
-                  <span className="text-sm font-semibold text-shield-foreground">{line.name}</span>
+                  <span className="text-sm font-semibold text-ink">{line.name}</span>
                   <Badge variant="safe" size="sm" label="24/7" />
                 </div>
-                <p className="text-xs text-shield-muted leading-relaxed mt-1 mb-3">{line.contact}</p>
-                <a href={href} {...externalLinkProps} className="inline-flex items-center gap-1.5 text-sm font-medium text-shield-cyberCyan hover:underline">
+                <p className="text-xs text-legend leading-relaxed mt-1 mb-3">{line.contact}</p>
+                <a href={href} {...externalLinkProps} className="inline-flex items-center gap-1.5 text-sm font-medium text-signal hover:underline">
                   <ExternalLink size={14} aria-hidden="true" />
                   Visit {line.name} →
                 </a>
                 {is988 && (
                   <p className="mt-2">
-                    <a href="tel:988" className="inline-flex items-center gap-1.5 text-xs text-shield-muted hover:text-shield-foreground">
+                    <a href="tel:988" className="inline-flex items-center gap-1.5 text-xs text-legend hover:text-ink">
                       <Phone size={12} aria-hidden="true" />
                       Or call 988 directly
                     </a>
@@ -203,7 +203,7 @@ export function ResourceLinks({
           <button
             type="button"
             onClick={() => setShowPlatforms((v) => !v)}
-            className="flex items-center gap-2 text-sm font-medium text-shield-foreground hover:text-shield-cyberCyan transition-colors no-print"
+            className="flex items-center gap-2 text-sm font-medium text-ink hover:text-signal transition-colors no-print"
             aria-expanded={showPlatforms}
           >
             Platform Reporting Links
@@ -231,7 +231,7 @@ export function ResourceLinks({
                       key={link.url}
                       href={link.url}
                       {...externalLinkProps}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl border border-shield-border hover:border-shield-shieldPurple/40 text-xs text-shield-muted hover:text-shield-foreground transition-colors"
+                      className="flex items-center gap-2 px-3 py-2 rounded-xl border border-hair hover:border-shield/40 text-xs text-legend hover:text-ink transition-colors"
                     >
                       {link.platform}
                       <ExternalLink size={10} aria-hidden="true" />

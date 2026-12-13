@@ -22,14 +22,14 @@ export function OfflineBanner() {
           role="status"
           aria-live="polite"
         >
-          <div className="flex items-center justify-between gap-4 border-b border-shield-warningAmber/30 bg-shield-warningAmber/15 px-4 py-2">
+          <div className="flex items-center justify-between gap-4 border-b border-amber/30 bg-amber/10 px-4 py-2 sm:px-6">
             <div className="flex items-center gap-2">
-              <WifiOff size={14} className="text-shield-warningAmber" aria-hidden="true" />
-              <span className="text-xs font-medium text-shield-warningAmber">
+              <WifiOff size={14} className="text-amber" aria-hidden="true" />
+              <span className="text-xs font-medium text-amber">
                 You&apos;re offline — ML analysis still works. AI explanation unavailable.
               </span>
             </div>
-            <span className="hidden shrink-0 text-[10px] text-shield-muted sm:inline">
+            <span className="hidden shrink-0 text-[10px] text-legend sm:inline">
               Layers 1 &amp; 3 active
             </span>
           </div>

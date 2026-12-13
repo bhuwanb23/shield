@@ -17,6 +17,21 @@ import type {
  * middleware: on refresh everything resets to defaults (privacy-first).
  */
 
+export type Theme = "dark" | "light";
+
+/** Read the pre-paint value main.tsx put on <html> (session-only, never persisted). */
+export function readTheme(): Theme {
+  if (typeof document === "undefined") return "dark";
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+
+/** Apply a theme to <html>: data-theme drives the --c-* tokens; the dark
+ *  class keeps Tailwind `dark:` utilities in sync. Session-only by design. */
+export function applyTheme(theme: Theme): void {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.classList.toggle("dark", theme === "dark");
+}
+
 export interface ShieldState {
   inputText: string;
   scanResult: AnalyzeResponse | null;
@@ -33,6 +48,8 @@ export interface ShieldState {
   triageSeverity: TriageSeverity | null;
   planStatus: PlanStatus;
   activeMode: ActiveMode;
+  /** Session-only display theme (prototype skin). Never written to storage. */
+  theme: Theme;
   wasmReady: boolean;
   /** §8.3 — true after the first successful scan; gates the install prompt. */
   hasCompletedFirstScan: boolean;
@@ -57,6 +74,7 @@ export interface ShieldActions {
   setPlanStatus: (status: PlanStatus) => void;
   resetCrisis: () => void;
   setActiveMode: (mode: ActiveMode) => void;
+  setTheme: (theme: Theme) => void;
   setWasmReady: (ready: boolean) => void;
   setCompletedFirstScan: () => void;
   setScanOffline: (offline: boolean) => void;
@@ -78,6 +96,7 @@ const initialState: ShieldState = {
   triageSeverity: null,
   planStatus: "idle",
   activeMode: "scan",
+  theme: readTheme(),
   wasmReady: false,
   hasCompletedFirstScan: false,
   scanOffline: false,
@@ -170,6 +189,11 @@ export const useShieldStore = create<ShieldStore>()(
       resetCrisis: () => set({ ...crisisDefaults }, false, "resetCrisis"),
 
       setActiveMode: (mode) => set({ activeMode: mode }, false, "setActiveMode"),
+
+      setTheme: (theme) => {
+        applyTheme(theme);
+        set({ theme }, false, "setTheme");
+      },
 
       setWasmReady: (ready) => set({ wasmReady: ready }, false, "setWasmReady"),
 

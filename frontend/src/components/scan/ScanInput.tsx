@@ -28,9 +28,11 @@ export interface ScanInputProps {
   onSubmit: (text: string) => void;
   isAnalyzing: boolean;
   onClear: () => void;
+  /** Optional external fill (sample chips). New nonce = new text. */
+  externalText?: { text: string; nonce: number } | null;
 }
 
-export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
+export function ScanInput({ onSubmit, isAnalyzing, onClear, externalText }: ScanInputProps) {
   const { stripPii, isReady } = useWasmEngine();
   const [rawText, setRawText] = useState("");
   const [strippedPreview, setStrippedPreview] = useState<string | null>(null);
@@ -90,6 +92,14 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
     setStrippedPreview(null);
     previewStrip(clamped);
   };
+
+  // Sample-chip fill from the scan page (once per nonce).
+  useEffect(() => {
+    if (externalText !== null && externalText !== undefined) {
+      applyText(externalText.text);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalText?.nonce]);
 
   const handleChange = (value: string) => {
     if (value.length > MAX_CHARS) return; // last char past limit silently dropped
@@ -169,7 +179,7 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
         placeholder={PLACEHOLDERS[placeholderIndex] ?? PLACEHOLDERS[0]}
         style={{ opacity: rawText === "" ? placeholderOpacity : 1 }}
         aria-label="Suspicious message text"
-        className="w-full max-h-64 overflow-y-auto bg-shield-surface/50 border border-shield-border rounded-2xl px-4 py-3 text-shield-foreground placeholder-shield-muted resize-none transition-all duration-300 focus:outline-none focus:border-shield-shieldPurple focus:ring-2 focus:ring-shield-shieldPurple/30 font-mono text-sm leading-relaxed disabled:opacity-60"
+        className="w-full max-h-64 overflow-y-auto bg-panel-3/50 border border-hair rounded-2xl px-4 py-3 text-ink placeholder-shield-muted resize-none transition-all duration-300 focus:outline-none focus:border-shield focus:ring-2 focus:ring-signal/30 font-mono text-sm leading-relaxed disabled:opacity-60"
       />
 
       <div className="flex items-center justify-between gap-2">
@@ -184,7 +194,7 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
             Paste
           </Button>
           {pasteNotice && (
-            <span className="text-xs text-shield-muted">
+            <span className="text-xs text-legend">
               Paste manually with Ctrl+V / ⌘+V
             </span>
           )}
@@ -193,10 +203,10 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
           className={cn(
             "text-xs transition-colors",
             charCount === MAX_CHARS
-              ? "text-shield-dangerRed"
+              ? "text-danger"
               : charCount > 1800
-                ? "text-shield-warningAmber"
-                : "text-shield-muted",
+                ? "text-amber"
+                : "text-legend",
           )}
         >
           {charCount} / {MAX_CHARS}
@@ -205,27 +215,27 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
 
       {showPreview && (
         <Card padding="sm" glow="none">
-          <p className="text-xs text-shield-muted uppercase tracking-wide">
+          <p className="text-xs text-legend uppercase tracking-wide">
             Privacy Preview
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             {removedWords.map((word, i) => (
               <span key={`${word}-${i}`} className="inline-flex items-center gap-1">
-                <span className="line-through text-shield-muted font-mono text-xs">
+                <span className="line-through text-legend font-mono text-xs">
                   {word}
                 </span>
-                <span className="text-shield-cyberCyan font-mono text-xs">
+                <span className="text-signal font-mono text-xs">
                   {placeholders[i] ?? "[REDACTED]"}
                 </span>
               </span>
             ))}
           </div>
           {extraRemoved > 0 && (
-            <span className="text-xs text-shield-muted">
+            <span className="text-xs text-legend">
               and {extraRemoved} more tokens anonymized
             </span>
           )}
-          <p className="mt-2 text-xs text-shield-muted">
+          <p className="mt-2 text-xs text-legend">
             This anonymized version is what SHIELD analyzes — your original is
             never sent.
           </p>
@@ -234,7 +244,7 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
 
       {showClearConfirm ? (
         <div className="flex items-center gap-2">
-          <span className="text-sm text-shield-foreground">Clear everything?</span>
+          <span className="text-sm text-ink">Clear everything?</span>
           <Button variant="danger" size="sm" onClick={confirmClear}>
             Yes, clear
           </Button>
@@ -288,7 +298,7 @@ export function ScanInput({ onSubmit, isAnalyzing, onClear }: ScanInputProps) {
         </Button>
       )}
 
-      <p className="hidden sm:block text-xs text-center text-shield-muted mt-1">
+      <p className="hidden sm:block text-xs text-center text-legend mt-1">
         Ctrl+Enter to analyze
       </p>
 

@@ -41,25 +41,25 @@ export function ExplanationPanel({
     return (
       <Card padding="md">
         <div className="flex items-center gap-2">
-          <span className="text-xs text-shield-muted uppercase tracking-wide">
+          <span className="text-xs text-legend uppercase tracking-wide">
             AI Explanation
           </span>
           <Spinner size="xs" color="cyan" label="Analyzing with GPT-4o" />
-          <span className="text-xs text-shield-muted">Analyzing with GPT-4o...</span>
+          <span className="text-xs text-legend">Analyzing with GPT-4o...</span>
         </div>
         {(layer1Result !== null || layer3Result !== null) && (
           <div className="mt-3 flex flex-col gap-1.5">
-            <p className="text-xs text-shield-muted">
+            <p className="text-xs text-legend">
               Initial scan complete — waiting for full explanation
             </p>
             <div className="flex flex-wrap gap-1.5">
               {layer1Result !== null && (
-                <span className="font-mono text-xs px-2 py-0.5 rounded-full border border-shield-border text-shield-muted">
+                <span className="font-mono text-xs px-2 py-0.5 rounded-full border border-hair text-legend">
                   ML Model: {layer1Result.score}/100
                 </span>
               )}
               {layer3Result !== null && (
-                <span className="font-mono text-xs px-2 py-0.5 rounded-full border border-shield-border text-shield-muted">
+                <span className="font-mono text-xs px-2 py-0.5 rounded-full border border-hair text-legend">
                   Pattern Match: {layer3Result.score}/100
                 </span>
               )}
@@ -81,22 +81,22 @@ export function ExplanationPanel({
 
   return (
     <Card padding="md">
-      <h3 className="text-sm font-semibold text-shield-foreground">
+      <h3 className="text-sm font-semibold text-ink">
         What SHIELD Found
       </h3>
       {offline && (
-        <div className="mt-2 flex items-start gap-2 rounded-lg border border-shield-warningAmber/30 bg-shield-warningAmber/10 px-3 py-2">
+        <div className="mt-2 flex items-start gap-2 rounded-lg border border-amber/30 bg-amber/10 px-3 py-2">
           <WifiOff
             size={14}
             aria-hidden="true"
-            className="mt-0.5 flex-shrink-0 text-shield-warningAmber"
+            className="mt-0.5 flex-shrink-0 text-amber"
           />
-          <p className="text-xs text-shield-warningAmber">
+          <p className="text-xs text-amber">
             Offline result — on-device analysis only. Confidence is capped at 75%.
           </p>
         </div>
       )}
-      <p className="text-sm text-shield-foreground leading-relaxed mt-2">
+      <p className="text-sm text-ink leading-relaxed mt-2">
         {explanation}
       </p>
 
@@ -104,7 +104,7 @@ export function ExplanationPanel({
         type="button"
         onClick={() => setShowTech((v) => !v)}
         aria-expanded={showTech}
-        className="flex items-center gap-1 text-xs text-shield-muted hover:text-shield-foreground mt-3 transition-colors"
+        className="flex items-center gap-1 text-xs text-legend hover:text-ink mt-3 transition-colors"
       >
         Technical Details
         <ChevronDown
@@ -126,7 +126,7 @@ export function ExplanationPanel({
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="overflow-hidden"
           >
-            <dl className="mt-2 flex flex-col gap-1 font-mono text-xs text-shield-muted">
+            <dl className="mt-2 flex flex-col gap-1 font-mono text-xs text-legend">
               <div className="flex justify-between gap-4">
                 <dt>Layer 1 (ML Model)</dt>
                 <dd>

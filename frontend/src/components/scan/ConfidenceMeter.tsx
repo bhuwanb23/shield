@@ -86,13 +86,13 @@ export function ConfidenceMeter({ confidence, isPartial }: ConfidenceMeterProps)
           <button
             type="button"
             aria-label="What does confidence mean?"
-            className="text-shield-muted hover:text-shield-foreground transition-colors"
+            className="text-legend hover:text-ink transition-colors"
           >
             <HelpCircle size={14} />
           </button>
         </Tooltip>
         {isPartial && (
-          <span className="text-[10px] text-shield-muted">(updating)</span>
+          <span className="text-[10px] text-legend">(updating)</span>
         )}
       </div>
 
@@ -101,10 +101,10 @@ export function ConfidenceMeter({ confidence, isPartial }: ConfidenceMeterProps)
           <div className="flex items-start gap-2">
             <AlertCircle
               size={16}
-              className="text-shield-warningAmber flex-shrink-0 mt-0.5"
+              className="text-amber flex-shrink-0 mt-0.5"
               aria-hidden
             />
-            <p className="text-xs text-shield-muted">
+            <p className="text-xs text-legend">
               Low confidence — this result should be treated cautiously. Consider
               additional verification.
             </p>

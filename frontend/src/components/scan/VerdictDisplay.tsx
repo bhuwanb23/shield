@@ -44,32 +44,32 @@ const CONFIG: Record<
     label: "SAFE",
     tagline: "No significant threats detected",
     glow: "green",
-    tintClass: "bg-shield-safeGreen/5",
-    textClass: "text-shield-safeGreen",
+    tintClass: "bg-safe/5",
+    textClass: "text-safe",
     badgeLabel: "Safe",
   },
   suspicious: {
     label: "SUSPICIOUS",
     tagline: "Proceed with caution",
     glow: "none",
-    tintClass: "bg-shield-warningAmber/5 border-shield-warningAmber/50",
-    textClass: "text-shield-warningAmber",
+    tintClass: "bg-amber/5 border-amber/50",
+    textClass: "text-amber",
     badgeLabel: "Suspicious",
   },
   danger: {
     label: "DANGER",
     tagline: "High risk — take action",
     glow: "red",
-    tintClass: "bg-shield-dangerRed/5",
-    textClass: "text-shield-dangerRed",
+    tintClass: "bg-danger/5",
+    textClass: "text-danger",
     badgeLabel: "Danger",
   },
   uncertain: {
     label: "UNCERTAIN",
     tagline: "Analysis layers disagree — treat as suspicious",
     glow: "purple",
-    tintClass: "bg-shield-electricViolet/5",
-    textClass: "text-shield-electricViolet",
+    tintClass: "bg-signal/5",
+    textClass: "text-signal",
     badgeLabel: "Uncertain",
   },
 };
@@ -77,20 +77,20 @@ const CONFIG: Record<
 function VerdictIcon({ verdict }: { verdict: Verdict }) {
   switch (verdict) {
     case "safe":
-      return <ShieldCheck size={48} className="text-shield-safeGreen" aria-hidden />;
+      return <ShieldCheck size={48} className="text-safe" aria-hidden />;
     case "suspicious":
       return (
-        <ShieldAlert size={48} className="text-shield-warningAmber" aria-hidden />
+        <ShieldAlert size={48} className="text-amber" aria-hidden />
       );
     case "danger":
       return (
         <span className="animate-pulse inline-flex">
-          <ShieldX size={48} className="text-shield-dangerRed" aria-hidden />
+          <ShieldX size={48} className="text-danger" aria-hidden />
         </span>
       );
     case "uncertain":
       return (
-        <ShieldQuestion size={48} className="text-shield-electricViolet" aria-hidden />
+        <ShieldQuestion size={48} className="text-signal" aria-hidden />
       );
   }
 }
@@ -134,7 +134,7 @@ export function VerdictDisplay({
       : null;
 
   const scoreClass =
-    verdict === "uncertain" ? "text-shield-muted" : config.textClass;
+    verdict === "uncertain" ? "text-legend" : config.textClass;
 
   return (
     <motion.div
@@ -148,7 +148,7 @@ export function VerdictDisplay({
         {verdict === "danger" && (
           <div
             aria-hidden
-            className="absolute inset-0 rounded-2xl border-2 border-shield-dangerRed/40 animate-ping pointer-events-none"
+            className="absolute inset-0 rounded-2xl border-2 border-danger/40 animate-ping pointer-events-none"
           />
         )}
         <div className="flex flex-col items-center text-center gap-2">
@@ -168,13 +168,13 @@ export function VerdictDisplay({
                 )}
               >
                 <Spinner size="xs" color="cyan" label="Updating analysis" />
-                <span className="text-xs text-shield-muted">(updating...)</span>
+                <span className="text-xs text-legend">(updating...)</span>
               </span>
             )}
           </div>
-          <p className="text-shield-muted text-sm">{config.tagline}</p>
+          <p className="text-legend text-sm">{config.tagline}</p>
           {verdict === "uncertain" && (
-            <p className="text-xs text-shield-muted">
+            <p className="text-xs text-legend">
               Treat this with caution while we determine the risk level.
             </p>
           )}
@@ -185,15 +185,15 @@ export function VerdictDisplay({
             >
               {displayScore}
             </span>
-            <span className="text-shield-muted text-lg">/ 100</span>
+            <span className="text-legend text-lg">/ 100</span>
           </div>
           {categoryLabel !== null && (
-            <span className="bg-shield-border text-shield-foreground text-xs px-3 py-1 rounded-full border border-shield-border">
+            <span className="bg-panel-3 text-ink text-xs px-3 py-1 rounded-full border border-hair">
               {categoryLabel}
             </span>
           )}
           {sourceLayers.length > 0 && (
-            <p className="text-[10px] text-shield-muted mt-2">
+            <p className="text-[10px] text-legend mt-2">
               Analysis by: {sourceLayers.join(" · ")}
             </p>
           )}

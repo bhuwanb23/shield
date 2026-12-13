@@ -7,14 +7,15 @@ import { SaveCrisisPlan } from "../components/crisis/SaveCrisisPlan";
 import { Badge, type BadgeVariant } from "../components/shared/Badge";
 import { Button } from "../components/shared/Button";
 import { Card } from "../components/shared/Card";
+import { Legend } from "../components/domain/Legend";
 import { triageFlows } from "../data/triageFlows";
 import { useNetworkStatus } from "../hooks/useNetworkStatus";
 import { useShieldStore } from "../store/shield";
 import type { TriageSeverity } from "../types/shield";
 
 /**
- * Action plan page assembly (Phase 6 §6.9): guards, scenario/severity
- * pills, `#crisis-plan-content` screenshot target, save bar, start-over.
+ * Action plan page assembly: guards, scenario/severity pills,
+ * `#crisis-plan-content` screenshot target, save bar, start-over.
  */
 
 const SEVERITY_BADGE: Record<TriageSeverity, BadgeVariant> = {
@@ -23,6 +24,14 @@ const SEVERITY_BADGE: Record<TriageSeverity, BadgeVariant> = {
   medium: "uncertain",
   low: "safe",
 };
+
+const PRIORITY_WORD: Record<string, string> = {
+  immediate: "🔴 Do Immediately",
+  today: "🟡 Do Today",
+  this_week: "🟢 Do This Week",
+};
+
+void PRIORITY_WORD;
 
 export default function ActionPlanPage() {
   const navigate = useNavigate();
@@ -46,24 +55,27 @@ export default function ActionPlanPage() {
     activeScenario === "sextortion" || activeScenario === "deepfake";
 
   return (
-    <div className="space-y-6">
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => navigate("/crisis")}
-        className="no-print"
-      >
-        ← Back to Crisis Help
-      </Button>
+    <div className="mx-auto max-w-[1400px] space-y-6 px-4 pb-16 sm:px-6">
+      <div className="pt-8">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => navigate("/crisis")}
+          className="no-print"
+        >
+          ← Back to Crisis Help
+        </Button>
+      </div>
 
       <section>
-        <h1 className="text-3xl font-bold tracking-tight text-shield-foreground">
+        <Legend index="05" right="Work at your own pace">Your plan</Legend>
+        <h1 className="mt-6 font-display text-[32px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[42px]">
           Your Crisis Action Plan
         </h1>
-        <p className="text-shield-muted mt-2">
+        <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-body">
           Follow these steps at your own pace. You are not alone.
         </p>
-        <div className="flex items-center gap-3 mt-2 mb-6">
+        <div className="mt-5 flex flex-wrap items-center gap-3">
           <Badge
             variant={SEVERITY_BADGE[severity]}
             label={triageFlows[activeScenario].displayName}
@@ -73,15 +85,15 @@ export default function ActionPlanPage() {
       </section>
 
       {!isOnline && (
-        <Card padding="md" glow="none" className="border-shield-warningAmber/40">
-          <p className="text-sm text-shield-foreground">
+        <Card padding="md" glow="none" className="border-amber/40">
+          <p className="text-sm text-ink">
             You&apos;re offline — this plan was built from SHIELD&apos;s built-in guidance.
             Every step below still works without a connection.
           </p>
         </Card>
       )}
 
-      <div id="crisis-plan-content">
+      <div id="crisis-plan-content" className="space-y-6">
         <ActionPlan plan={actionPlan} scenario={activeScenario} severity={severity} />
         <ResourceLinks
           scenario={activeScenario}
@@ -99,7 +111,7 @@ export default function ActionPlanPage() {
 
       <SaveCrisisPlan plan={actionPlan} scenario={activeScenario} severity={severity} />
 
-      <hr className="border-shield-border my-6 no-print" />
+      <hr className="border-hair my-6 no-print" />
       <Button
         variant="ghost"
         onClick={() => {

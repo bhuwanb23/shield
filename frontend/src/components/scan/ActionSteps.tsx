@@ -68,8 +68,8 @@ export function ActionSteps({
       {verdict === "danger" && (
         <Card glow="red" padding="sm" className="mb-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="flex items-center gap-2 text-sm font-medium text-shield-foreground">
-              <ShieldAlert size={18} className="text-shield-dangerRed" aria-hidden />
+            <span className="flex items-center gap-2 text-sm font-medium text-ink">
+              <ShieldAlert size={18} className="text-danger" aria-hidden />
               This looks serious — get immediate crisis guidance
             </span>
             <Button variant="danger" size="sm" onClick={onCrisisClick}>
@@ -79,9 +79,9 @@ export function ActionSteps({
         </Card>
       )}
 
-      <h3 className="text-sm font-semibold text-shield-foreground uppercase tracking-wide">
+      <h3 className="text-sm font-semibold text-ink uppercase tracking-wide">
         Your Action Plan{" "}
-        <span className="text-shield-muted font-normal normal-case tracking-normal">
+        <span className="text-legend font-normal normal-case tracking-normal">
           ({displaySteps.length} steps)
         </span>
       </h3>
@@ -93,13 +93,13 @@ export function ActionSteps({
           return (
             <li key={`${index}-${step.slice(0, 24)}`} className="flex gap-3 items-start">
               <label htmlFor={`step-${index}`} className="flex gap-3 items-start cursor-pointer flex-1 min-w-0">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-shield-shieldPurple/20 border border-shield-shieldPurple/40 flex items-center justify-center text-xs font-bold text-shield-shieldPurple">
+                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-shield/20 border border-shield/40 flex items-center justify-center text-xs font-bold text-shield-lift">
                   {index + 1}
                 </span>
                 <span className="flex flex-col gap-1 min-w-0">
                   <span
                     className={cn(
-                      "text-sm text-shield-foreground",
+                      "text-sm text-ink",
                       isChecked && "line-through opacity-50",
                     )}
                   >
@@ -107,7 +107,7 @@ export function ActionSteps({
                     {isFtc && (
                       <ExternalLink
                         size={12}
-                        className="inline ml-1 text-shield-cyberCyan"
+                        className="inline ml-1 text-signal"
                         aria-label="External link"
                       />
                     )}

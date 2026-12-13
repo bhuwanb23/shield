@@ -5,73 +5,33 @@ export type BadgeSize = "sm" | "md";
 
 export interface BadgeProps {
   variant: BadgeVariant;
+  /** Explicit text. Default keeps the legacy lowercase variant name (safe/suspicious/…) which tests and pages rely on. */
   label?: string;
   showDot?: boolean;
   size?: BadgeSize;
+  /** Prototype aliases */
+  showLabel?: boolean;
+  pulse?: boolean;
   className?: string;
 }
 
-interface VariantStyle {
-  background: string;
-  borderColor: string;
-  color: string;
-}
-
-const VARIANT_STYLE: Record<BadgeVariant, VariantStyle> = {
-  safe: {
-    background: "rgba(16,185,129,0.15)",
-    borderColor: "rgba(16,185,129,0.4)",
-    color: "#10B981",
-  },
-  suspicious: {
-    background: "rgba(245,158,11,0.15)",
-    borderColor: "rgba(245,158,11,0.4)",
-    color: "#F59E0B",
-  },
-  danger: {
-    background: "rgba(239,68,68,0.15)",
-    borderColor: "rgba(239,68,68,0.4)",
-    color: "#EF4444",
-  },
-  uncertain: {
-    background: "rgba(100,116,139,0.15)",
-    borderColor: "rgba(100,116,139,0.4)",
-    color: "#94A3B8",
-  },
+const MAP: Record<BadgeVariant, { fg: string; bg: string; bd: string; led: string; upper: string }> = {
+  safe: { fg: "text-safe", bg: "bg-safe/10", bd: "border-safe/40", led: "bg-safe", upper: "CLEAR" },
+  suspicious: { fg: "text-amber", bg: "bg-amber/10", bd: "border-amber/40", led: "bg-amber", upper: "SUSPICIOUS" },
+  danger: { fg: "text-danger", bg: "bg-danger/10", bd: "border-danger/45", led: "bg-danger", upper: "DANGER" },
+  uncertain: { fg: "text-signal", bg: "bg-signal/10", bd: "border-signal/40", led: "bg-signal", upper: "UNCERTAIN" },
 };
 
-const SIZE_CLASSES: Record<BadgeSize, string> = {
-  sm: "px-2 py-0.5 text-[10px]",
-  md: "px-3 py-1 text-xs",
-};
-
-export function Badge({
-  variant,
-  label,
-  showDot = true,
-  size = "md",
-  className,
-}: BadgeProps) {
-  const style = VARIANT_STYLE[variant];
+export function Badge({ variant, label, showDot = true, size = "md", showLabel, pulse = false, className }: BadgeProps) {
+  const c = MAP[variant];
+  const text = label ?? variant;
+  const hideText = showLabel === false && label === undefined;
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 font-semibold uppercase tracking-wide border rounded-full",
-        SIZE_CLASSES[size],
-        className,
-      )}
-      style={style}
-    >
-      {showDot && (
-        <span
-          aria-hidden="true"
-          className={cn("h-1.5 w-1.5 rounded-full", variant === "danger" && "animate-pulse")}
-          style={{ backgroundColor: style.color }}
-        />
-      )}
-      {label ?? variant}
+    <span className={cn("inline-flex items-center gap-1.5 rounded-md border font-mono uppercase tracking-[0.16em] leading-none", size === "sm" ? "px-2 py-1 text-[9px]" : "px-2.5 py-1.5 text-[10px]", c.fg, c.bg, c.bd, className)}>
+      {showDot && <span aria-hidden className={cn("block h-1.5 w-1.5 shrink-0 rounded-full", c.led, pulse && "animate-pulse-glow")} />}
+      {!hideText && <span>{text}</span>}
     </span>
   );
 }
-
+export function verdictToBadge(v: BadgeVariant): BadgeVariant { return v; }
 export default Badge;

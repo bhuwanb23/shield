@@ -42,8 +42,8 @@ export function TriageFlow({ scenario, onComplete, onBack }: TriageFlowProps) {
         transition={{ duration: 0.3 }}
       >
         <Card padding="md" glow="purple">
-          <p className="text-sm text-shield-muted leading-relaxed">{entryMessage}</p>
-          <p className="text-xs text-shield-supportTeal mt-2">
+          <p className="text-sm text-legend leading-relaxed">{entryMessage}</p>
+          <p className="text-xs text-teal mt-2">
             If you&apos;re in crisis right now — call 988 or text HOME to 741741
           </p>
         </Card>
@@ -51,10 +51,10 @@ export function TriageFlow({ scenario, onComplete, onBack }: TriageFlowProps) {
 
       {/* Progress indicator */}
       <div className="flex items-center justify-between mb-2 mt-6">
-        <span className="text-xs text-shield-muted">
+        <span className="text-xs text-legend">
           Step {currentIndex + 1} of {totalQuestions}
         </span>
-        <span className="text-xs text-shield-muted">{displayName}</span>
+        <span className="text-xs text-legend">{displayName}</span>
       </div>
       <ProgressBar value={progress} animate={true} height="xs" colorScale="static" className="mb-6" />
 
@@ -68,17 +68,17 @@ export function TriageFlow({ scenario, onComplete, onBack }: TriageFlowProps) {
           transition={{ duration: 0.25, ease: "easeOut" }}
         >
           <Card padding="lg" glow="none">
-            <p className="text-lg font-semibold text-shield-foreground leading-snug mb-2">
+            <p className="text-lg font-semibold text-ink leading-snug mb-2">
               {currentQuestion.text}
             </p>
             {currentQuestion.subtext !== null && (
-              <p className="text-sm text-shield-muted mb-6">{currentQuestion.subtext}</p>
+              <p className="text-sm text-legend mb-6">{currentQuestion.subtext}</p>
             )}
 
             {currentQuestion.isAgeGate && (
-              <div className="flex items-start gap-2 bg-shield-supportTeal/10 border border-shield-supportTeal/20 rounded-xl p-3 mb-4">
-                <Info size={14} className="text-shield-supportTeal flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <p className="text-xs text-shield-muted">
+              <div className="flex items-start gap-2 bg-teal/10 border border-teal/20 rounded-xl p-3 mb-4">
+                <Info size={14} className="text-teal flex-shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="text-xs text-legend">
                   Your answer determines which removal tools are recommended. Both
                   options have strong support.
                 </p>
@@ -91,7 +91,7 @@ export function TriageFlow({ scenario, onComplete, onBack }: TriageFlowProps) {
                 size="lg"
                 className="flex-1 py-4 text-base font-semibold"
                 onClick={() => answerQuestion(true)}
-                leftIcon={<CheckCircle size={18} className="text-shield-safeGreen" aria-hidden="true" />}
+                leftIcon={<CheckCircle size={18} className="text-safe" aria-hidden="true" />}
               >
                 {currentQuestion.yesLabel}
               </Button>
@@ -100,7 +100,7 @@ export function TriageFlow({ scenario, onComplete, onBack }: TriageFlowProps) {
                 size="lg"
                 className="flex-1 py-4 text-base font-semibold"
                 onClick={() => answerQuestion(false)}
-                leftIcon={<XCircle size={18} className="text-shield-muted" aria-hidden="true" />}
+                leftIcon={<XCircle size={18} className="text-legend" aria-hidden="true" />}
               >
                 {currentQuestion.noLabel}
               </Button>
