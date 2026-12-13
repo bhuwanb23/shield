@@ -115,7 +115,7 @@ fn main() {
         seen.insert(ti);
     }
     s.push_str("pub static FOREST: &[&[TreeNode]] = &[");
-    for ti in 0..trees.len() { s.push_str(&format!("&TREE_{ti},")); }
+    for ti in 0..trees.len() { s.push_str(&format!("TREE_{ti},")); }
     s.push_str("];\n");
     std::fs::write(out_path, s).unwrap_or_else(|e| panic!("write {out_path}: {e}"));
     eprintln!("wrote {out_path} ({} trees)", trees.len());

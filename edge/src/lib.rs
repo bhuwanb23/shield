@@ -69,13 +69,7 @@ pub async fn main(mut req: Request, env: Env, _ctx: Context) -> Result<Response>
     // ── §3.2 Rate limit (FIRST, before routing / KV / proxy) ──────────────
     if !is_rate_limit_exempt(&path, &method) {
         let ip = client_ip(&req);
-        match env
-            .rate_limiter(RATE_LIMITER_BINDING)
-            .and_then(|limiter| {
-                // `limit()` is async but the binding lookup above is sync;
-                // the outcome check happens in the await below.
-                Ok(limiter)
-            }) {
+        match env.rate_limiter(RATE_LIMITER_BINDING) {
             Ok(limiter) => match limiter.limit(ip).await {
                 Ok(outcome) if outcome.success => {}
                 Ok(_) => {
@@ -248,16 +242,51 @@ struct ScamPattern {
     phrases: Vec<String>,
 }
 
+/// Edge pre-screen reply. Must match the backend shape in
+/// `backend/src/models.rs` / `AnalyzeResponse` in `frontend/src/lib/schemas.ts`:
+/// camelCase, `redFlags` are objects (not strings), `category` is one of the
+/// 7 frontend enum values, and `layerScores` is present. Sending the old
+/// shape made the frontend Zod check fail, so a cache hit looked like a
+/// server error. `category` is normalised: the KV `task` value becomes
+/// `task_job`; anything unknown becomes `phishing`.
 #[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
 struct EdgeCacheResponse {
     score: u8,
     verdict: &'static str,
     confidence: u8,
     explanation: String,
-    red_flags: Vec<&'static str>,
+    red_flags: Vec<EdgeRedFlag>,
     action_steps: Vec<&'static str>,
     category: String,
-    source: &'static str,
+    layer_scores: EdgeLayerScores,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct EdgeRedFlag {
+    name: &'static str,
+    severity: &'static str,
+    explanation: &'static str,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct EdgeLayerScores {
+    on_device_rf: Option<u8>,
+    rag_match: Option<u8>,
+    llm: u8,
+    final_weighted: u8,
+}
+
+/// Map a KV pattern category onto the shared enum (`schemas.ts`).
+fn edge_category(kv_category: &str) -> String {
+    match kv_category {
+        "phishing" | "task_job" | "impersonation" | "qr_quishing" | "investment_crypto"
+        | "romance_social" | "none" => kv_category.to_string(),
+        "task" => "task_job".to_string(),
+        _ => "phishing".to_string(),
+    }
 }
 
 thread_local! {
@@ -335,14 +364,23 @@ async fn edge_prescreen(
                      This matches a pattern associated with {}.",
                     pattern.name
                 ),
-                red_flags: vec!["Known high-confidence scam indicator detected"],
+                red_flags: vec![EdgeRedFlag {
+                    name: "Known high-confidence scam indicator detected",
+                    severity: "high",
+                    explanation: "Matched by the edge pattern cache.",
+                }],
                 action_steps: vec![
                     "Do not respond to this message",
                     "Block the sender immediately",
                     "Report to FTC at reportfraud.ftc.gov",
                 ],
-                category: pattern.category.clone(),
-                source: "edge_cache",
+                category: edge_category(&pattern.category),
+                layer_scores: EdgeLayerScores {
+                    on_device_rf: None,
+                    rag_match: None,
+                    llm: 95,
+                    final_weighted: 95,
+                },
             };
             return Response::from_json(&body).map(Some);
         }
@@ -605,27 +643,45 @@ mod tests {
     }
 
     #[test]
-    fn edge_cache_response_shape_matches_spec() {
+    fn edge_cache_response_shape_matches_frontend_schema() {
+        // KV data uses `task`; `schemas.ts` allows only `task_job` etc.
+        assert_eq!(edge_category("task"), "task_job");
+        assert_eq!(edge_category("unknown"), "phishing");
+        assert_eq!(edge_category("phishing"), "phishing");
         let body = EdgeCacheResponse {
             score: 95,
             verdict: "danger",
             confidence: 95,
             explanation: "SHIELD detected a known high-risk scam pattern in this message. This matches a pattern associated with Gift Card Payment Demand.".to_string(),
-            red_flags: vec!["Known high-confidence scam indicator detected"],
+            red_flags: vec![EdgeRedFlag {
+                name: "Known high-confidence scam indicator detected",
+                severity: "high",
+                explanation: "Matched by the edge pattern cache.",
+            }],
             action_steps: vec![
                 "Do not respond to this message",
                 "Block the sender immediately",
                 "Report to FTC at reportfraud.ftc.gov",
             ],
-            category: "task".to_string(),
-            source: "edge_cache",
+            category: edge_category("task"),
+            layer_scores: EdgeLayerScores {
+                on_device_rf: None,
+                rag_match: None,
+                llm: 95,
+                final_weighted: 95,
+            },
         };
         let json = serde_json::to_value(&body).unwrap();
         assert_eq!(json["score"], 95);
         assert_eq!(json["verdict"], "danger");
         assert_eq!(json["confidence"], 95);
-        assert_eq!(json["source"], "edge_cache");
-        assert_eq!(json["red_flags"][0], "Known high-confidence scam indicator detected");
-        assert_eq!(json["action_steps"].as_array().unwrap().len(), 3);
+        assert_eq!(json["category"], "task_job");
+        assert_eq!(json["redFlags"][0]["name"], "Known high-confidence scam indicator detected");
+        assert_eq!(json["redFlags"][0]["severity"], "high");
+        assert_eq!(json["layerScores"]["llm"], 95);
+        assert_eq!(json["layerScores"]["finalWeighted"], 95);
+        assert_eq!(json["actionSteps"].as_array().unwrap().len(), 3);
+        assert!(json.get("source").is_none());
+        assert!(json.get("red_flags").is_none());
     }
 }
